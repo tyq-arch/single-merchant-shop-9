@@ -203,7 +203,11 @@ public class AgentCartService {
             line.put("quantity", quantity);
             line.put("totals", Arrays.asList(lineTotalEntry));
             line.put("available_stock", available(conn, productId));
-            line.put("image_url", primaryImage(conn, productId));
+            String imageUrl = primaryImage(conn, productId);
+            if (imageUrl != null && imageUrl.startsWith("/")) {
+                imageUrl = baseUrl + imageUrl;
+            }
+            line.put("image_url", imageUrl);
             line.put("product_status", Jdbc.strOf(row, "product_status"));
             lineItems.add(line);
         }

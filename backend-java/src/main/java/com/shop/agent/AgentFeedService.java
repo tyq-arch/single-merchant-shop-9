@@ -40,7 +40,7 @@ public class AgentFeedService {
     }
 
     /** 分页读取在售商品。page 从 1 开始，size 由调用方保证在 1~100 之间。 */
-    public Map<String, Object> feed(int page, int size) {
+    public Map<String, Object> feed(int page, int size, String baseUrl) {
         return db.read(conn -> {
             Long total = Jdbc.scalarLong(conn,
                     "SELECT COUNT(*) AS c FROM product p WHERE p.status = 'ON_SALE'");
@@ -69,7 +69,8 @@ public class AgentFeedService {
                 item.put("stock", available);
                 item.put("category", Jdbc.strOf(row, "category_name"));
                 item.put("description", Jdbc.strOf(row, "description"));
-                item.put("images", images.getOrDefault(productId, Collections.<String>emptyList()));
+                item.put("images", absoluteUrls(
+                        images.getOrDefault(productId, Collections.<String>emptyList()), baseUrl));
                 item.put("attributes", attributes.getOrDefault(productId,
                         Collections.<String, Object>emptyMap()));
                 item.put("created_at", AgentTime.iso(Jdbc.strOf(row, "created_at")));
@@ -137,5 +138,18 @@ public class AgentFeedService {
 
     private String placeholders(int count) {
         return String.join(",", Collections.nCopies(count, "?"));
+    }
+
+    /** 把站内相对图片地址补全为平台可访问的绝对 URL。 */
+    private List<String> absoluteUrls(List<String> urls, String baseUrl) {
+        List<String> result = new ArrayList<>();
+        for (String url : urls) {
+            if (url != null && url.startsWith("/")) {
+                result.add(baseUrl + url);
+            } else {
+                result.add(url);
+            }
+        }
+        return result;
     }
 }

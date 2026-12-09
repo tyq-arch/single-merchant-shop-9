@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Map;
 
@@ -41,7 +42,8 @@ public class AgentFeedController {
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("API-Version", AppConfig.AGENT_API_VERSION);
-        return ResponseEntity.ok().headers(headers).body(feedService.feed(current, pageSize));
+        String baseUrl = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        return ResponseEntity.ok().headers(headers).body(feedService.feed(current, pageSize, baseUrl));
     }
 
     private int parseInt(String raw, String param, int fallback, int min, int max) {

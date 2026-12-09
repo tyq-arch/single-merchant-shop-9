@@ -206,7 +206,10 @@ class AgentFeedIntegrationTest {
         assertEquals(8900, first.path("price").asInt(), "89 元应为 8900 分");
         assertEquals(5, first.path("stock").asInt());
         assertEquals("蓝牙耳机的描述", first.path("description").asText());
-        assertEquals(Arrays.asList("/uploads/demo.jpg"), textList(first.path("images")));
+        List<String> images = textList(first.path("images"));
+        assertEquals(1, images.size());
+        assertTrue(images.get(0).startsWith("http"), "feed 图片应为绝对 URL：" + images.get(0));
+        assertTrue(images.get(0).endsWith("/uploads/demo.jpg"));
         assertEquals("耳机", first.path("category").asText(), "category 为类别名字符串");
         assertTrue(first.path("attributes").isObject());
         assertEquals(Arrays.asList("黑", "白"), textList(first.path("attributes").path("颜色")));
