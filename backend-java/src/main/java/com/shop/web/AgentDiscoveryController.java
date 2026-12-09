@@ -36,6 +36,7 @@ public class AgentDiscoveryController {
         doc.put("idempotency", idempotency);
 
         List<Map<String, Object>> capabilities = new ArrayList<>();
+        capabilities.add(capability("product_feed", "/api/agent/feed"));
         capabilities.add(capability("carts", "/carts"));
         doc.put("capabilities", capabilities);
         return doc;

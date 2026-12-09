@@ -64,11 +64,11 @@ public class InitService {
             Jdbc.update(conn,
                     "INSERT INTO agent_client (id, name, api_key_hash, capabilities, status, created_at) "
                             + "VALUES (?, ?, ?, ?, ?, ?)",
-                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "carts", "ACTIVE", now);
+                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "product_feed,carts", "ACTIVE", now);
         } else {
             Jdbc.update(conn,
-                    "UPDATE agent_client SET api_key_hash = ?, status = 'ACTIVE' WHERE id = ?",
-                    hash, AGENT_CLIENT_ID);
+                    "UPDATE agent_client SET api_key_hash = ?, capabilities = ?, status = 'ACTIVE' WHERE id = ?",
+                    hash, "product_feed,carts", AGENT_CLIENT_ID);
         }
     }
 

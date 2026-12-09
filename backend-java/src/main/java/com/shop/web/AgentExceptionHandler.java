@@ -18,7 +18,7 @@ import java.util.Map;
  * 与商城既有的 {@code {error:{...}}} 结构隔离。
  */
 @Order(Ordered.HIGHEST_PRECEDENCE)
-@RestControllerAdvice(assignableTypes = AgentCartController.class)
+@RestControllerAdvice(assignableTypes = {AgentCartController.class, AgentFeedController.class})
 public class AgentExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AgentExceptionHandler.class);
