@@ -161,11 +161,18 @@ class AgentCartIntegrationTest {
         JsonNode cart = body(created);
         String cartId = cart.path("id").asText();
         assertNotNull(cartId);
-        assertEquals("open", cart.path("status").asText());
-        assertEquals(19000, cart.path("totals").path("total").asInt());
-        assertTrue(cart.path("totals").path("estimated").asBoolean());
+        assertEquals(19000, totalAmount(cart, "subtotal"));
+        assertEquals(19000, totalAmount(cart, "total"));
         assertEquals(2, cart.path("line_items").size());
+        JsonNode firstLine = cart.path("line_items").get(0);
+        assertEquals(firstId, firstLine.path("item").path("id").asText());
+        assertEquals("蓝牙耳机", firstLine.path("item").path("name").asText());
+        assertEquals(8900, firstLine.path("item").path("unit_amount").asInt());
+        assertEquals(2, firstLine.path("quantity").asInt());
+        assertEquals(17800, firstLine.path("totals").get(0).path("amount").asInt());
         assertTrue(cart.path("expires_at").asText().endsWith("Z"));
+        assertTrue(cart.path("continue_url").asText().startsWith("http"));
+        assertTrue(cart.path("continue_url").asText().contains("/cart"));
         assertTrue(cart.path("web_cart").path("synced").asBoolean());
         assertEquals(buyerId, cart.path("web_cart").path("customer_id").asText());
 
@@ -197,7 +204,12 @@ class AgentCartIntegrationTest {
         assertEquals(200, replaced.getStatusCodeValue(), replaced.getBody());
         JsonNode replacedCart = body(replaced);
         assertEquals(1, replacedCart.path("line_items").size());
-        assertEquals(3 * 8900, replacedCart.path("totals").path("total").asInt());
+        assertEquals(3 * 8900, totalAmount(replacedCart, "total"));
+        JsonNode replacedLine = replacedCart.path("line_items").get(0);
+        assertEquals(firstId, replacedLine.path("item").path("id").asText());
+        assertEquals(8900, replacedLine.path("item").path("unit_amount").asInt());
+        assertEquals(3, replacedLine.path("quantity").asInt());
+        assertEquals(3 * 8900, replacedLine.path("totals").get(0).path("amount").asInt());
         assertEquals(1, replacedCart.path("web_cart").path("item_count").asInt());
         assertEquals(1, body(call(HttpMethod.GET, "/api/customer/cart", null, customerToken, null))
                 .path("items").size());
@@ -220,12 +232,19 @@ class AgentCartIntegrationTest {
         assertEquals(404, missingResponse.getStatusCodeValue());
         assertEquals("PRODUCT_NOT_FOUND", body(missingResponse).path("code").asText());
 
-        // 9. 取消后不可修改；取消不影响客户 Web 购物车
+        // 9. 取消返回取消前的最终状态；之后检索/更新该 id 返回 404；不影响客户 Web 购物车
         ResponseEntity<String> cancelled = call(HttpMethod.POST,
                 "/carts/" + cartId + "/cancel", null, AGENT_TOKEN, null);
-        assertEquals(200, cancelled.getStatusCodeValue());
-        assertEquals("cancelled", body(cancelled).path("status").asText());
-        assertEquals(400, call(HttpMethod.PUT, "/carts/" + cartId, replace, AGENT_TOKEN, null)
+        assertEquals(200, cancelled.getStatusCodeValue(), cancelled.getBody());
+        JsonNode cancelledCart = body(cancelled);
+        assertEquals(1, cancelledCart.path("line_items").size());
+        assertEquals(3 * 8900, totalAmount(cancelledCart, "total"));
+
+        ResponseEntity<String> afterCancel = call(HttpMethod.GET, "/carts/" + cartId,
+                null, AGENT_TOKEN, null);
+        assertEquals(404, afterCancel.getStatusCodeValue());
+        assertEquals("CART_NOT_FOUND", body(afterCancel).path("code").asText());
+        assertEquals(404, call(HttpMethod.PUT, "/carts/" + cartId, replace, AGENT_TOKEN, null)
                 .getStatusCodeValue());
         assertEquals(1, body(call(HttpMethod.GET, "/api/customer/cart", null, customerToken, null))
                 .path("items").size());
@@ -233,6 +252,15 @@ class AgentCartIntegrationTest {
         // 10. 加购不占库存：商品可售库存仍为 5
         JsonNode detail = body(call(HttpMethod.GET, "/api/products/" + firstId, null, null, null));
         assertEquals(5, detail.path("product").path("stock").asInt());
+    }
+
+    private int totalAmount(JsonNode cart, String type) {
+        for (JsonNode total : cart.path("totals")) {
+            if (type.equals(total.path("type").asText())) {
+                return total.path("amount").asInt();
+            }
+        }
+        throw new AssertionError("购物车 totals 缺少 " + type);
     }
 
     private Map<String, Object> buyer(String email, String customerId) {

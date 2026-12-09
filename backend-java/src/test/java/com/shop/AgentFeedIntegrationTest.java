@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -124,7 +123,7 @@ class AgentFeedIntegrationTest {
     }
 
     private JsonNode itemById(JsonNode feed, String productId) {
-        for (JsonNode item : feed.path("items")) {
+        for (JsonNode item : feed.path("products")) {
             if (productId.equals(item.path("id").asText())) {
                 return item;
             }
@@ -175,23 +174,20 @@ class AgentFeedIntegrationTest {
         assertEquals(200, firstPage.getStatusCodeValue(), firstPage.getBody());
         assertEquals(API_VERSION, firstPage.getHeaders().getFirst("API-Version"));
         JsonNode pageOne = body(firstPage);
-        assertEquals("list", pageOne.path("object").asText());
         assertEquals(3, pageOne.path("total").asInt());
         assertEquals(1, pageOne.path("page").asInt());
         assertEquals(2, pageOne.path("size").asInt());
-        assertEquals(2, pageOne.path("items").size());
-        assertTrue(pageOne.path("has_more").asBoolean());
+        assertEquals(2, pageOne.path("products").size());
 
         JsonNode pageTwo = body(call(HttpMethod.GET, "/api/agent/feed?page=2&size=2",
                 null, AGENT_TOKEN, null));
-        assertEquals(1, pageTwo.path("items").size());
-        assertFalse(pageTwo.path("has_more").asBoolean());
+        assertEquals(1, pageTwo.path("products").size());
 
         Set<String> seen = new LinkedHashSet<>();
-        for (JsonNode item : pageOne.path("items")) {
+        for (JsonNode item : pageOne.path("products")) {
             seen.add(item.path("id").asText());
         }
-        for (JsonNode item : pageTwo.path("items")) {
+        for (JsonNode item : pageTwo.path("products")) {
             seen.add(item.path("id").asText());
         }
         assertEquals(3, seen.size());
@@ -211,11 +207,7 @@ class AgentFeedIntegrationTest {
         assertEquals(5, first.path("stock").asInt());
         assertEquals("蓝牙耳机的描述", first.path("description").asText());
         assertEquals(Arrays.asList("/uploads/demo.jpg"), textList(first.path("images")));
-        assertEquals(leaf, first.path("category").path("id").asText());
-        assertEquals("耳机", first.path("category").path("name").asText());
-        assertEquals(top, first.path("category").path("parent_id").asText());
-        assertEquals("数码", first.path("category").path("parent_name").asText());
-        assertEquals("数码 / 耳机", first.path("category").path("path").asText());
+        assertEquals("耳机", first.path("category").asText(), "category 为类别名字符串");
         assertTrue(first.path("attributes").isObject());
         assertEquals(Arrays.asList("黑", "白"), textList(first.path("attributes").path("颜色")));
         assertEquals("塑料", first.path("attributes").path("材质").asText());
@@ -249,14 +241,26 @@ class AgentFeedIntegrationTest {
         assertEquals(2, afterOffShelf.path("total").asInt());
         assertNull(itemById(afterOffShelf, thirdId));
 
-        // 8. 发现文档声明 product_feed 与 carts
+        // 8. 默认 size=50（协议约定）
+        JsonNode defaultPage = body(call(HttpMethod.GET, "/api/agent/feed", null, AGENT_TOKEN, null));
+        assertEquals(50, defaultPage.path("size").asInt());
+        assertEquals(2, defaultPage.path("products").size());
+
+        // 9. 发现文档结构对齐协议：protocol / transports / capabilities.services / endpoints
         JsonNode discovery = body(call(HttpMethod.GET, "/.well-known/acp.json", null, null, null));
-        Set<String> capabilities = new LinkedHashSet<>();
-        for (JsonNode capability : discovery.path("capabilities")) {
-            capabilities.add(capability.path("name").asText());
+        assertEquals("acp", discovery.path("protocol").path("name").asText());
+        assertEquals(API_VERSION,
+                discovery.path("protocol").path("supported_versions").get(0).asText());
+        assertEquals("rest", discovery.path("transports").get(0).asText());
+        Set<String> services = new LinkedHashSet<>();
+        for (JsonNode service : discovery.path("capabilities").path("services")) {
+            services.add(service.asText());
         }
-        assertTrue(capabilities.contains("product_feed"));
-        assertTrue(capabilities.contains("carts"));
+        assertTrue(services.contains("product_feed"));
+        assertTrue(services.contains("carts"));
+        assertTrue(discovery.path("endpoints").path("product_feed").asText()
+                .endsWith("/api/agent/feed"));
+        assertTrue(discovery.path("endpoints").path("carts").asText().endsWith("/carts"));
     }
 
     private List<String> textList(JsonNode array) {
