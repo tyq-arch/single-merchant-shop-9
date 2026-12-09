@@ -32,14 +32,14 @@ public class AgentExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> handleUnreadable(HttpMessageNotReadableException e) {
         return ResponseEntity.status(400)
-                .body(error("invalid_request_error", "INVALID_PARAMS", "请求体不是合法的 JSON", "body"));
+                .body(error("invalid_request", "INVALID_PARAMS", "请求体不是合法的 JSON", "body"));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleUnexpected(Exception e) {
         log.error("智能体接口未处理异常", e);
         return ResponseEntity.status(500)
-                .body(error("api_error", "INTERNAL_ERROR", "服务器内部错误", null));
+                .body(error("processing_error", "INTERNAL_ERROR", "服务器内部错误", null));
     }
 
     private Map<String, Object> error(String type, String code, String message, String param) {

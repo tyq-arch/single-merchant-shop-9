@@ -23,12 +23,10 @@ public class AgentFeedController {
 
     private final AgentAuthService auth;
     private final AgentFeedService feedService;
-    private final AppConfig config;
 
-    public AgentFeedController(AgentAuthService auth, AgentFeedService feedService, AppConfig config) {
+    public AgentFeedController(AgentAuthService auth, AgentFeedService feedService) {
         this.auth = auth;
         this.feedService = feedService;
-        this.config = config;
     }
 
     @GetMapping("/api/agent/feed")
@@ -39,9 +37,7 @@ public class AgentFeedController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion) {
         auth.require(authorization, apiVersion);
         int current = parseInt(page, "page", 1, 1, Integer.MAX_VALUE);
-        int pageSize = parseInt(size, "size",
-                Math.min(config.getDefaultPageSize(), AgentFeedService.MAX_PAGE_SIZE),
-                1, AgentFeedService.MAX_PAGE_SIZE);
+        int pageSize = parseInt(size, "size", 50, 1, AgentFeedService.MAX_PAGE_SIZE);
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("API-Version", AppConfig.AGENT_API_VERSION);

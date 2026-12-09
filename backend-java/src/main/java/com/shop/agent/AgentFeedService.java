@@ -24,12 +24,10 @@ public class AgentFeedService {
     public static final int MAX_PAGE_SIZE = 100;
 
     private static final String SELECT_PRODUCTS =
-            "SELECT p.*, c.name AS category_name, c.parent_id AS parent_category_id, "
-                    + "pc.name AS parent_category_name, "
+            "SELECT p.*, c.name AS category_name, "
                     + "(SELECT COALESCE(SUM(sr.quantity), 0) FROM stock_reservation sr "
                     + "WHERE sr.product_id = p.id AND sr.status = 'ACTIVE') AS reserved_stock "
                     + "FROM product p JOIN category c ON c.id = p.category_id "
-                    + "LEFT JOIN category pc ON pc.id = c.parent_id "
                     + "WHERE p.status = 'ON_SALE' "
                     + "ORDER BY p.published_at DESC, p.rowid DESC LIMIT ? OFFSET ?";
 
@@ -69,7 +67,7 @@ public class AgentFeedService {
                 item.put("name", Jdbc.strOf(row, "name"));
                 item.put("price", Jdbc.intOf(row, "price_cents"));
                 item.put("stock", available);
-                item.put("category", category(row));
+                item.put("category", Jdbc.strOf(row, "category_name"));
                 item.put("description", Jdbc.strOf(row, "description"));
                 item.put("images", images.getOrDefault(productId, Collections.<String>emptyList()));
                 item.put("attributes", attributes.getOrDefault(productId,
@@ -80,27 +78,12 @@ public class AgentFeedService {
             }
 
             Map<String, Object> result = new LinkedHashMap<>();
-            result.put("object", "list");
-            result.put("items", items);
             result.put("page", page);
             result.put("size", size);
             result.put("total", totalCount);
-            result.put("has_more", (long) page * size < totalCount);
+            result.put("products", items);
             return result;
         });
-    }
-
-    /** 类别信息：商品挂在二级类别下，同时给出父类别便于智能体归类。 */
-    private Map<String, Object> category(Map<String, Object> row) {
-        String name = Jdbc.strOf(row, "category_name");
-        String parentName = Jdbc.strOf(row, "parent_category_name");
-        Map<String, Object> category = new LinkedHashMap<>();
-        category.put("id", Jdbc.strOf(row, "category_id"));
-        category.put("name", name);
-        category.put("parent_id", Jdbc.strOf(row, "parent_category_id"));
-        category.put("parent_name", parentName);
-        category.put("path", parentName == null ? name : parentName + " / " + name);
-        return category;
     }
 
     /** 批量读取商品图片，保持上架时的排序。 */

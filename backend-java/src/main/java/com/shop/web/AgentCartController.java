@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Map;
 
@@ -45,8 +46,9 @@ public class AgentCartController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
+        String baseUrl = baseUrl();
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "POST", "/carts", 201,
-                () -> cartService.create(agent.id, body));
+                () -> cartService.create(agent.id, body, baseUrl));
         return respond(result);
     }
 
@@ -57,7 +59,7 @@ public class AgentCartController {
             @RequestHeader(value = "Authorization", required = false) String authorization,
             @RequestHeader(value = "API-Version", required = false) String apiVersion) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
-        return respond(cartService.get(agent.id, cartId), 200, false);
+        return respond(cartService.get(agent.id, cartId, baseUrl()), 200, false);
     }
 
     /** 全量替换购物车明细；绑定客户时同步覆盖其 Web 购物车。 */
@@ -69,8 +71,9 @@ public class AgentCartController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
+        String baseUrl = baseUrl();
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "PUT", "/carts/" + cartId, 200,
-                () -> cartService.replace(agent.id, cartId, body));
+                () -> cartService.replace(agent.id, cartId, body, baseUrl));
         return respond(result);
     }
 
@@ -82,9 +85,14 @@ public class AgentCartController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
+        String baseUrl = baseUrl();
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "POST",
-                "/carts/" + cartId + "/cancel", 200, () -> cartService.cancel(agent.id, cartId));
+                "/carts/" + cartId + "/cancel", 200, () -> cartService.cancel(agent.id, cartId, baseUrl));
         return respond(result);
+    }
+
+    private String baseUrl() {
+        return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
     }
 
     private ResponseEntity<Map<String, Object>> respond(AgentResult result) {

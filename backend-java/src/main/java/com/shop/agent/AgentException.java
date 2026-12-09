@@ -32,15 +32,15 @@ public class AgentException extends RuntimeException {
         return param;
     }
 
-    /** 错误类型：认证 / 请求参数 / 服务端。 */
+    /** 错误类型：对齐 ACP 的 type 枚举（invalid_request / request_not_idempotent / processing_error）。 */
     public String getType() {
-        if (status == 401) {
-            return "authentication_error";
+        if (status == 409) {
+            return "request_not_idempotent";
         }
         if (status >= 500) {
-            return "api_error";
+            return "processing_error";
         }
-        return "invalid_request_error";
+        return "invalid_request";
     }
 
     public static AgentException unauthorized(String message) {

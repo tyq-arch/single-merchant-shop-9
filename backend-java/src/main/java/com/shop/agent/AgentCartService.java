@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Connection;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -41,7 +42,7 @@ public class AgentCartService {
 
     // --------------------------- 写操作 ---------------------------
 
-    public Map<String, Object> create(String agentId, Map<String, Object> body) {
+    public Map<String, Object> create(String agentId, Map<String, Object> body, String baseUrl) {
         Buyer buyer = parseBuyer(body == null ? null : body.get("buyer"));
         boolean importWeb = boolValue(body == null ? null : body.get("import_web_cart"), "import_web_cart");
         boolean syncWeb = boolValue(body == null ? null : body.get("sync_web_cart"), "sync_web_cart", true);
@@ -79,17 +80,17 @@ public class AgentCartService {
                 mirrorToWebCart(conn, buyer.customerId, items, now);
                 synced = true;
             }
-            return finish(conn, loadCart(conn, agentId, id), synced, importWeb);
+            return finish(conn, loadCart(conn, agentId, id), synced, importWeb, baseUrl);
         });
     }
 
-    public Map<String, Object> replace(String agentId, String cartId, Map<String, Object> body) {
+    public Map<String, Object> replace(String agentId, String cartId, Map<String, Object> body,
+                                       String baseUrl) {
         boolean importWeb = boolValue(body == null ? null : body.get("import_web_cart"), "import_web_cart");
         boolean syncWeb = boolValue(body == null ? null : body.get("sync_web_cart"), "sync_web_cart", true);
 
         return db.transaction(conn -> {
             Map<String, Object> cart = loadCart(conn, agentId, cartId);
-            requireUsable(cart);
             String customerId = Jdbc.strOf(cart, "buyer_customer_id");
 
             List<ItemInput> items;
@@ -117,26 +118,26 @@ public class AgentCartService {
                 mirrorToWebCart(conn, customerId, items, now);
                 synced = true;
             }
-            return finish(conn, loadCart(conn, agentId, cartId), synced, importWeb);
+            return finish(conn, loadCart(conn, agentId, cartId), synced, importWeb, baseUrl);
         });
     }
 
-    public Map<String, Object> cancel(String agentId, String cartId) {
+    public Map<String, Object> cancel(String agentId, String cartId, String baseUrl) {
         return db.transaction(conn -> {
             Map<String, Object> cart = loadCart(conn, agentId, cartId);
-            if (!STATUS_CANCELLED.equals(Jdbc.strOf(cart, "status"))) {
-                String now = Utils.nowIso();
-                Jdbc.update(conn, "UPDATE agent_cart SET status = ?, updated_at = ? WHERE id = ?",
-                        STATUS_CANCELLED, now, cartId);
-            }
-            return finish(conn, loadCart(conn, agentId, cartId), false, null);
+            // 协议要求返回「取消前的最终购物车状态」；取消后再访问该 id 返回 404。
+            Map<String, Object> result = finish(conn, cart, false, null, baseUrl);
+            String now = Utils.nowIso();
+            Jdbc.update(conn, "UPDATE agent_cart SET status = ?, updated_at = ? WHERE id = ?",
+                    STATUS_CANCELLED, now, cartId);
+            return result;
         });
     }
 
     // --------------------------- 读操作 ---------------------------
 
-    public Map<String, Object> get(String agentId, String cartId) {
-        return db.read(conn -> view(conn, loadCart(conn, agentId, cartId)));
+    public Map<String, Object> get(String agentId, String cartId, String baseUrl) {
+        return db.read(conn -> view(conn, loadCart(conn, agentId, cartId), baseUrl));
     }
 
     private Map<String, Object> loadCart(Connection conn, String agentId, String cartId) throws Exception {
@@ -148,18 +149,15 @@ public class AgentCartService {
         if (AgentTime.isExpired(Jdbc.strOf(cart, "expires_at"), Utils.nowIso())) {
             throw AgentException.notFound("CART_NOT_FOUND", "购物车已过期");
         }
+        if (STATUS_CANCELLED.equals(Jdbc.strOf(cart, "status"))) {
+            throw AgentException.notFound("CART_NOT_FOUND", "购物车已取消");
+        }
         return cart;
     }
 
-    private void requireUsable(Map<String, Object> cart) {
-        if (!STATUS_OPEN.equals(Jdbc.strOf(cart, "status"))) {
-            throw AgentException.invalidParams("购物车已取消，不能再修改", "line_items");
-        }
-    }
-
     private Map<String, Object> finish(Connection conn, Map<String, Object> cart,
-                                       boolean synced, Boolean imported) throws Exception {
-        Map<String, Object> result = view(conn, cart);
+                                       boolean synced, Boolean imported, String baseUrl) throws Exception {
+        Map<String, Object> result = view(conn, cart, baseUrl);
         Object webCart = result.get("web_cart");
         if (webCart instanceof Map) {
             @SuppressWarnings("unchecked")
@@ -172,7 +170,8 @@ public class AgentCartService {
         return result;
     }
 
-    private Map<String, Object> view(Connection conn, Map<String, Object> cart) throws Exception {
+    private Map<String, Object> view(Connection conn, Map<String, Object> cart, String baseUrl)
+            throws Exception {
         String cartId = Jdbc.strOf(cart, "id");
         List<Map<String, Object>> rows = Jdbc.query(conn,
                 "SELECT i.*, p.name AS product_name, p.price_cents AS current_price, p.status AS product_status "
@@ -189,26 +188,32 @@ public class AgentCartService {
             int lineTotal = unitPrice * quantity;
             subtotal += lineTotal;
 
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("id", productId);
+            item.put("name", Jdbc.strOf(row, "product_name"));
+            item.put("unit_amount", unitPrice);
+
+            Map<String, Object> lineTotalEntry = new LinkedHashMap<>();
+            lineTotalEntry.put("type", "subtotal");
+            lineTotalEntry.put("amount", lineTotal);
+
             Map<String, Object> line = new LinkedHashMap<>();
-            line.put("id", productId);
-            line.put("object", "line_item");
-            line.put("sku", productId);
-            line.put("name", Jdbc.strOf(row, "product_name"));
+            line.put("id", Jdbc.strOf(row, "id"));
+            line.put("item", item);
             line.put("quantity", quantity);
-            line.put("unit_price", unitPrice);
-            line.put("subtotal", lineTotal);
-            line.put("currency", "CNY");
+            line.put("totals", Arrays.asList(lineTotalEntry));
             line.put("available_stock", available(conn, productId));
             line.put("image_url", primaryImage(conn, productId));
             line.put("product_status", Jdbc.strOf(row, "product_status"));
             lineItems.add(line);
         }
 
-        Map<String, Object> totals = new LinkedHashMap<>();
-        totals.put("subtotal", subtotal);
-        totals.put("total", subtotal);
-        totals.put("currency", "CNY");
-        totals.put("estimated", true);
+        Map<String, Object> subtotalEntry = new LinkedHashMap<>();
+        subtotalEntry.put("type", "subtotal");
+        subtotalEntry.put("amount", subtotal);
+        Map<String, Object> totalEntry = new LinkedHashMap<>();
+        totalEntry.put("type", "total");
+        totalEntry.put("amount", subtotal);
 
         String email = Jdbc.strOf(cart, "buyer_email");
         String customerId = Jdbc.strOf(cart, "buyer_customer_id");
@@ -228,17 +233,19 @@ public class AgentCartService {
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", cartId);
-        result.put("object", "cart");
-        result.put("status", Jdbc.strOf(cart, "status"));
-        result.put("buyer", buyer);
-        result.put("currency", "CNY");
         result.put("line_items", lineItems);
-        result.put("totals", totals);
-        result.put("web_cart", webCart);
-        result.put("continue_url", "/checkout?cart=" + cartId);
+        if (buyer != null) {
+            result.put("buyer", buyer);
+        }
+        result.put("currency", "CNY");
+        result.put("totals", Arrays.asList(subtotalEntry, totalEntry));
+        result.put("continue_url", baseUrl + "/cart?agent_cart=" + cartId);
+        result.put("expires_at", AgentTime.iso(Jdbc.strOf(cart, "expires_at")));
         result.put("created_at", AgentTime.iso(Jdbc.strOf(cart, "created_at")));
         result.put("updated_at", AgentTime.iso(Jdbc.strOf(cart, "updated_at")));
-        result.put("expires_at", AgentTime.iso(Jdbc.strOf(cart, "expires_at")));
+        if (webCart != null) {
+            result.put("web_cart", webCart);
+        }
         return result;
     }
 
