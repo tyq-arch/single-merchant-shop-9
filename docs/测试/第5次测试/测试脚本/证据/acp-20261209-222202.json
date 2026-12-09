@@ -1,0 +1,1652 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "run_at": "2026-12-09 22:22:02",
+  "version": "737efb6",
+  "total": 64,
+  "passed": 63,
+  "results": [
+    {
+      "id": "K01",
+      "module": "契约Schema",
+      "title": "feed 顶层含 page/size/total/products",
+      "expected": "4 个键且类型正确",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "键 ['page', 'size', 'total', 'products']",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K02",
+      "module": "契约Schema",
+      "title": "feed 商品 11 个协议字段齐全",
+      "expected": "字段齐全",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "共 27 件",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K03",
+      "module": "契约Schema",
+      "title": "price / stock 为整数（分为单位）",
+      "expected": "全部整数",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "非整数 []",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K04",
+      "module": "契约Schema",
+      "title": "时间字段为 ISO 8601 UTC（Z 结尾）",
+      "expected": "全部匹配",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "不匹配 []",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K05",
+      "module": "契约Schema",
+      "title": "images 全部为绝对 URL",
+      "expected": "全部 http 开头",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "共 0 张",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K06",
+      "module": "契约Schema",
+      "title": "attributes 为对象类型",
+      "expected": "dict",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K07",
+      "module": "契约Schema",
+      "title": "sku 与 id 一致（每商品=一个 SKU）",
+      "expected": "sku == id",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 22,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 22,
+      "resp_len": 7504
+    },
+    {
+      "id": "K08",
+      "module": "契约Schema",
+      "title": "创建购物车返回 201",
+      "expected": "201",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"line_items\":[{\"id\":\"b00c6c68c924495f9258e201791bb625\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "k-A826121-1"
+        },
+        "elapsed_ms": 29,
+        "resp_len": 612
+      },
+      "elapsed_ms": 29,
+      "resp_len": 612
+    },
+    {
+      "id": "K09",
+      "module": "契约Schema",
+      "title": "购物车顶层字段齐全",
+      "expected": "id/line_items/currency/totals/expires_at",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"line_items\":[{\"id\":\"b00c6c68c924495f9258e201791bb625\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "键 ['id', 'line_items', 'currency', 'totals', 'continue_url', 'expires_at', 'created_at', 'updated_at']",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "k-A826121-1"
+        },
+        "elapsed_ms": 29,
+        "resp_len": 612
+      },
+      "elapsed_ms": 29,
+      "resp_len": 612
+    },
+    {
+      "id": "K10",
+      "module": "契约Schema",
+      "title": "currency 为 CNY",
+      "expected": "CNY",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"line_items\":[{\"id\":\"b00c6c68c924495f9258e201791bb625\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "k-A826121-1"
+        },
+        "elapsed_ms": 29,
+        "resp_len": 612
+      },
+      "elapsed_ms": 29,
+      "resp_len": 612
+    },
+    {
+      "id": "K11",
+      "module": "契约Schema",
+      "title": "line_item 结构符合协议",
+      "expected": "id/item.unit_amount/quantity/totals",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"line_items\":[{\"id\":\"b00c6c68c924495f9258e201791bb625\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "k-A826121-1"
+        },
+        "elapsed_ms": 29,
+        "resp_len": 612
+      },
+      "elapsed_ms": 29,
+      "resp_len": 612
+    },
+    {
+      "id": "K12",
+      "module": "契约Schema",
+      "title": "totals 为 [{type, amount}] 且 amount 为整数",
+      "expected": "结构正确且≥2 项",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"line_items\":[{\"id\":\"b00c6c68c924495f9258e201791bb625\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5b69341b3e6f4ca99c9bcbed171f0383\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "k-A826121-1"
+        },
+        "elapsed_ms": 29,
+        "resp_len": 612
+      },
+      "elapsed_ms": 29,
+      "resp_len": 612
+    },
+    {
+      "id": "D01",
+      "module": "发现文档",
+      "title": "发现文档可解析且声明 capabilities",
+      "expected": "含 product_feed/carts",
+      "status": 200,
+      "raw": "{\"name\":\"single-merchant-shop\",\"protocol\":{\"name\":\"acp\",\"supported_versions\":[\"2026-11-19\"]},\"transports\":[\"rest\"],\"capabilities\":{\"services\":[\"product_feed\",\"carts\"]},\"endpoints\":{\"product_feed\":\"http://127.0.0.1:8000/api/agent/feed\",\"carts\":\"http://127.0.0.1:8000/carts\"}}",
+      "result": "PASS",
+      "note": "{\"services\": [\"product_feed\", \"carts\"]}",
+      "req": {
+        "method": "GET",
+        "path": "/.well-known/acp.json",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 2,
+        "resp_len": 274
+      },
+      "elapsed_ms": 2,
+      "resp_len": 274
+    },
+    {
+      "id": "D02",
+      "module": "发现文档",
+      "title": "声明的 product_feed 端点真实可调",
+      "expected": "200",
+      "status": 200,
+      "raw": "{\"name\":\"single-merchant-shop\",\"protocol\":{\"name\":\"acp\",\"supported_versions\":[\"2026-11-19\"]},\"transports\":[\"rest\"],\"capabilities\":{\"services\":[\"product_feed\",\"carts\"]},\"endpoints\":{\"product_feed\":\"http://127.0.0.1:8000/api/agent/feed\",\"carts\":\"http://127.0.0.1:8000/carts\"}}",
+      "result": "PASS",
+      "note": "http://127.0.0.1:8000/api/agent/feed",
+      "req": {
+        "method": "GET",
+        "path": "/.well-known/acp.json",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 2,
+        "resp_len": 274
+      },
+      "elapsed_ms": 2,
+      "resp_len": 274
+    },
+    {
+      "id": "D03",
+      "module": "发现文档",
+      "title": "按文档声明的地址真实请求 feed",
+      "expected": "200",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 8,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 8,
+      "resp_len": 7504
+    },
+    {
+      "id": "D04",
+      "module": "发现文档",
+      "title": "supported_versions 含 2026-11-19",
+      "expected": "含该版本",
+      "status": 200,
+      "raw": "{\"name\":\"single-merchant-shop\",\"protocol\":{\"name\":\"acp\",\"supported_versions\":[\"2026-11-19\"]},\"transports\":[\"rest\"],\"capabilities\":{\"services\":[\"product_feed\",\"carts\"]},\"endpoints\":{\"product_feed\":\"http://127.0.0.1:8000/api/agent/feed\",\"carts\":\"http://127.0.0.1:8000/carts\"}}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 8,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 8,
+      "resp_len": 7504
+    },
+    {
+      "id": "S01",
+      "module": "鉴权隔离",
+      "title": "agent 接口无 token → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"UNAUTHORIZED\",\"message\":\"缺少 Authorization: Bearer <token>\",\"param\":null}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 1,
+        "resp_len": 106
+      },
+      "elapsed_ms": 1,
+      "resp_len": 106
+    },
+    {
+      "id": "S02",
+      "module": "鉴权隔离",
+      "title": "错误返回统一错误对象 {type,code,message,param}",
+      "expected": "含 4 键",
+      "status": 401,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"UNAUTHORIZED\",\"message\":\"缺少 Authorization: Bearer <token>\",\"param\":null}",
+      "result": "PASS",
+      "note": "{\"type\": \"invalid_request\", \"code\": \"UNAUTHORIZED\", \"message\": \"缺少 Authorization",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 1,
+        "resp_len": 106
+      },
+      "elapsed_ms": 1,
+      "resp_len": 106
+    },
+    {
+      "id": "S03",
+      "module": "鉴权隔离",
+      "title": "错误 token → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"UNAUTHORIZED\",\"message\":\"Bearer Token 无效或已吊销\",\"param\":null}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 3,
+        "resp_len": 93
+      },
+      "elapsed_ms": 3,
+      "resp_len": 93
+    },
+    {
+      "id": "S04",
+      "module": "鉴权隔离",
+      "title": "客户 token 调 agent 接口 → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"UNAUTHORIZED\",\"message\":\"Bearer Token 无效或已吊销\",\"param\":null}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 14,
+        "resp_len": 93
+      },
+      "elapsed_ms": 14,
+      "resp_len": 93
+    },
+    {
+      "id": "S05",
+      "module": "鉴权隔离",
+      "title": "卖家 token 调 agent 接口 → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"UNAUTHORIZED\",\"message\":\"Bearer Token 无效或已吊销\",\"param\":null}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 3,
+        "resp_len": 93
+      },
+      "elapsed_ms": 3,
+      "resp_len": 93
+    },
+    {
+      "id": "S06",
+      "module": "鉴权隔离",
+      "title": "agent token 调客户接口 → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"登录已失效，请重新登录\"}}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/customer/orders",
+        "body": null,
+        "headers": {
+          "Authorization": "***"
+        },
+        "elapsed_ms": 11,
+        "resp_len": 57
+      },
+      "elapsed_ms": 11,
+      "resp_len": 57
+    },
+    {
+      "id": "S07",
+      "module": "鉴权隔离",
+      "title": "agent token 调卖家接口 → 401",
+      "expected": "401",
+      "status": 401,
+      "raw": "{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"登录已失效，请重新登录\"}}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "GET",
+        "path": "/api/seller/orders",
+        "body": null,
+        "headers": {
+          "Authorization": "***"
+        },
+        "elapsed_ms": 10,
+        "resp_len": 57
+      },
+      "elapsed_ms": 10,
+      "resp_len": 57
+    },
+    {
+      "id": "I01",
+      "module": "幂等",
+      "title": "同一 Idempotency-Key 重复 POST → 返回同一购物车",
+      "expected": "同一 id",
+      "status": 201,
+      "raw": "{\"id\":\"cart_376bae382b6e471f82699fcbbd606c69\",\"line_items\":[{\"id\":\"18f1431be7e647a0aea81338712db77d\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8900},{\"type\":\"total\",\"amount\":8900}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_376bae382b6e471f82699fcbbd606c69\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "cart_376bae382b6e471f82699fcbbd606c69 vs cart_376bae382b6e471f82699fcbbd606c69",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "idem-A826121-a"
+        },
+        "elapsed_ms": 7,
+        "resp_len": 609
+      },
+      "elapsed_ms": 7,
+      "resp_len": 609
+    },
+    {
+      "id": "I02",
+      "module": "幂等",
+      "title": "重放请求带 Idempotent-Replayed: true",
+      "expected": "true",
+      "status": 201,
+      "raw": "{\"id\":\"cart_376bae382b6e471f82699fcbbd606c69\",\"line_items\":[{\"id\":\"18f1431be7e647a0aea81338712db77d\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8900},{\"type\":\"total\",\"amount\":8900}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_376bae382b6e471f82699fcbbd606c69\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "头=true",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "idem-A826121-a"
+        },
+        "elapsed_ms": 7,
+        "resp_len": 609
+      },
+      "elapsed_ms": 7,
+      "resp_len": 609
+    },
+    {
+      "id": "I03",
+      "module": "幂等",
+      "title": "缺少 Idempotency-Key → 400",
+      "expected": "400",
+      "status": 400,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"INVALID_PARAMS\",\"message\":\"缺少 Idempotency-Key 请求头（UUID，≤255 字符）\",\"param\":\"Idempotency-Key\"}",
+      "result": "PASS",
+      "note": null,
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 5,
+        "resp_len": 125
+      },
+      "elapsed_ms": 5,
+      "resp_len": 125
+    },
+    {
+      "id": "I04",
+      "module": "幂等",
+      "title": "Idempotency-Key 超长（300 字符）→ 400",
+      "expected": "400",
+      "status": 400,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"INVALID_PARAMS\",\"message\":\"Idempotency-Key 长度不能超过 255 个字符\",\"param\":\"Idempotency-Key\"}",
+      "result": "PASS",
+      "note": null,
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "elapsed_ms": 6,
+        "resp_len": 119
+      },
+      "elapsed_ms": 6,
+      "resp_len": 119
+    },
+    {
+      "id": "I05",
+      "module": "幂等",
+      "title": "不同 key → 生成不同购物车",
+      "expected": "不同 id",
+      "status": 201,
+      "raw": "{\"id\":\"cart_36f0cdcb0a714142b524138a94c73808\",\"line_items\":[{\"id\":\"1bfcf52941ab4a7495c0381943595a7e\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8900},{\"type\":\"total\",\"amount\":8900}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_36f0cdcb0a714142b524138a94c73808\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "新 cart_36f0cdcb0a714142b524138a94c73808",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "idem-A826121-b"
+        },
+        "elapsed_ms": 31,
+        "resp_len": 609
+      },
+      "elapsed_ms": 31,
+      "resp_len": 609
+    },
+    {
+      "id": "I06",
+      "module": "幂等",
+      "title": "同 key 但 body 不同 → 返回首次结果不改写",
+      "expected": "仍是首次的 quantity=1",
+      "status": 201,
+      "raw": "{\"id\":\"cart_376bae382b6e471f82699fcbbd606c69\",\"line_items\":[{\"id\":\"18f1431be7e647a0aea81338712db77d\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8900},{\"type\":\"total\",\"amount\":8900}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_376bae382b6e471f82699fcbbd606c69\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "quantity=1",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 9
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "idem-A826121-a"
+        },
+        "elapsed_ms": 8,
+        "resp_len": 609
+      },
+      "elapsed_ms": 8,
+      "resp_len": 609
+    },
+    {
+      "id": "I07",
+      "module": "幂等",
+      "title": "重放请求不新增购物车记录",
+      "expected": "0 条新增",
+      "status": "200",
+      "raw": "{\"rows_before\": 174, \"rows_after\": 174}",
+      "result": "PASS",
+      "note": "agent_cart 前 174 → 后 174",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 9
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "idem-A826121-a"
+        },
+        "elapsed_ms": 8,
+        "resp_len": 609
+      },
+      "elapsed_ms": 8,
+      "resp_len": 609
+    },
+    {
+      "id": "P01",
+      "module": "并发",
+      "title": "8 线程同 key 并发创建 → 全部返回同一购物车",
+      "expected": "1 个不同 id",
+      "status": "200",
+      "raw": "[[201, \"cart_5d2adf05663b45c8817a8cf5912e61c7\"], [201, \"cart_5d2adf05663b45c8817a8cf5912e61c7\"], [201, \"cart_5d2adf05663b45c8817a8cf5912e61c7\"], [201, \"cart_5d2adf05663b45c8817a8cf5912e61c7\"]]",
+      "result": "PASS",
+      "note": "不同 id 1 个，成功 8",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "conc-A826121"
+        },
+        "elapsed_ms": 106,
+        "resp_len": 609
+      },
+      "elapsed_ms": 106,
+      "resp_len": 609
+    },
+    {
+      "id": "P02",
+      "module": "并发",
+      "title": "8 线程同 key 并发 → 库里只新增 1 条",
+      "expected": "新增 1",
+      "status": "200",
+      "raw": "{\n \"cart_rows_before\": 174,\n \"cart_rows_after\": 182,\n \"rows_added\": 8,\n \"thread_results\": [\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  },\n  {\n   \"http\": 201,\n   \"cart_id\": \"cart_5d2adf05663b45c8817\"\n  }\n ]\n}",
+      "result": "FAIL",
+      "note": "agent_cart 前 174 → 后 182（新增 8 条）；8 个响应返回 1 个不同 id",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "conc-A826121"
+        },
+        "elapsed_ms": 106,
+        "resp_len": 609
+      },
+      "elapsed_ms": 106,
+      "resp_len": 609
+    },
+    {
+      "id": "P03",
+      "module": "并发",
+      "title": "6 线程不同 key 并发 → 6 个不同购物车",
+      "expected": "6 个",
+      "status": "200",
+      "raw": "[[201, \"cart_0a4a633916d34cbcac667b00fc676caa\"], [201, \"cart_c7e541b11545424a8389f272b9aeeee2\"], [201, \"cart_34a5b20747e54de78e80a62f188a61be\"]]",
+      "result": "PASS",
+      "note": "不同 id 6",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "par-A826121-5"
+        },
+        "elapsed_ms": 109,
+        "resp_len": 598
+      },
+      "elapsed_ms": 109,
+      "resp_len": 598
+    },
+    {
+      "id": "P04",
+      "module": "并发",
+      "title": "5 线程并发 PUT 同一购物车 → 无脏写，最终为某一次的值",
+      "expected": "最终 quantity ∈ 1..5",
+      "status": 200,
+      "raw": "{\"id\":\"cart_376bae382b6e471f82699fcbbd606c69\",\"line_items\":[{\"id\":\"47009acadca74071837a12ddf9ad9e00\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17800},{\"type\":\"total\",\"amount\":17800}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_376bae382b6e471f82699fcbbd606c69\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "成功 5/5，最终 quantity=2",
+      "req": {
+        "method": "GET",
+        "path": "/carts/cart_376bae382b6e471f82699fcbbd606c69",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 7,
+        "resp_len": 612
+      },
+      "elapsed_ms": 7,
+      "resp_len": 612
+    },
+    {
+      "id": "M01",
+      "module": "金额精度",
+      "title": "89.00 元 → feed price = 8900 分",
+      "expected": "8900",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "8900",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 17,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 17,
+      "resp_len": 7504
+    },
+    {
+      "id": "M02",
+      "module": "金额精度",
+      "title": "0.01 元 → feed price = 1 分",
+      "expected": "1",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":5,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"n",
+      "result": "PASS",
+      "note": "1",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 17,
+        "resp_len": 7504
+      },
+      "elapsed_ms": 17,
+      "resp_len": 7504
+    },
+    {
+      "id": "M03",
+      "module": "金额精度",
+      "title": "行小计 = unit_amount × quantity（整数运算）",
+      "expected": "2 条明细且全部相等",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5af18b1a3df14d308f2e0c90e6a8dd8e\",\"line_items\":[{\"id\":\"edc98b4aa86c4a8c866d5e1e8e1303c1\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"},{\"id\":\"80e4645a213c4f5a90d5ec8dcd00f30a\",\"item\":{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"unit_amount\":1},\"quantity\":3,\"totals\":[{\"type\":\"subtotal\",\"amount\":3}],\"available_stock\":100,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17803},{\"type\":\"total\",\"amount\":17803}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5af18b1a3df14d308f2e0c90e6a8dd8e\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "8900×2 | 1×3",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            },
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 3
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "amt-A826121"
+        },
+        "elapsed_ms": 20,
+        "resp_len": 861
+      },
+      "elapsed_ms": 20,
+      "resp_len": 861
+    },
+    {
+      "id": "M04",
+      "module": "金额精度",
+      "title": "总计 = 各行小计之和",
+      "expected": "17803",
+      "status": 201,
+      "raw": "{\"id\":\"cart_5af18b1a3df14d308f2e0c90e6a8dd8e\",\"line_items\":[{\"id\":\"edc98b4aa86c4a8c866d5e1e8e1303c1\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":17800}],\"available_stock\":5,\"image_url\":null,\"product_status\":\"ON_SALE\"},{\"id\":\"80e4645a213c4f5a90d5ec8dcd00f30a\",\"item\":{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"unit_amount\":1},\"quantity\":3,\"totals\":[{\"type\":\"subtotal\",\"amount\":3}],\"available_stock\":100,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":17803},{\"type\":\"total\",\"amount\":17803}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_5af18b1a3df14d308f2e0c90e6a8dd8e\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "subtotal=17803 total=17803",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 2
+            },
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 3
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "amt-A826121"
+        },
+        "elapsed_ms": 20,
+        "resp_len": 861
+      },
+      "elapsed_ms": 20,
+      "resp_len": 861
+    },
+    {
+      "id": "M05",
+      "module": "金额精度",
+      "title": "大额 99999.00×3 = 29999700 分，无溢出无浮点误差",
+      "expected": "29999700",
+      "status": 201,
+      "raw": "{\"id\":\"cart_609f584ed10c4147b0fa600bcd1e8cb7\",\"line_items\":[{\"id\":\"83339383e02f49cb8076bd3787a2864e\",\"item\":{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"unit_amount\":9999900},\"quantity\":3,\"totals\":[{\"type\":\"subtotal\",\"amount\":29999700}],\"available_stock\":3,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":29999700},{\"type\":\"total\",\"amount\":29999700}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_609f584ed10c4147b0fa600bcd1e8cb7\",\"expires_at\":\"2026-12-10T14:22:01Z\",\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}",
+      "result": "PASS",
+      "note": "{'subtotal': 29999700, 'total': 29999700}",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "03c0d076066b4b838da651b057a3fcbb",
+              "quantity": 3
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "big-A826121"
+        },
+        "elapsed_ms": 20,
+        "resp_len": 622
+      },
+      "elapsed_ms": 20,
+      "resp_len": 622
+    },
+    {
+      "id": "R01",
+      "module": "实时一致性",
+      "title": "后台改库存后 feed 立即反映（5 → 42）",
+      "expected": "42",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"",
+      "result": "PASS",
+      "note": "5 → 42",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 18,
+        "resp_len": 7505
+      },
+      "elapsed_ms": 18,
+      "resp_len": 7505
+    },
+    {
+      "id": "R02",
+      "module": "实时一致性",
+      "title": "商品下架后 feed 不再返回",
+      "expected": "不含该商品",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":26,\"products\":[{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"name\":\"八十九元_A825813\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"abd768beb64741de9a88a92be344fadc\",\"sku\":\"abd768beb64741de9a88a92be344fadc\",",
+      "result": "PASS",
+      "note": "下架商品在 feed 中: False",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 15,
+        "resp_len": 7235
+      },
+      "elapsed_ms": 15,
+      "resp_len": 7235
+    },
+    {
+      "id": "R03",
+      "module": "实时一致性",
+      "title": "智能体建购物车不扣库存（AC-009）",
+      "expected": "库存不变",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"",
+      "result": "PASS",
+      "note": "42 → 42",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=50",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 20,
+        "resp_len": 7505
+      },
+      "elapsed_ms": 20,
+      "resp_len": 7505
+    },
+    {
+      "id": "R04",
+      "module": "实时一致性",
+      "title": "feed 价格与商城一致（分）",
+      "expected": "全部一致",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",",
+      "result": "PASS",
+      "note": "比对 27 件",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 12,
+        "resp_len": 7506
+      },
+      "elapsed_ms": 12,
+      "resp_len": 7506
+    },
+    {
+      "id": "R05",
+      "module": "实时一致性",
+      "title": "feed 库存与商城一致",
+      "expected": "全部一致",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",",
+      "result": "PASS",
+      "note": "比对 27 件",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 12,
+        "resp_len": 7506
+      },
+      "elapsed_ms": 12,
+      "resp_len": 7506
+    },
+    {
+      "id": "A01",
+      "module": "属性",
+      "title": "未配置属性的商品 → attributes 为空对象",
+      "expected": "{}",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",",
+      "result": "PASS",
+      "note": "{}",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 9,
+        "resp_len": 7506
+      },
+      "elapsed_ms": 9,
+      "resp_len": 7506
+    },
+    {
+      "id": "A02",
+      "module": "属性",
+      "title": "配置过属性的商品 → feed 返回该属性",
+      "expected": "含 颜色/容量",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",",
+      "result": "PASS",
+      "note": "{\"颜色\": \"黑\", \"容量\": \"64G\"}",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 9,
+        "resp_len": 7506
+      },
+      "elapsed_ms": 9,
+      "resp_len": 7506
+    },
+    {
+      "id": "A03",
+      "module": "属性",
+      "title": "属性值为字符串类型且原样返回",
+      "expected": "字符串",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":100,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",",
+      "result": "PASS",
+      "note": "str",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=100",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 9,
+        "resp_len": 7506
+      },
+      "elapsed_ms": 9,
+      "resp_len": 7506
+    },
+    {
+      "id": "A04",
+      "module": "属性",
+      "title": "商城商品详情可访问（attributes 仅在 feed 暴露，记录现状）",
+      "expected": "200",
+      "status": 200,
+      "raw": "{\"product\":{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"description\":\"x\",\"price\":0.01,\"price_cents\":1,\"stock\":100,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"category_name\":\"A小类A826121\",\"parent_category_id\":\"5db1c6ac92184ba4aee9e9a9a3018aaa\",\"parent_category_name\":\"A大类A826121\",\"published_at\":\"2026-12-09 22:22:01\",\"created_at\":\"2026-12-09 22:22:01\",\"updated_at\":\"2026-12-09 22:22:01\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":100},\"can_buy\":true}",
+      "result": "PASS",
+      "note": "详情 attributes=null",
+      "req": {
+        "method": "GET",
+        "path": "/api/products/3e8a9a4e83a64a9abaea7a8d06b1766b",
+        "body": null,
+        "headers": {},
+        "elapsed_ms": 3,
+        "resp_len": 535
+      },
+      "elapsed_ms": 3,
+      "resp_len": 535
+    },
+    {
+      "id": "G01",
+      "module": "商城回归",
+      "title": "公开商品列表仍可用",
+      "expected": "200 且有数据",
+      "status": 200,
+      "raw": "{\"items\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"description\":\"x\",\"price\":99999.0,\"price_cents\":9999900,\"stock\":3,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"category_name\":\"A小类A826121\",\"parent_category_id\":\"5db1c6ac92184ba4aee9e9a9a3018aaa\",\"parent_category_name\":\"A大类A826121\",\"published_at\":\"2026-12-09 22:22:01\",\"created_at\":\"2026-12-09 22:22:01\",\"updated_at\":\"2026-12-09 22:22:01\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":3},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"description\":\"x\",\"price\":0.01,\"price_cents\":1,\"stock\":100,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"category_name\":\"A小类A826121\",\"parent_category_id\":\"5db1c6ac92184ba4aee9e9a9a3018aaa\",\"parent_category_name\":\"A大类A826121\",\"published_at\":\"2026-12-09 22:22:01\",\"created_at\":\"2026-12-09 22:22:01\",\"updated_at\":\"2026-12-09 22:22:01\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":100},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"description\":\"x\",\"price\":89.0,\"price_cents\":8900,\"stock\":42,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"category_name\":\"A小类A826121\",\"parent_category_id\":\"5db1c6ac92184ba4aee9e9a9a3018aaa\",\"parent_category_name\":\"A大类A826121\",\"published_at\":\"2026-12-09 22:22:01\",\"created_at\":\"2026-12-09 22:22:01\",\"updated_at\":\"2026-12-09 22:22:01\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":42},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"description\":\"x\",\"price\":99999.0,\"price_cents\":9999900,\"stock\":3,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"cad7375128e84c5f8f87f75980059aa7\",\"category_name\":\"A小类A826081\",\"parent_category_id\":\"95649b3529544018b18807cf6be4a200\",\"parent_category_name\":\"A大类A826081\",\"published_at\":\"2026-12-09 22:21:21\",\"created_at\":\"2026-12-09 22:21:21\",\"updated_at\":\"2026-12-09 22:21:22\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":3},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"description\":\"x\",\"price\":0.01,\"price_cents\":1,\"stock\":100,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"cad7375128e84c5f8f87f75980059aa7\",\"category_name\":\"A小类A826081\",\"parent_category_id\":\"95649b3529544018b18807cf6be4a200\",\"parent_category_name\":\"A大类A826081\",\"published_at\":\"2026-12-09 22:21:21\",\"created_at\":\"2026-12-09 22:21:21\",\"updated_at\":\"2026-12-09 22:21:21\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":100},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"description\":\"x\",\"price\":89.0,\"price_cents\":8900,\"stock\":42,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"cad7375128e84c5f8f87f75980059aa7\",\"category_name\":\"A小类A826081\",\"parent_category_id\":\"95649b3529544018b18807cf6be4a200\",\"parent_category_name\":\"A大类A826081\",\"published_at\":\"2026-12-09 22:21:21\",\"created_at\":\"2026-12-09 22:21:21\",\"updated_at\":\"2026-12-09 22:21:22\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":42},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"description\":\"x\",\"price\":99999.0,\"price_cents\":9999900,\"stock\":3,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"0cfdd11ad02d4fe2a5e268361c48d2f6\",\"category_name\":\"A小类A826080\",\"parent_category_id\":\"0933f73678504ecca8b5cefa524ff86f\",\"parent_category_name\":\"A大类A826080\",\"published_at\":\"2026-12-09 22:21:20\",\"created_at\":\"2026-12-09 22:21:20\",\"updated_at\":\"2026-12-09 22:21:20\",\"images\":[],\"primary_image\":null,\"image_count\":0,\"available_stock\":3},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"description\":\"x\",\"price\":0.01,\"price_cents\":1,\"stock\":100,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"0cfdd11ad02d4fe2a5e268361c48d2f6\",\"category_name\":\"A小类A826080\",\"parent_category_id\":\"0933f73678504ecca8b5cefa524ff86f\",\"parent_category_name\":\"A大类A826080\",\"published_at\":\"2026-12-09 22:21:20\",\"created_at\":\"2026-12-09 22:21:20\",\"updated_",
+      "result": "PASS",
+      "note": "total=27",
+      "req": {
+        "method": "GET",
+        "path": "/api/products?page_size=100",
+        "body": null,
+        "headers": {},
+        "elapsed_ms": 17,
+        "resp_len": 13844
+      },
+      "elapsed_ms": 17,
+      "resp_len": 13844
+    },
+    {
+      "id": "G02",
+      "module": "商城回归",
+      "title": "客户登录仍可用",
+      "expected": "200",
+      "status": 200,
+      "raw": "{\"token\":\"Y3VzdG9tZXIuMGFjMGFiMjJjM2EwNDg4YThjY2YxZWY0MjUwZTdiN2IuMTc5Njg2OTMyMi43N2NmYzBmODM0MmMyN2RlYzNlZDAwMzk3NTkxOTNmOWVlYTYyMjU3NmU1MmNiNDQwZTE2NmJiNTRiODEwYWI5\",\"token_type\":\"Bearer\",\"expires_at\":1796869322,\"customer\":{\"id\":\"0ac0ab22c3a0488a8ccf1ef4250e7b7b\",\"username\":\"cu_A826121\",\"phone\":\"13800000000\",\"trade_location\":\"测试\",\"registered_at\":\"2026-12-09 22:22:01\"}}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/api/customer/login",
+        "body": {
+          "username": "cu_A826121",
+          "password": "Pass1234!"
+        },
+        "headers": {},
+        "elapsed_ms": 49,
+        "resp_len": 373
+      },
+      "elapsed_ms": 49,
+      "resp_len": 373
+    },
+    {
+      "id": "G03",
+      "module": "商城回归",
+      "title": "卖家发布商品仍可用",
+      "expected": "3 件商品已建成功",
+      "status": "200",
+      "raw": "{}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/api/customer/login",
+        "body": {
+          "username": "cu_A826121",
+          "password": "Pass1234!"
+        },
+        "headers": {},
+        "elapsed_ms": 49,
+        "resp_len": 373
+      },
+      "elapsed_ms": 49,
+      "resp_len": 373
+    },
+    {
+      "id": "G04",
+      "module": "商城回归",
+      "title": "Web 购物车仍可用（不受 agent 影响）",
+      "expected": "200",
+      "status": 200,
+      "raw": "{\"items\":[{\"id\":\"8d204a732d4942e0a437a8c0dbfe9411\",\"product_id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"quantity\":1,\"price\":89.0,\"price_cents\":8900,\"subtotal\":89.0,\"subtotal_cents\":8900,\"created_at\":\"2026-12-09 22:22:02\",\"updated_at\":\"2026-12-09 22:22:02\",\"product\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":89.0,\"price_cents\":8900,\"stock\":42,\"available_stock\":42,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"primary_image\":null,\"available\":true,\"unavailable_reason\":null},\"available\":true,\"unavailable_reason\":null}],\"item_count\":1,\"total_quantity\":1,\"total\":89.0,\"total_cents\":8900,\"message\":\"已加入购物车\"}",
+      "result": "PASS",
+      "note": "",
+      "req": {
+        "method": "POST",
+        "path": "/api/customer/cart",
+        "body": {
+          "product_id": "6deba5f29b5e4005bdff184d2e112b68",
+          "quantity": 1
+        },
+        "headers": {
+          "Authorization": "***"
+        },
+        "elapsed_ms": 11,
+        "resp_len": 672
+      },
+      "elapsed_ms": 11,
+      "resp_len": 672
+    },
+    {
+      "id": "G05",
+      "module": "商城回归",
+      "title": "Web 购物车与 agent 购物车互不干扰",
+      "expected": "Web 只有 1 条",
+      "status": 200,
+      "raw": "{\"items\":[{\"id\":\"8d204a732d4942e0a437a8c0dbfe9411\",\"product_id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"quantity\":1,\"price\":89.0,\"price_cents\":8900,\"subtotal\":89.0,\"subtotal_cents\":8900,\"created_at\":\"2026-12-09 22:22:02\",\"updated_at\":\"2026-12-09 22:22:02\",\"product\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":89.0,\"price_cents\":8900,\"stock\":42,\"available_stock\":42,\"status\":\"ON_SALE\",\"status_label\":\"在售\",\"category_id\":\"4793c0469c39419680b6ce394aeebca5\",\"primary_image\":null,\"available\":true,\"unavailable_reason\":null},\"available\":true,\"unavailable_reason\":null}],\"item_count\":1,\"total_quantity\":1,\"total\":89.0,\"total_cents\":8900}",
+      "result": "PASS",
+      "note": "Web 条目 1",
+      "req": {
+        "method": "GET",
+        "path": "/api/customer/cart",
+        "body": null,
+        "headers": {
+          "Authorization": "***"
+        },
+        "elapsed_ms": 6,
+        "resp_len": 653
+      },
+      "elapsed_ms": 6,
+      "resp_len": 653
+    },
+    {
+      "id": "F01",
+      "module": "分页",
+      "title": "size=2 → 每页返回 2 条且 size 回显 2",
+      "expected": "2 条",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":2,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"}]}",
+      "result": "PASS",
+      "note": "返回 2 条",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=2",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 9,
+        "resp_len": 601
+      },
+      "elapsed_ms": 9,
+      "resp_len": 601
+    },
+    {
+      "id": "F02",
+      "module": "分页",
+      "title": "第 1 页与第 2 页数据不重叠",
+      "expected": "交集为空",
+      "status": 200,
+      "raw": "{\"page\":2,\"size\":2,\"total\":27,\"products\":[{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"}]}",
+      "result": "PASS",
+      "note": "第1页 2 条 / 第2页 2 条",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=2&size=2",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 18,
+        "resp_len": 585
+      },
+      "elapsed_ms": 18,
+      "resp_len": 585
+    },
+    {
+      "id": "F03",
+      "module": "分页",
+      "title": "size=200 超过 100 上限 → 400 INVALID_PARAMS 且 param=size",
+      "expected": "400 INVALID_PARAMS",
+      "status": 400,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"INVALID_PARAMS\",\"message\":\"size 必须在 1 到 100 之间\",\"param\":\"size\"}",
+      "result": "PASS",
+      "note": "INVALID_PARAMS / param=size",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=1&size=200",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 5,
+        "resp_len": 97
+      },
+      "elapsed_ms": 5,
+      "resp_len": 97
+    },
+    {
+      "id": "F04",
+      "module": "分页",
+      "title": "page 超出总页数 → 200 且 products 为空、total 不变",
+      "expected": "空列表 + total 不变",
+      "status": 200,
+      "raw": "{\"page\":9999,\"size\":10,\"total\":27,\"products\":[]}",
+      "result": "PASS",
+      "note": "products=0 total=27(前 27)",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed?page=9999&size=10",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 18,
+        "resp_len": 48
+      },
+      "elapsed_ms": 18,
+      "resp_len": 48
+    },
+    {
+      "id": "F05",
+      "module": "分页",
+      "title": "不传 page/size → 默认 page=1、size=50",
+      "expected": "page=1,size=50",
+      "status": 200,
+      "raw": "{\"page\":1,\"size\":50,\"total\":27,\"products\":[{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"sku\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"sku\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"price\":1,\"stock\":100,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"sku\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826121\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:22:01Z\",\"updated_at\":\"2026-12-09T14:22:01Z\"},{\"id\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"sku\":\"9abcb83a49564f39b5ccf1c6fbe1bb1e\",\"name\":\"大额_A826081\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"55828a31120648aeb7dd49995ac1ca2f\",\"sku\":\"55828a31120648aeb7dd49995ac1ca2f\",\"name\":\"一分钱_A826081\",\"price\":1,\"stock\":100,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:21Z\"},{\"id\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"sku\":\"8c5ae7199f954ac6aa6bca32c8d8d691\",\"name\":\"八十九元_A826081\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826081\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:21Z\",\"updated_at\":\"2026-12-09T14:21:22Z\"},{\"id\":\"0f3370f789384f968ee0ae3dba8f194e\",\"sku\":\"0f3370f789384f968ee0ae3dba8f194e\",\"name\":\"大额_A826080\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"fd712dcbbba94852b312703144778f8c\",\"sku\":\"fd712dcbbba94852b312703144778f8c\",\"name\":\"一分钱_A826080\",\"price\":1,\"stock\":100,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"39f686f8b9484dd0a3c535c86154334f\",\"sku\":\"39f686f8b9484dd0a3c535c86154334f\",\"name\":\"八十九元_A826080\",\"price\":8900,\"stock\":42,\"category\":\"A小类A826080\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:21:20Z\",\"updated_at\":\"2026-12-09T14:21:20Z\"},{\"id\":\"6358918459a143da8924468678d54bc5\",\"sku\":\"6358918459a143da8924468678d54bc5\",\"name\":\"大额_A825846\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"fbc76998b2b94fdc821d3fb812b07776\",\"sku\":\"fbc76998b2b94fdc821d3fb812b07776\",\"name\":\"一分钱_A825846\",\"price\":1,\"stock\":100,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"6033a529194948749ea60b5a7c179c57\",\"sku\":\"6033a529194948749ea60b5a7c179c57\",\"name\":\"八十九元_A825846\",\"price\":8900,\"stock\":42,\"category\":\"A小类A825846\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:17:27Z\",\"updated_at\":\"2026-12-09T14:17:27Z\"},{\"id\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"sku\":\"b9099c12d4f443df81dade3c5a8e17b5\",\"name\":\"大额_A825813\",\"price\":9999900,\"stock\":3,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:54Z\"},{\"id\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"sku\":\"8e8ec71f7d4b41baabf473aaf9a539ac\",\"name\":\"一分钱_A825813\",\"price\":1,\"stock\":100,\"category\":\"A小类A825813\",\"description\":\"x\",\"images\":[],\"attributes\":{\"颜色\":\"黑\",\"容量\":\"64G\"},\"created_at\":\"2026-12-09T14:16:53Z\",\"updated_at\":\"2026-12-09T14:16:53Z\"},{\"id\":\"d11bda23505b498683ce2327cae70a8b\",\"sku\":\"d11bda23505b498683ce2327cae70a8b\",\"",
+      "result": "PASS",
+      "note": "page=1 size=50",
+      "req": {
+        "method": "GET",
+        "path": "/api/agent/feed",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 8,
+        "resp_len": 7505
+      },
+      "elapsed_ms": 8,
+      "resp_len": 7505
+    },
+    {
+      "id": "C01",
+      "module": "购物车取消",
+      "title": "创建含 2 条明细的购物车",
+      "expected": "201 且 2 条明细",
+      "status": 201,
+      "raw": "{\"id\":\"cart_a5afe92305b04b28bb00a2d110c107e6\",\"line_items\":[{\"id\":\"2ccbe6fb7f6644bea4ee03704c5c6ccd\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":42,\"image_url\":null,\"product_status\":\"ON_SALE\"},{\"id\":\"f72e0125d97c4becae1fce8fe8919d0e\",\"item\":{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"unit_amount\":1},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":2}],\"available_stock\":100,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8902},{\"type\":\"total\",\"amount\":8902}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_a5afe92305b04b28bb00a2d110c107e6\",\"expires_at\":\"2026-12-10T14:22:02Z\",\"created_at\":\"2026-12-09T14:22:02Z\",\"updated_at\":\"2026-12-09T14:22:02Z\"}",
+      "result": "PASS",
+      "note": "明细 2 条",
+      "req": {
+        "method": "POST",
+        "path": "/carts",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            },
+            {
+              "id": "3e8a9a4e83a64a9abaea7a8d06b1766b",
+              "quantity": 2
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "cancel-A826121"
+        },
+        "elapsed_ms": 25,
+        "resp_len": 859
+      },
+      "elapsed_ms": 25,
+      "resp_len": 859
+    },
+    {
+      "id": "C02",
+      "module": "购物车取消",
+      "title": "取消购物车 → 200 且返回取消前内容",
+      "expected": "200 且仍含 2 条",
+      "status": 200,
+      "raw": "{\"id\":\"cart_a5afe92305b04b28bb00a2d110c107e6\",\"line_items\":[{\"id\":\"2ccbe6fb7f6644bea4ee03704c5c6ccd\",\"item\":{\"id\":\"6deba5f29b5e4005bdff184d2e112b68\",\"name\":\"八十九元_A826121\",\"unit_amount\":8900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":8900}],\"available_stock\":42,\"image_url\":null,\"product_status\":\"ON_SALE\"},{\"id\":\"f72e0125d97c4becae1fce8fe8919d0e\",\"item\":{\"id\":\"3e8a9a4e83a64a9abaea7a8d06b1766b\",\"name\":\"一分钱_A826121\",\"unit_amount\":1},\"quantity\":2,\"totals\":[{\"type\":\"subtotal\",\"amount\":2}],\"available_stock\":100,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":8902},{\"type\":\"total\",\"amount\":8902}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_a5afe92305b04b28bb00a2d110c107e6\",\"expires_at\":\"2026-12-10T14:22:02Z\",\"created_at\":\"2026-12-09T14:22:02Z\",\"updated_at\":\"2026-12-09T14:22:02Z\"}",
+      "result": "PASS",
+      "note": "返回明细 2 条",
+      "req": {
+        "method": "POST",
+        "path": "/carts/cart_a5afe92305b04b28bb00a2d110c107e6/cancel",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "cancel-A826121-x"
+        },
+        "elapsed_ms": 21,
+        "resp_len": 859
+      },
+      "elapsed_ms": 21,
+      "resp_len": 859
+    },
+    {
+      "id": "C03",
+      "module": "购物车取消",
+      "title": "取消后检索 → 404 CART_NOT_FOUND（协议：已取消不可再访问）",
+      "expected": "404 CART_NOT_FOUND",
+      "status": 404,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"CART_NOT_FOUND\",\"message\":\"购物车已取消\",\"param\":null}",
+      "result": "PASS",
+      "note": "CART_NOT_FOUND",
+      "req": {
+        "method": "GET",
+        "path": "/carts/cart_a5afe92305b04b28bb00a2d110c107e6",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 7,
+        "resp_len": 82
+      },
+      "elapsed_ms": 7,
+      "resp_len": 82
+    },
+    {
+      "id": "C04",
+      "module": "购物车取消",
+      "title": "取消后更新 → 404 CART_NOT_FOUND",
+      "expected": "404 CART_NOT_FOUND",
+      "status": 404,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"CART_NOT_FOUND\",\"message\":\"购物车已取消\",\"param\":null}",
+      "result": "PASS",
+      "note": "CART_NOT_FOUND",
+      "req": {
+        "method": "PUT",
+        "path": "/carts/cart_a5afe92305b04b28bb00a2d110c107e6",
+        "body": {
+          "line_items": [
+            {
+              "id": "6deba5f29b5e4005bdff184d2e112b68",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "cancel-A826121-p"
+        },
+        "elapsed_ms": 9,
+        "resp_len": 82
+      },
+      "elapsed_ms": 9,
+      "resp_len": 82
+    },
+    {
+      "id": "C05",
+      "module": "购物车取消",
+      "title": "检索不存在的购物车 → 404 CART_NOT_FOUND",
+      "expected": "404 CART_NOT_FOUND",
+      "status": 404,
+      "raw": "{\"type\":\"invalid_request\",\"code\":\"CART_NOT_FOUND\",\"message\":\"购物车不存在\",\"param\":null}",
+      "result": "PASS",
+      "note": "CART_NOT_FOUND",
+      "req": {
+        "method": "GET",
+        "path": "/carts/no-such-cart-A826121",
+        "body": null,
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19"
+        },
+        "elapsed_ms": 7,
+        "resp_len": 82
+      },
+      "elapsed_ms": 7,
+      "resp_len": 82
+    },
+    {
+      "id": "C06",
+      "module": "购物车取消",
+      "title": "PUT 为全量替换：旧 2 条消失，只剩新的 1 条",
+      "expected": "1 条且为 PBIG",
+      "status": 200,
+      "raw": "{\"id\":\"cart_7af0f63c745a46a38ec489373f3f5b7f\",\"line_items\":[{\"id\":\"a8ce787eb0c0404c9ae1d4d6ee5bcdd9\",\"item\":{\"id\":\"03c0d076066b4b838da651b057a3fcbb\",\"name\":\"大额_A826121\",\"unit_amount\":9999900},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"amount\":9999900}],\"available_stock\":3,\"image_url\":null,\"product_status\":\"ON_SALE\"}],\"currency\":\"CNY\",\"totals\":[{\"type\":\"subtotal\",\"amount\":9999900},{\"type\":\"total\",\"amount\":9999900}],\"continue_url\":\"http://127.0.0.1:8000/cart?agent_cart=cart_7af0f63c745a46a38ec489373f3f5b7f\",\"expires_at\":\"2026-12-10T14:22:02Z\",\"created_at\":\"2026-12-09T14:22:02Z\",\"updated_at\":\"2026-12-09T14:22:02Z\"}",
+      "result": "PASS",
+      "note": "剩 1 条，商品=03c0d076",
+      "req": {
+        "method": "PUT",
+        "path": "/carts/cart_7af0f63c745a46a38ec489373f3f5b7f",
+        "body": {
+          "line_items": [
+            {
+              "id": "03c0d076066b4b838da651b057a3fcbb",
+              "quantity": 1
+            }
+          ]
+        },
+        "headers": {
+          "Authorization": "***",
+          "API-Version": "2026-11-19",
+          "Idempotency-Key": "repl-A826121-u"
+        },
+        "elapsed_ms": 26,
+        "resp_len": 619
+      },
+      "elapsed_ms": 26,
+      "resp_len": 619
+    }
+  ]
+}
