@@ -3,6 +3,7 @@ package com.shop.web;
 import com.shop.agent.AgentAuthService;
 import com.shop.agent.AgentAuthService.AgentIdentity;
 import com.shop.agent.AgentCartService;
+import com.shop.agent.AgentException;
 import com.shop.agent.AgentIdempotencyService;
 import com.shop.agent.AgentIdempotencyService.AgentResult;
 import com.shop.config.AppConfig;
@@ -46,6 +47,7 @@ public class AgentCartController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
+        requireIdempotencyKey(idempotencyKey);
         String baseUrl = baseUrl();
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "POST", "/carts", 201,
                 () -> cartService.create(agent.id, body, baseUrl));
@@ -85,10 +87,19 @@ public class AgentCartController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
+        requireIdempotencyKey(idempotencyKey);
         String baseUrl = baseUrl();
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "POST",
                 "/carts/" + cartId + "/cancel", 200, () -> cartService.cancel(agent.id, cartId, baseUrl));
         return respond(result);
+    }
+
+    /** 协议要求所有 POST 必带 Idempotency-Key。 */
+    private void requireIdempotencyKey(String key) {
+        if (key == null || key.trim().isEmpty()) {
+            throw AgentException.invalidParams(
+                    "缺少 Idempotency-Key 请求头（UUID，≤255 字符）", "Idempotency-Key");
+        }
     }
 
     private String baseUrl() {

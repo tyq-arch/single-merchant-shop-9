@@ -129,6 +129,12 @@ class AgentCartIntegrationTest {
         assertEquals(401, anonymous.getStatusCodeValue());
         assertEquals("UNAUTHORIZED", body(anonymous).path("code").asText());
 
+        // 1.1 所有 POST 必带 Idempotency-Key
+        ResponseEntity<String> missingKey = call(HttpMethod.POST, "/carts", emptyCartBody(), AGENT_TOKEN, null);
+        assertEquals(400, missingKey.getStatusCodeValue());
+        assertEquals("INVALID_PARAMS", body(missingKey).path("code").asText());
+        assertEquals("Idempotency-Key", body(missingKey).path("param").asText());
+
         // 2. 准备商品与客户
         String seller = sellerToken();
         String top = category(seller, "数码", null);
@@ -218,7 +224,8 @@ class AgentCartIntegrationTest {
         Map<String, Object> importBody = new LinkedHashMap<>();
         importBody.put("buyer", buyer(null, buyerId));
         importBody.put("import_web_cart", true);
-        ResponseEntity<String> imported = call(HttpMethod.POST, "/carts", importBody, AGENT_TOKEN, null);
+        ResponseEntity<String> imported = call(HttpMethod.POST, "/carts", importBody,
+                AGENT_TOKEN, UUID.randomUUID().toString());
         assertEquals(201, imported.getStatusCodeValue(), imported.getBody());
         JsonNode importedCart = body(imported);
         assertEquals(1, importedCart.path("line_items").size());
@@ -228,13 +235,14 @@ class AgentCartIntegrationTest {
         // 8. 商品不存在 → PRODUCT_NOT_FOUND
         Map<String, Object> missing = new LinkedHashMap<>();
         missing.put("line_items", Arrays.asList(line("no-such-product", 1)));
-        ResponseEntity<String> missingResponse = call(HttpMethod.POST, "/carts", missing, AGENT_TOKEN, null);
+        ResponseEntity<String> missingResponse = call(HttpMethod.POST, "/carts", missing,
+                AGENT_TOKEN, UUID.randomUUID().toString());
         assertEquals(404, missingResponse.getStatusCodeValue());
         assertEquals("PRODUCT_NOT_FOUND", body(missingResponse).path("code").asText());
 
         // 9. 取消返回取消前的最终状态；之后检索/更新该 id 返回 404；不影响客户 Web 购物车
         ResponseEntity<String> cancelled = call(HttpMethod.POST,
-                "/carts/" + cartId + "/cancel", null, AGENT_TOKEN, null);
+                "/carts/" + cartId + "/cancel", null, AGENT_TOKEN, UUID.randomUUID().toString());
         assertEquals(200, cancelled.getStatusCodeValue(), cancelled.getBody());
         JsonNode cancelledCart = body(cancelled);
         assertEquals(1, cancelledCart.path("line_items").size());
