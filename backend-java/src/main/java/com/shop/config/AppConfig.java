@@ -36,6 +36,11 @@ public class AppConfig {
     private final int maxMediaBytes;
     private final int defaultPageSize;
     private final int maxPageSize;
+    private final String agentToken;
+    private final int agentCartTtlSeconds;
+
+    /** ACP 智能体协议版本，固定值（FR-004）。 */
+    public static final String AGENT_API_VERSION = "2026-11-19";
 
     public AppConfig(Environment env) {
         this.dataDir = Paths.get(value(env, "SHOP_DATA_DIR", "shop.data-dir", "data"))
@@ -53,6 +58,9 @@ public class AppConfig {
         this.maxMediaBytes = intValue(env, "SHOP_MAX_MEDIA_BYTES", "shop.max-media-bytes", 50 * 1024 * 1024);
         this.defaultPageSize = intValue(env, "SHOP_DEFAULT_PAGE_SIZE", "shop.default-page-size", 10);
         this.maxPageSize = intValue(env, "SHOP_MAX_PAGE_SIZE", "shop.max-page-size", 100);
+        this.agentToken = value(env, "SHOP_AGENT_TOKEN", "shop.agent-token", "acp-demo-token-2026");
+        this.agentCartTtlSeconds = intValue(env, "SHOP_AGENT_CART_TTL_SECONDS",
+                "shop.agent-cart-ttl-seconds", 24 * 3600);
     }
 
     private static String value(Environment env, String envName, String propName, String fallback) {
@@ -124,6 +132,15 @@ public class AppConfig {
 
     public int getMaxPageSize() {
         return maxPageSize;
+    }
+
+    /** 智能体 Bearer Token 明文，仅启动时用于登记摘要，不落库明文。 */
+    public String getAgentToken() {
+        return agentToken;
+    }
+
+    public int getAgentCartTtlSeconds() {
+        return agentCartTtlSeconds;
     }
 
     public Set<String> getAllowedImageExt() {

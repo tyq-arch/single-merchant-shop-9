@@ -22,6 +22,8 @@ import com.shop.util.Utils;
 @Component
 public class InitService {
 
+    private static final String AGENT_CLIENT_ID = "agent_demo";
+
     private final AppConfig config;
     private final Db db;
     private final SecurityService security;
@@ -47,8 +49,27 @@ public class InitService {
                         Utils.newId(), config.getSellerUsername(),
                         security.hashPassword(config.getSellerPassword()), now, now);
             }
+            seedAgentClient(conn);
             return null;
         });
+    }
+
+    /** 登记演示智能体：明文 Token 只来自配置，库中存 SHA-256 摘要（NFR-003）。 */
+    private void seedAgentClient(java.sql.Connection conn) throws Exception {
+        String hash = security.sha256Hex(config.getAgentToken());
+        Map<String, Object> existing = Jdbc.queryOne(conn,
+                "SELECT id FROM agent_client WHERE id = ?", AGENT_CLIENT_ID);
+        String now = Utils.nowIso();
+        if (existing == null) {
+            Jdbc.update(conn,
+                    "INSERT INTO agent_client (id, name, api_key_hash, capabilities, status, created_at) "
+                            + "VALUES (?, ?, ?, ?, ?, ?)",
+                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "carts", "ACTIVE", now);
+        } else {
+            Jdbc.update(conn,
+                    "UPDATE agent_client SET api_key_hash = ?, status = 'ACTIVE' WHERE id = ?",
+                    hash, AGENT_CLIENT_ID);
+        }
     }
 
     /** 挑战C：为已存在的订单表补充收货地址快照与支付/取消时间字段，并迁移旧状态。 */

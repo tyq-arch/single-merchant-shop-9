@@ -130,6 +130,16 @@ public class SecurityService {
         return sign(payload);
     }
 
+    /** 智能体 Token 摘要：库中只存 SHA-256 十六进制，避免明文泄露（NFR-003）。 */
+    public String sha256Hex(String payload) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            return hex(digest.digest(payload.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            throw new IllegalStateException("令牌摘要失败", e);
+        }
+    }
+
     private static String hex(byte[] bytes) {
         StringBuilder builder = new StringBuilder(bytes.length * 2);
         for (byte b : bytes) {

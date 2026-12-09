@@ -297,3 +297,58 @@ CREATE TABLE IF NOT EXISTS after_sale_image (
 );
 
 CREATE INDEX IF NOT EXISTS ix_after_sale_image ON after_sale_image(after_sale_id, sort_order);
+
+-- ===================== 智能体接入（阶段 2：购物车） =====================
+
+-- 智能体登记：Bearer Token 只存 SHA-256 摘要，与客户/卖家账号体系隔离
+CREATE TABLE IF NOT EXISTS agent_client (
+    id           TEXT PRIMARY KEY,
+    name         TEXT NOT NULL,
+    api_key_hash TEXT NOT NULL UNIQUE,
+    capabilities TEXT NOT NULL,
+    status       TEXT NOT NULL DEFAULT 'ACTIVE',
+    last_used_at TEXT,
+    created_at   TEXT NOT NULL
+);
+
+-- 幂等记录：按 agent + Idempotency-Key 去重，缓存响应体
+CREATE TABLE IF NOT EXISTS agent_idempotency (
+    id            TEXT PRIMARY KEY,
+    agent_id      TEXT NOT NULL,
+    idem_key      TEXT NOT NULL,
+    method        TEXT NOT NULL,
+    path          TEXT NOT NULL,
+    status_code   INTEGER NOT NULL,
+    response_body TEXT NOT NULL,
+    created_at    TEXT NOT NULL,
+    expires_at    TEXT NOT NULL,
+    UNIQUE (agent_id, idem_key)
+);
+
+CREATE INDEX IF NOT EXISTS ix_agent_idem_expiry ON agent_idempotency(expires_at);
+
+-- 智能体购物车：独立存储，不占库存、无状态机；绑定客户后可与 Web 购物车互通
+CREATE TABLE IF NOT EXISTS agent_cart (
+    id                TEXT PRIMARY KEY,
+    agent_id          TEXT NOT NULL,
+    buyer_email       TEXT,
+    buyer_customer_id TEXT,
+    status            TEXT NOT NULL,
+    currency          TEXT NOT NULL DEFAULT 'CNY',
+    created_at        TEXT NOT NULL,
+    updated_at        TEXT NOT NULL,
+    expires_at        TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_agent_cart_agent ON agent_cart(agent_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS agent_cart_item (
+    id               TEXT PRIMARY KEY,
+    cart_id          TEXT NOT NULL REFERENCES agent_cart(id) ON DELETE CASCADE,
+    product_id       TEXT NOT NULL,
+    quantity         INTEGER NOT NULL CHECK (quantity > 0),
+    unit_price_cents INTEGER NOT NULL,
+    created_at       TEXT NOT NULL,
+    updated_at       TEXT NOT NULL,
+    UNIQUE (cart_id, product_id)
+);
