@@ -1,5 +1,6 @@
 package com.shop.services;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shop.db.Jdbc;
 import com.shop.enums.Enums;
 import com.shop.errors.ConflictException;
@@ -32,10 +33,12 @@ public class ProductService {
 
     private final CategoryService categories;
     private final LogService logs;
+    private final ObjectMapper json;
 
-    public ProductService(CategoryService categories, LogService logs) {
+    public ProductService(CategoryService categories, LogService logs, ObjectMapper json) {
         this.categories = categories;
         this.logs = logs;
+        this.json = json;
     }
 
     // --------------------------- 查询 ---------------------------
@@ -179,7 +182,8 @@ public class ProductService {
 
     public Map<String, Object> publish(Connection conn, String sellerId, String name, String description,
                                        int priceCents, int stock, String categoryId,
-                                       List<String> imageUrls) throws Exception {
+                                       List<String> imageUrls, Map<String, Object> attributes)
+            throws Exception {
         categories.requireLeaf(conn, categoryId);
 
         Set<String> uniqueUrls = new LinkedHashSet<>();
@@ -217,6 +221,16 @@ public class ProductService {
                     "INSERT INTO product_image (id, product_id, url, sort_order, created_at) "
                             + "VALUES (?, ?, ?, ?, ?)",
                     Utils.newId(), id, url, order++, now);
+        }
+        int attributeOrder = 0;
+        if (attributes != null) {
+            for (Map.Entry<String, Object> entry : attributes.entrySet()) {
+                Jdbc.update(conn,
+                        "INSERT INTO product_attribute (id, product_id, attr_key, attr_value, sort_order, "
+                                + "created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        Utils.newId(), id, entry.getKey(),
+                        json.writeValueAsString(entry.getValue()), attributeOrder++, now, now);
+            }
         }
         logs.logAction(conn, sellerId, Enums.LogAction.PUBLISH_PRODUCT, "发布商品：" + name);
         return fullById(conn, id);

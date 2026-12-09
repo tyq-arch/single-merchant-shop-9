@@ -58,6 +58,19 @@ CREATE TABLE IF NOT EXISTS product_image (
 
 CREATE INDEX IF NOT EXISTS ix_product_image ON product_image(product_id, sort_order);
 
+-- 商品结构化属性（智能体阶段 1）：可选键值对，attr_value 存 JSON，支持字符串或字符串数组
+CREATE TABLE IF NOT EXISTS product_attribute (
+    id         TEXT PRIMARY KEY,
+    product_id TEXT NOT NULL REFERENCES product(id) ON DELETE CASCADE,
+    attr_key   TEXT NOT NULL,
+    attr_value TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_product_attribute ON product_attribute(product_id, attr_key);
+
 CREATE TABLE IF NOT EXISTS buy_intent (
     id             TEXT PRIMARY KEY,
     product_id     TEXT NOT NULL REFERENCES product(id),

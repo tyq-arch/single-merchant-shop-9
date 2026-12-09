@@ -1,7 +1,9 @@
 package com.shop.web;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.HttpHeaders;
@@ -163,9 +165,10 @@ public class SellerController {
         if (body.categoryId == null || body.categoryId.trim().isEmpty()) {
             throw Validation.error("body", "category_id", "商品必须选择二级类别");
         }
+        Map<String, Object> attributes = normalizeAttributes(body.attributes);
         Map<String, Object> product = db.transaction(conn ->
                 products.publish(conn, Jdbc.strOf(seller, "id"), name, body.description,
-                        cents, stock, body.categoryId.trim(), body.imageUrls));
+                        cents, stock, body.categoryId.trim(), body.imageUrls, attributes));
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("product", product);
         result.put("message", "商品发布成功");
@@ -464,5 +467,70 @@ public class SellerController {
         result.put("page", current);
         result.put("page_size", size);
         return result;
+    }
+
+    // --------------------------- 商品结构化属性 ---------------------------
+
+    /** 校验并归一化商品属性：键去空白且唯一，值支持标量或标量数组（FR-012）。 */
+    private Map<String, Object> normalizeAttributes(Map<String, Object> raw) {
+        Map<String, Object> normalized = new LinkedHashMap<>();
+        if (raw == null || raw.isEmpty()) {
+            return normalized;
+        }
+        if (raw.size() > 20) {
+            throw Validation.error("body", "attributes", "商品属性最多 20 项");
+        }
+        for (Map.Entry<String, Object> entry : raw.entrySet()) {
+            String key = entry.getKey() == null ? "" : entry.getKey().trim();
+            if (key.isEmpty()) {
+                throw Validation.error("body", "attributes", "属性名不能为空");
+            }
+            if (key.length() > 64) {
+                throw Validation.error("body", "attributes", "属性名长度不能超过 64 个字符");
+            }
+            if (normalized.containsKey(key)) {
+                throw Validation.error("body", "attributes", "属性名重复：" + key);
+            }
+            normalized.put(key, normalizeAttributeValue(entry.getValue(), key));
+        }
+        return normalized;
+    }
+
+    private Object normalizeAttributeValue(Object value, String key) {
+        if (value instanceof String || value instanceof Number || value instanceof Boolean) {
+            return checkScalar(value, key);
+        }
+        if (value instanceof List) {
+            List<?> list = (List<?>) value;
+            if (list.isEmpty() || list.size() > 20) {
+                throw Validation.error("body", "attributes", "属性「" + key + "」的取值数量应为 1~20 个");
+            }
+            List<Object> values = new ArrayList<>();
+            for (Object element : list) {
+                if (!(element instanceof String || element instanceof Number || element instanceof Boolean)) {
+                    throw Validation.error("body", "attributes",
+                            "属性「" + key + "」仅支持字符串、数字或布尔值");
+                }
+                values.add(checkScalar(element, key));
+            }
+            return values;
+        }
+        throw Validation.error("body", "attributes",
+                "属性「" + key + "」仅支持字符串、数字、布尔值或它们的数组");
+    }
+
+    private Object checkScalar(Object value, String key) {
+        if (value instanceof String) {
+            String text = ((String) value).trim();
+            if (text.isEmpty()) {
+                throw Validation.error("body", "attributes", "属性「" + key + "」的取值不能为空");
+            }
+            if (text.length() > 200) {
+                throw Validation.error("body", "attributes",
+                        "属性「" + key + "」的单个取值不能超过 200 个字符");
+            }
+            return text;
+        }
+        return value;
     }
 }
