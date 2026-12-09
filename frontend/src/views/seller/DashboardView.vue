@@ -20,7 +20,7 @@ import { normalizeOrder, orderItemCount } from '@/utils/shop'
 const loading = ref(true)
 const counts = ref({
   ON_SALE: 0,
-  PAYMENT_PENDING: 0,
+  PENDING_PAYMENT: 0,
   PAID: 0,
   STOCK_READY: 0,
   AFTER_SALE_PENDING: 0,
@@ -41,7 +41,7 @@ async function load() {
       latest,
     ] = await Promise.all([
       listProducts({ page: 1, page_size: 1, status: 'ON_SALE' }),
-      listOrders({ page: 1, page_size: 1, status: 'PAYMENT_PENDING' }),
+      listOrders({ page: 1, page_size: 1, status: 'PENDING_PAYMENT' }),
       listOrders({ page: 1, page_size: 1, status: 'PAID' }),
       listOrders({ page: 1, page_size: 1, status: 'STOCK_READY' }),
       listAfterSales({ page: 1, page_size: 1, status: 'PENDING' }),
@@ -51,7 +51,7 @@ async function load() {
 
     counts.value = {
       ON_SALE: onSale.total || 0,
-      PAYMENT_PENDING: paymentPending.total || 0,
+      PENDING_PAYMENT: paymentPending.total || 0,
       PAID: paid.total || 0,
       STOCK_READY: stockReady.total || 0,
       AFTER_SALE_PENDING: aftersales.total || 0,
@@ -83,12 +83,12 @@ onMounted(load)
       </router-link>
 
       <router-link
-        :to="{ name: 'seller-orders', query: { status: 'PAYMENT_PENDING' } }"
+        :to="{ name: 'seller-orders', query: { status: 'PENDING_PAYMENT' } }"
         class="stat-card stat-card--muted"
       >
         <span class="stat-card__icon">⏰</span>
         <div>
-          <p class="stat-card__value">{{ counts.PAYMENT_PENDING }}</p>
+          <p class="stat-card__value">{{ counts.PENDING_PAYMENT }}</p>
           <p class="stat-card__label">待支付订单</p>
         </div>
       </router-link>

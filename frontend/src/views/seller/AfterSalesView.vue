@@ -107,7 +107,7 @@ async function refreshDetail() {
   if (!detail.value?.id) return
   try {
     const data = await getAfterSale(detail.value.id)
-    detail.value = normalizeAfterSale(data.aftersale || data)
+    detail.value = normalizeAfterSale(data.after_sale || data)
   } catch (error) {
     ElMessage.error(error.message)
     drawerVisible.value = false

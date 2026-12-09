@@ -78,7 +78,7 @@ const remainingText = computed(() => formatCountdown(remainingMs.value))
 const expireRefreshed = ref(false)
 watch(payExpired, (expired) => {
   if (!expired || expireRefreshed.value) return
-  if (order.value?.status !== 'PAYMENT_PENDING') return
+  if (order.value?.status !== 'PENDING_PAYMENT') return
   expireRefreshed.value = true
   load()
 })

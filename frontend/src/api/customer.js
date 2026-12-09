@@ -33,14 +33,16 @@ import http from './http'
  *   POST   /customer/orders/{order_id}/cancel             → { message, order }
  *
  * 支付（FR-039 ~ FR-042，本期为模拟/预留接口，TBD-03）
- *   POST   /customer/orders/{order_id}/pay { method } → { message, order }
- *   method: BANK_CARD | CREDIT_CARD | ALIPAY | WECHAT
+ *   POST   /customer/orders/{order_id}/pay { payment_method, simulate_result? }
+ *        → { message, order }
+ *   payment_method: BANK_CARD | CREDIT_CARD | ALIPAY | WECHAT
+ *   simulate_result: SUCCESS（默认）| FAILED，用于演示支付失败可重试
  *
  * 售后（FR-051 ~ FR-055，按订单项发起，申请单无「类型」字段）
- *   GET    /customer/aftersales?page=&page_size=&status= → { items, total }
- *   GET    /customer/aftersales/{aftersale_id}           → { aftersale }
- *   POST   /customer/orders/{order_id}/items/{item_id}/aftersales
- *          { title, description, images[] }              → { message, aftersale }
+ *   GET    /customer/after-sales?page=&page_size=&status= → { items, total }
+ *   GET    /customer/after-sales/{after_sale_id}          → { after_sale }
+ *   POST   /customer/after-sales
+ *          { order_item_id, title, description, image_urls[] } → { message, after_sale }
  *
  * 下单库存不足时后端返回 409，error.details 形如：
  *   [{ product_id, name, available }] 或 { shortages: [...] }
@@ -159,27 +161,24 @@ export function cancelOrder(orderId) {
   return http.post(`/customer/orders/${encodeURIComponent(orderId)}/cancel`)
 }
 
-/** 线上支付（模拟）：method 为 BANK_CARD / CREDIT_CARD / ALIPAY / WECHAT */
-export function payOrder(orderId, method) {
+/** 线上支付（模拟）：paymentMethod 为 BANK_CARD / CREDIT_CARD / ALIPAY / WECHAT */
+export function payOrder(orderId, paymentMethod) {
   return http.post(`/customer/orders/${encodeURIComponent(orderId)}/pay`, {
-    method,
+    payment_method: paymentMethod,
   })
 }
 
 /* ---------------- 售后 ---------------- */
 
 export function listAfterSales(params) {
-  return http.get('/customer/aftersales', { params })
+  return http.get('/customer/after-sales', { params })
 }
 
 export function getAfterSale(afterSaleId) {
-  return http.get(`/customer/aftersales/${encodeURIComponent(afterSaleId)}`)
+  return http.get(`/customer/after-sales/${encodeURIComponent(afterSaleId)}`)
 }
 
-/** 对订单内某件商品发起售后：itemId 为订单项 ID */
-export function createAfterSale(orderId, itemId, payload) {
-  return http.post(
-    `/customer/orders/${encodeURIComponent(orderId)}/items/${encodeURIComponent(itemId)}/aftersales`,
-    payload,
-  )
+/** 对订单内某件商品发起售后：payload = { order_item_id, title, description, image_urls } */
+export function createAfterSale(payload) {
+  return http.post('/customer/after-sales', payload)
 }

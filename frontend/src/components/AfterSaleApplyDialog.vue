@@ -66,7 +66,7 @@ watch(
 
 async function onSubmit() {
   if (submitting.value) return
-  if (!props.order?.id || !itemId.value) {
+  if (!itemId.value) {
     ElMessage.error('订单项信息缺失，无法提交售后')
     return
   }
@@ -79,10 +79,12 @@ async function onSubmit() {
 
   submitting.value = true
   try {
-    const data = await createAfterSale(props.order.id, itemId.value, {
+    // 后端 AfterSaleRequest：{ order_item_id, title, description, image_urls }
+    const data = await createAfterSale({
+      order_item_id: itemId.value,
       title: form.title.trim(),
       description: form.description.trim(),
-      images: [...form.images],
+      image_urls: [...form.images],
     })
     ElMessage.success(data?.message || '售后申请已提交')
     visible.value = false

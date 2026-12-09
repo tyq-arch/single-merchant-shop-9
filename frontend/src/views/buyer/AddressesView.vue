@@ -124,9 +124,10 @@ async function onSave() {
     return
   }
 
+  // 后端 AddressRequest 字段为 receiver_name / receiver_phone
   const payload = {
-    receiver: form.receiver.trim(),
-    phone: form.phone.trim(),
+    receiver_name: form.receiver.trim(),
+    receiver_phone: form.phone.trim(),
     province: form.province.trim(),
     city: form.city.trim(),
     district: form.district.trim(),

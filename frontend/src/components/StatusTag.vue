@@ -22,7 +22,7 @@ const VARIANT_BY_STATUS = {
   OFF_SHELF: 'muted',
   // 订单状态（挑战 C）：
   // 待支付 → 已支付 → 商家确认 → 备货完成 → 开始发货 → 交易完成
-  PAYMENT_PENDING: 'warning',
+  PENDING_PAYMENT: 'warning',
   PAID: 'primary',
   SELLER_CONFIRMED: 'primary',
   STOCK_READY: 'warning',

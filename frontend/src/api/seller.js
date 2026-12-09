@@ -11,7 +11,7 @@ import http from './http'
  *   PATCH /seller/orders/{order_id}/shipment { status }     → { message, shipment }
  *   POST  /seller/orders/{order_id}/cancel                  → { message, order }
  *
- * 订单状态：PAYMENT_PENDING → PAID → SELLER_CONFIRMED → STOCK_READY → SHIPPING
+ * 订单状态：PENDING_PAYMENT → PAID → SELLER_CONFIRMED → STOCK_READY → SHIPPING
  * → COMPLETED，CANCELLED 为终态。推进只有「推进一步」一个接口，下一状态由
  * 后端状态机决定；「备货完成 → 开始发货」必须走 /ship 并填写物流信息（FR-049）。
  *
@@ -20,11 +20,11 @@ import http from './http'
  *
  * 售后接口（FR-053）：
  *   GET  /seller/aftersales?page=&page_size=&status=&keyword= → { items, total }
- *   GET  /seller/aftersales/{aftersale_id}                    → { aftersale }
- *   POST /seller/aftersales/{aftersale_id}/accept             → { message, aftersale }
- *   POST /seller/aftersales/{aftersale_id}/reject { reason }  → { message, aftersale }
+ *   GET  /seller/aftersales/{aftersale_id}                    → { after_sale }
+ *   POST /seller/aftersales/{aftersale_id}/accept             → { message, after_sale }
+ *   POST /seller/aftersales/{aftersale_id}/reject { reason }  → { message, after_sale }
  *   POST /seller/aftersales/{aftersale_id}/resolve
- *        { result, note, refund_amount? }                     → { message, aftersale }
+ *        { result, note, refund_amount? }                     → { message, after_sale }
  */
 
 /* ---------------- 账号 ---------------- */

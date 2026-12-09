@@ -6,7 +6,7 @@
  *   - 收藏：  { productId, name, price, image, status, statusLabel, stock }
  *   - 订单：  { id, order_no, status, statusLabel, total_amount, created_at,
  *              payment, shipment, address, items[], aftersales[] }
- *   - 地址：  { id, receiver, phone, fullAddress, isDefault }
+ *   - 地址：  { id, receiver, phone, fullAddress, isDefault }（后端为 receiver_name / receiver_phone）
  *   - 支付：  { method, methodLabel, status, statusLabel, amount, paidAt, transactionNo }
  *   - 物流：  { carrierName, trackingNo, status, statusLabel, traces[] }
  *   - 售后：  { id, orderId, itemId, productName, title, images[], status, result }
@@ -15,11 +15,11 @@
 /**
  * 订单状态码与后端 com.shop.enums.Enums.OrderStatus 对齐（挑战 C）。
  *
- * PAYMENT_PENDING → PAID → SELLER_CONFIRMED → STOCK_READY → SHIPPING → COMPLETED，
+ * PENDING_PAYMENT → PAID → SELLER_CONFIRMED → STOCK_READY → SHIPPING → COMPLETED，
  * CANCELLED 为终态。页面判状态一律用这里的常量，不要再写字面量。
  */
 export const ORDER_STATUS_LABELS = {
-  PAYMENT_PENDING: '待支付',
+  PENDING_PAYMENT: '待支付',
   PAID: '已支付',
   SELLER_CONFIRMED: '商家确认',
   STOCK_READY: '备货完成',
@@ -30,7 +30,7 @@ export const ORDER_STATUS_LABELS = {
 
 export const ORDER_STATUS_OPTIONS = [
   { value: '', label: '全部状态' },
-  { value: 'PAYMENT_PENDING', label: '待支付' },
+  { value: 'PENDING_PAYMENT', label: '待支付' },
   { value: 'PAID', label: '已支付' },
   { value: 'SELLER_CONFIRMED', label: '商家确认' },
   { value: 'STOCK_READY', label: '备货完成' },
@@ -41,7 +41,7 @@ export const ORDER_STATUS_OPTIONS = [
 
 /** 订单正向流转的 6 个状态（已取消是终态，不在步骤条里） */
 export const ORDER_STEPS = [
-  { status: 'PAYMENT_PENDING', label: '待支付' },
+  { status: 'PENDING_PAYMENT', label: '待支付' },
   { status: 'PAID', label: '已支付' },
   { status: 'SELLER_CONFIRMED', label: '商家确认' },
   { status: 'STOCK_READY', label: '备货完成' },
@@ -72,7 +72,7 @@ export function getNextOrderAction(status) {
 
 /** 客户可在「开始发货」前取消（含待支付 / 已支付 / 商家确认 / 备货完成） */
 export function canCustomerCancel(status) {
-  return ['PAYMENT_PENDING', 'PAID', 'SELLER_CONFIRMED', 'STOCK_READY'].includes(
+  return ['PENDING_PAYMENT', 'PAID', 'SELLER_CONFIRMED', 'STOCK_READY'].includes(
     status,
   )
 }
@@ -84,7 +84,7 @@ export function canSellerCancel(status) {
 
 /** 待支付订单才允许发起支付 */
 export function canPayOrder(status) {
-  return status === 'PAYMENT_PENDING'
+  return status === 'PENDING_PAYMENT'
 }
 
 /** 交易完成后，客户可对订单内某件商品发起售后（FR-051） */
@@ -324,8 +324,11 @@ export function favoriteUnavailableText(line) {
 export function normalizeAddress(address) {
   if (!address) return null
 
-  const receiver = address.receiver || address.consignee || address.name || ''
-  const phone = address.phone || address.tel || address.mobile || ''
+  // 后端字段为 receiver_name / receiver_phone（Serializers.address），旧命名作为兜底
+  const receiver =
+    address.receiver_name || address.receiver || address.consignee || address.name || ''
+  const phone =
+    address.receiver_phone || address.phone || address.tel || address.mobile || ''
   const province = address.province || ''
   const city = address.city || ''
   const district = address.district || address.area || ''

@@ -27,7 +27,7 @@ async function load() {
   errorState.value = ''
   try {
     const data = await getAfterSale(route.params.id)
-    aftersale.value = normalizeAfterSale(data.aftersale || data)
+    aftersale.value = normalizeAfterSale(data.after_sale || data)
   } catch (error) {
     errorState.value = error.message
   } finally {

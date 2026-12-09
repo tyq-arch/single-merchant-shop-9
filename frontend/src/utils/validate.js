@@ -40,8 +40,18 @@ export function passwordClassCount(value) {
 
 /** 客户密码：8–128 位且至少 3 类字符 */
 export function validateCustomerPassword(value) {
+  return validatePassword(value, '请输入密码')
+}
+
+/** 卖家密码：与后端 Validation.password 一致，8–128 位且至少 3 类字符（FR-037 / C-29） */
+export function validateSellerPassword(value) {
+  return validatePassword(value, '请输入新密码')
+}
+
+/** 密码强度校验公共实现：长度 8–128 位 + 大写/小写/数字/特殊字符至少 3 类 */
+function validatePassword(value, emptyMessage) {
   const password = String(value ?? '')
-  if (!password) return '请输入密码'
+  if (!password) return emptyMessage
   if (password.length < PASSWORD_MIN) {
     return `密码长度不能少于 ${PASSWORD_MIN} 位（当前 ${password.length} 位）`
   }
@@ -50,14 +60,5 @@ export function validateCustomerPassword(value) {
   if (classes < 3) {
     return `密码强度不足：需包含大写字母、小写字母、数字、特殊字符中的至少 3 类（当前 ${classes} 类）`
   }
-  return ''
-}
-
-/** 卖家密码：FR-037 要求至少 8 位 */
-export function validateSellerPassword(value) {
-  const password = String(value ?? '')
-  if (!password) return '请输入新密码'
-  if (password.length < 8) return '（卖家）新密码长度不能少于 8 位'
-  if (password.length > 128) return '密码长度不能超过 128 位'
   return ''
 }

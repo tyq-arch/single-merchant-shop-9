@@ -47,6 +47,23 @@ public class FileController {
         return store(file, ext, "image");
     }
 
+    /** 售后申请图片（FR-052）：沿用商品图规则（JPG/PNG、单张 ≤5MB），由客户上传。 */
+    @PostMapping("/aftersale-images")
+    public Map<String, Object> uploadAfterSaleImage(@RequestParam("file") MultipartFile file,
+                                                    @RequestHeader(value = "Authorization", required = false) String authorization)
+            throws IOException {
+        auth.requireCustomer(authorization);
+        String ext = extensionOf(file.getOriginalFilename());
+        if (!config.getAllowedImageExt().contains(ext)) {
+            throw new ApiException(400, "INVALID_IMAGE_FORMAT", "售后图片仅支持 jpg / jpeg / png 格式");
+        }
+        if (file.getSize() > config.getMaxImageBytes()) {
+            throw new ApiException(400, "IMAGE_TOO_LARGE",
+                    "图片大小不能超过 " + (config.getMaxImageBytes() / (1024 * 1024)) + "MB");
+        }
+        return store(file, ext, "image");
+    }
+
     /** 富媒体描述素材：图片支持 JPG/PNG/GIF/WEBP，视频支持 MP4/WEBM；仅卖家可上传（OBS-001）。 */
     @PostMapping("/media")
     public Map<String, Object> uploadMedia(@RequestParam("file") MultipartFile file,

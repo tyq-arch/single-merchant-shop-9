@@ -98,7 +98,7 @@ onMounted(load)
             {{ order.address.fullAddress }}
           </p>
 
-          <p v-if="order.status === 'PAYMENT_PENDING'" class="order-card__tip">
+          <p v-if="order.status === 'PENDING_PAYMENT'" class="order-card__tip">
             待支付：请在 24 小时内完成支付，超时订单将自动取消
           </p>
           <p

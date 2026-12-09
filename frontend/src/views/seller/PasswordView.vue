@@ -3,12 +3,14 @@ import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { changePassword } from '@/api/seller'
+import { PASSWORD_RULE_TEXT, validateSellerPassword } from '@/utils/validate'
 
 /**
  * S7 修改密码 —— FR-035 / FR-041。
  *
  * 需求 FR-034 明确后台无退出登录，故修改成功后不主动登出，
  * 当前令牌保持有效直至自然过期。
+ * 新密码规则与后端 Validation.password 一致：8–128 位 + 至少 3 类字符（C-29）。
  */
 const formRef = ref()
 const submitting = ref(false)
@@ -19,11 +21,16 @@ const form = reactive({
   confirmPassword: '',
 })
 
+function passwordValidator(_rule, value, callback) {
+  const message = validateSellerPassword(value)
+  message ? callback(new Error(message)) : callback()
+}
+
 const rules = {
   oldPassword: [{ required: true, message: '请输入当前密码', trigger: 'blur' }],
   newPassword: [
     { required: true, message: '请输入新密码', trigger: 'blur' },
-    { min: 8, max: 128, message: '卖家新密码长度需为 8–128 位', trigger: 'blur' },
+    { validator: passwordValidator, trigger: 'blur' },
   ],
   confirmPassword: [
     { required: true, message: '请再次输入新密码', trigger: 'blur' },
@@ -90,9 +97,10 @@ async function onSubmit() {
           v-model="form.newPassword"
           type="password"
           show-password
-          placeholder="6–128 位"
+          :placeholder="PASSWORD_RULE_TEXT"
           autocomplete="new-password"
         />
+        <p class="field-hint">{{ PASSWORD_RULE_TEXT }}</p>
       </el-form-item>
 
       <el-form-item label="确认新密码" prop="confirmPassword">
@@ -130,5 +138,12 @@ async function onSubmit() {
 .password__alert {
   max-width: 560px;
   margin-top: var(--sp-4);
+}
+
+.field-hint {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--c-text-weak);
 }
 </style>

@@ -347,7 +347,7 @@ onMounted(load)
             :title="step.label"
           />
         </el-steps>
-        <p v-if="order.status === 'PAYMENT_PENDING'" class="order-steps__hint">
+        <p v-if="order.status === 'PENDING_PAYMENT'" class="order-steps__hint">
           等待客户完成线上支付；24 小时未支付系统将自动取消并回补库存。
         </p>
         <p v-else-if="order.status === 'SHIPPING'" class="order-steps__hint">
