@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { listAddresses } from '@/api/customer'
@@ -26,6 +26,7 @@ import {
  * 游客可用临时购物车（存于后端匿名会话），下单时才要求登录（TBD-12）。
  */
 const router = useRouter()
+const route = useRoute()
 const customerStore = useCustomerStore()
 const shopStore = useShopStore()
 
@@ -36,6 +37,65 @@ const shortageIds = ref([])
 const acting = ref(false)
 /** 正在保存数量的商品 ID —— 用于禁用输入框并显示「保存中」 */
 const savingId = ref('')
+
+/* ---------------- 智能体购物车接手（ACP 阶段 2 / FR-020 / R-05） ---------------- */
+
+/**
+ * 智能体的 `continue_url` 形如 `/cart?agent_cart=<cartId>`。
+ *
+ * 智能体加购时若带了 `buyer.customer_id` 且开启同步，明细已经写进该客户的
+ * Web 购物车（`cart_item`），本页只要提示 + 刷新即可「接手」；
+ * 游客临时车（`/guest/cart`）拿不到这部分数据，所以游客必须先登录同一账号。
+ *
+ * 说明：后端未开放「按 cartId 查智能体购物车」的客户侧接口，无法精确判断
+ * 该购物车是过期、已取消还是未绑定账号，因此只做弱提示，不阻断页面。
+ */
+const agentCartId = ref('')
+const agentCartNotice = ref(null)
+
+function resolveAgentCartNotice() {
+  if (!agentCartId.value) {
+    agentCartNotice.value = null
+    return
+  }
+
+  if (!customerStore.isLoggedIn) {
+    agentCartNotice.value = {
+      type: 'info',
+      title: '购物智能体已为您创建购物车',
+      text: '智能体购物车绑定客户账号，请登录同一账号后查看并结算。',
+      needLogin: true,
+    }
+    return
+  }
+
+  agentCartNotice.value = items.value.length
+    ? {
+        type: 'success',
+        title: '已接手购物智能体的购物车',
+        text: '智能体加购的商品已同步到本购物车（估算价、未占库存），可直接调整数量或结算。',
+      }
+    : {
+        type: 'warning',
+        title: '未找到智能体同步的商品',
+        text: '可能该购物车未绑定您的账号、已过期（默认 24 小时）或已取消，可重新加购。',
+      }
+}
+
+function goLoginForAgentCart() {
+  router.push({
+    name: 'customer-login',
+    query: {
+      redirect: `/cart?agent_cart=${encodeURIComponent(agentCartId.value)}`,
+    },
+  })
+}
+
+/** 已登录时把 `agent_cart` 从地址栏去掉，避免刷新重复提示；游客保留，登录后还能回跳识别 */
+function cleanAgentCartParam() {
+  if (!agentCartId.value || !customerStore.isLoggedIn) return
+  router.replace({ name: 'buyer-cart' })
+}
 
 /* ---------------- 结算：选择收货地址（FR-048 / TBD-07） ---------------- */
 
@@ -342,11 +402,36 @@ async function submitCheckout() {
   }
 }
 
-onMounted(load)
+onMounted(async () => {
+  agentCartId.value = String(route.query.agent_cart || '').trim()
+  await load()
+  resolveAgentCartNotice()
+  cleanAgentCartParam()
+})
 </script>
 
 <template>
   <div class="cart">
+    <el-alert
+      v-if="agentCartNotice"
+      class="cart__alert"
+      :type="agentCartNotice.type"
+      :title="agentCartNotice.title"
+      show-icon
+      @close="agentCartNotice = null"
+    >
+      <span>{{ agentCartNotice.text }}</span>
+      <el-button
+        v-if="agentCartNotice.needLogin"
+        size="small"
+        type="primary"
+        class="cart__agent-login"
+        @click="goLoginForAgentCart"
+      >
+        去登录
+      </el-button>
+    </el-alert>
+
     <el-alert
       v-if="!customerStore.isLoggedIn"
       class="cart__alert"
@@ -583,6 +668,11 @@ onMounted(load)
 
 .cart__alert {
   margin-bottom: var(--sp-3);
+}
+
+/* 智能体接手提示里的「去登录」按钮 */
+.cart__agent-login {
+  margin-top: var(--sp-2);
 }
 
 .cart__body {

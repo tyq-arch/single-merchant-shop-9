@@ -4,14 +4,17 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 
 import { createProduct, listCategories } from '@/api/seller'
+import AttributeEditor from '@/components/AttributeEditor.vue'
 import ImageUploader from '@/components/ImageUploader.vue'
 import RichTextEditor from '@/components/RichTextEditor.vue'
+import { buildAttributes } from '@/utils/attributes'
 import { toCascaderOptions } from '@/utils/category'
 
 /**
  * S3 发布商品 —— FR-002 / FR-003 / FR-008 / FR-009 / FR-015A。
  *
- * 商品发布后名称、描述、图片、价格、类别均不可修改，唯一可动字段为库存。
+ * 商品发布后名称、描述、图片、价格、类别、结构化属性均不可修改，唯一可动字段为库存。
+ * 结构化属性（FR-012）会随商品写入 `product_attribute`，并被智能体 feed 原样输出。
  */
 const router = useRouter()
 
@@ -29,6 +32,9 @@ const form = reactive({
 })
 
 const images = ref([])
+
+/** 商品结构化属性行（FR-012 / R-03）；空数组表示不配置，feed 侧为 {} */
+const attributeRows = ref([])
 
 const cascaderProps = {
   value: 'value',
@@ -102,16 +108,28 @@ async function onSubmit() {
     return
   }
 
+  const { attributes, error: attributeError } = buildAttributes(attributeRows.value)
+  if (attributeError) {
+    ElMessage.warning(attributeError)
+    return
+  }
+
   submitting.value = true
   try {
-    const data = await createProduct({
+    const payload = {
       name: form.name.trim(),
       price: Number(form.price),
       description: form.description || null,
       stock: Number(form.stock),
       category_id: form.categoryId,
       image_urls: images.value,
-    })
+    }
+    // 未配置属性时不传该字段，保持与旧契约一致的请求体
+    if (Object.keys(attributes).length) {
+      payload.attributes = attributes
+    }
+
+    const data = await createProduct(payload)
     ElMessage.success(data?.message || '商品发布成功')
     router.push({ name: 'seller-products' })
   } catch (error) {
@@ -197,13 +215,17 @@ onMounted(loadCategories)
         <ImageUploader v-model="images" />
       </el-form-item>
 
+      <el-form-item label="商品属性">
+        <AttributeEditor v-model="attributeRows" />
+      </el-form-item>
+
       <el-form-item label="商品描述">
         <RichTextEditor v-model="form.description" />
       </el-form-item>
 
       <el-form-item>
         <el-alert type="info" :closable="false" show-icon class="publish-form__notice">
-          商品发布后不可编辑（名称、描述、图片、价格、类别均定死），仅库存可调整。
+          商品发布后不可编辑（名称、描述、图片、价格、类别、属性均定死），仅库存可调整。
         </el-alert>
       </el-form-item>
 
