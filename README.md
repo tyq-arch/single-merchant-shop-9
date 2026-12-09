@@ -91,12 +91,14 @@ npm run dev
 - 挑战A升级成果说明：[docs/07-挑战A升级成果说明.md](docs/07-挑战A升级成果说明.md)
 - 需求规格（升级版）：[Requirement Analysis/需求规格说明书-挑战A升级版.md](Requirement%20Analysis/需求规格说明书-挑战A升级版.md)
 
-后端接口分为四组：
+后端接口分为五组：
 
 - `/api`：公开的商品列表、详情与类别树
-- `/api/customer`：客户注册、登录、意向与历史订单
+- `/api/customer`：客户注册、登录、购物车、订单、地址、支付、物流与售后
 - `/api/seller`：卖家登录、类别、商品、库存、交易、台账、日志
 - `/api/files`：商品图片与富媒体素材上传
+- `/api/agent/feed`、`/carts`：智能体 ACP 阶段 1-2（商品 feed 与购物车），详见
+  [docs/08-智能体阶段1-2接口说明.md](docs/08-智能体阶段1-2接口说明.md)
 
 ## 并发说明
 
