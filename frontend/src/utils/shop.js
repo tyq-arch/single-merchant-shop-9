@@ -426,7 +426,13 @@ export function normalizeShipment(record) {
   const traces = asArray(record.traces || record.tracks || record.events).map(
     (trace) => ({
       ...trace,
-      time: trace.time || trace.created_at || trace.updated_at || '',
+      // 后端 shipment_track 的时间字段是 occurred_at（Serializers.shipmentTrack）
+      time:
+        trace.occurred_at ||
+        trace.time ||
+        trace.created_at ||
+        trace.updated_at ||
+        '',
       text: trace.text || trace.description || trace.content || trace.status_label || '',
     }),
   )
