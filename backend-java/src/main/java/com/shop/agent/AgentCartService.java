@@ -1,11 +1,5 @@
 package com.shop.agent;
 
-import com.shop.config.AppConfig;
-import com.shop.db.Db;
-import com.shop.db.Jdbc;
-import com.shop.util.Utils;
-import org.springframework.stereotype.Service;
-
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,6 +8,13 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
+import com.shop.config.AppConfig;
+import com.shop.db.Db;
+import com.shop.db.Jdbc;
+import com.shop.util.Utils;
 
 /**
  * ACP 阶段 2：智能体购物车（FR-014 ~ FR-020）。
@@ -69,9 +70,11 @@ public class AgentCartService {
             String id = "cart_" + Utils.newId();
             String now = Utils.nowIso();
             Jdbc.update(conn,
-                    "INSERT INTO agent_cart (id, agent_id, buyer_email, buyer_customer_id, status, currency, "
-                            + "created_at, updated_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    id, agentId, buyer.email, buyer.customerId, STATUS_OPEN, "CNY", now, now,
+                    "INSERT INTO agent_cart (id, agent_id, buyer_id, buyer_name, buyer_email, buyer_phone, "
+                            + "buyer_customer_id, status, currency, created_at, updated_at, expires_at) "
+                            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    id, agentId, buyer.id, buyer.name, buyer.email, buyer.phone, buyer.customerId,
+                    STATUS_OPEN, "CNY", now, now,
                     AgentTime.db(Utils.now().plusSeconds(config.getAgentCartTtlSeconds())));
             insertItems(conn, id, items, now);
 
@@ -219,12 +222,18 @@ public class AgentCartService {
         totalEntry.put("type", "total");
         totalEntry.put("amount", subtotal);
 
+        String buyerId = Jdbc.strOf(cart, "buyer_id");
+        String buyerName = Jdbc.strOf(cart, "buyer_name");
         String email = Jdbc.strOf(cart, "buyer_email");
+        String buyerPhone = Jdbc.strOf(cart, "buyer_phone");
         String customerId = Jdbc.strOf(cart, "buyer_customer_id");
         Map<String, Object> buyer = null;
-        if (email != null || customerId != null) {
+        if (buyerId != null || buyerName != null || email != null || buyerPhone != null || customerId != null) {
             buyer = new LinkedHashMap<>();
+            buyer.put("id", buyerId);
+            buyer.put("name", buyerName);
             buyer.put("email", email);
+            buyer.put("phone", buyerPhone);
             buyer.put("customer_id", customerId);
         }
 
@@ -378,35 +387,51 @@ public class AgentCartService {
 
     private Buyer parseBuyer(Object raw) {
         if (raw == null) {
-            return new Buyer(null, null);
+            return new Buyer(null, null, null, null, null);
         }
         if (!(raw instanceof Map)) {
             throw AgentException.invalidParams("buyer 必须是对象", "buyer");
         }
         Map<?, ?> map = (Map<?, ?>) raw;
-        String email = null;
+        String id = optString(map, "id", "buyer.id");
+        String name = optString(map, "name", "buyer.name");
+        String email = optEmail(map);
+        String phone = optString(map, "phone", "buyer.phone");
+        String customerId = optString(map, "customer_id", "buyer.customer_id");
+        if (customerId != null && customerId.isEmpty()) {
+            throw AgentException.invalidParams("buyer.customer_id 必须是非空字符串", "buyer.customer_id");
+        }
+        return new Buyer(id, name, email, phone, customerId);
+    }
+
+    private String optEmail(Map<?, ?> map) {
         Object emailValue = map.get("email");
-        if (emailValue != null) {
-            if (!(emailValue instanceof String)) {
-                throw AgentException.invalidParams("buyer.email 必须是字符串", "buyer.email");
-            }
-            String value = ((String) emailValue).trim();
-            if (!value.isEmpty()) {
-                if (value.length() > 254 || !value.contains("@")) {
-                    throw AgentException.invalidParams("buyer.email 格式不正确", "buyer.email");
-                }
-                email = value;
-            }
+        if (emailValue == null) {
+            return null;
         }
-        String customerId = null;
-        Object customerValue = map.get("customer_id");
-        if (customerValue != null) {
-            if (!(customerValue instanceof String) || ((String) customerValue).trim().isEmpty()) {
-                throw AgentException.invalidParams("buyer.customer_id 必须是非空字符串", "buyer.customer_id");
-            }
-            customerId = ((String) customerValue).trim();
+        if (!(emailValue instanceof String)) {
+            throw AgentException.invalidParams("buyer.email 必须是字符串", "buyer.email");
         }
-        return new Buyer(email, customerId);
+        String value = ((String) emailValue).trim();
+        if (value.isEmpty()) {
+            return null;
+        }
+        if (value.length() > 254 || !value.contains("@")) {
+            throw AgentException.invalidParams("buyer.email 格式不正确", "buyer.email");
+        }
+        return value;
+    }
+
+    private String optString(Map<?, ?> map, String key, String param) {
+        Object value = map.get(key);
+        if (value == null) {
+            return null;
+        }
+        if (!(value instanceof String)) {
+            throw AgentException.invalidParams(param + " 必须是字符串", param);
+        }
+        String text = ((String) value).trim();
+        return text.isEmpty() ? null : text;
     }
 
     private boolean boolValue(Object raw, String param) {
@@ -436,11 +461,17 @@ public class AgentCartService {
 
     private static final class Buyer {
 
+        private final String id;
+        private final String name;
         private final String email;
+        private final String phone;
         private final String customerId;
 
-        private Buyer(String email, String customerId) {
+        private Buyer(String id, String name, String email, String phone, String customerId) {
+            this.id = id;
+            this.name = name;
             this.email = email;
+            this.phone = phone;
             this.customerId = customerId;
         }
     }

@@ -1,15 +1,16 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 
-import { login } from '@/api/customer'
+import { login, phoneLogin, sendSmsCode } from '@/api/customer'
 import { useCustomerStore } from '@/stores/customer'
 import { useShopStore } from '@/stores/shop'
 
 /**
  * B3 客户登录 —— 挑战 B。
  *
+ * 支持「密码登录」与「手机号 + 验证码登录」两种方式；验证码登录未注册手机号会自动建号。
  * 登录成功后把游客期间的临时收藏 / 临时加购合并进账号（TBD-12）。
  */
 const route = useRoute()
@@ -17,17 +18,57 @@ const router = useRouter()
 const customerStore = useCustomerStore()
 const shopStore = useShopStore()
 
+const mode = ref('password') // password | phone
 const formRef = ref()
 const loading = ref(false)
 
 const form = reactive({
   username: typeof route.query.username === 'string' ? route.query.username : '',
   password: '',
+  phone: '',
+  code: '',
 })
 
-const rules = {
+const passwordRules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
+}
+
+const phoneRules = {
+  phone: [
+    { required: true, message: '请输入手机号', trigger: 'blur' },
+    { pattern: /^1[3-9]\d{9}$/, message: '手机号格式不正确', trigger: 'blur' },
+  ],
+  code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
+}
+
+const rules = computed(() => (mode.value === 'password' ? passwordRules : phoneRules))
+
+// 验证码倒计时
+const countdown = ref(0)
+let timer = null
+
+onBeforeUnmount(() => {
+  if (timer) clearInterval(timer)
+})
+
+async function onSendCode() {
+  const phone = form.phone.trim()
+  if (!/^1[3-9]\d{9}$/.test(phone)) {
+    ElMessage.error('请输入正确的手机号')
+    return
+  }
+  try {
+    const data = await sendSmsCode({ phone })
+    ElMessage.success(`验证码已发送（测试环境直接展示）：${data.code}`)
+    countdown.value = 60
+    timer = setInterval(() => {
+      countdown.value -= 1
+      if (countdown.value <= 0) clearInterval(timer)
+    }, 1000)
+  } catch (error) {
+    ElMessage.error(error.message)
+  }
 }
 
 /** 仅允许站内相对路径，避免开放重定向 */
@@ -36,6 +77,19 @@ function safeRedirect(value) {
   if (!value.startsWith('/') || value.startsWith('//')) return '/'
   if (value.startsWith('/login') || value.startsWith('/register')) return '/'
   return value
+}
+
+async function onAfterLogin(data) {
+  customerStore.save(data)
+  // 登录请求已带 X-Guest-Id，后端把游客临时收藏/购物车并入账号（TBD-12）
+  const merged = await shopStore.mergeGuestPreselect(data.preselect_merged)
+  const mergedCount = merged.favorites + merged.cart
+  ElMessage.success(
+    mergedCount
+      ? `登录成功，已合并 ${merged.favorites} 条收藏、${merged.cart} 件购物车商品`
+      : '登录成功',
+  )
+  router.replace(safeRedirect(route.query.redirect))
 }
 
 async function onSubmit() {
@@ -49,17 +103,13 @@ async function onSubmit() {
 
   loading.value = true
   try {
-    const data = await login({ username: form.username.trim(), password: form.password })
-    customerStore.save(data)
-    // 登录请求已带 X-Guest-Id，后端把游客临时收藏/购物车并入账号（TBD-12）
-    const merged = await shopStore.mergeGuestPreselect(data.preselect_merged)
-    const mergedCount = merged.favorites + merged.cart
-    ElMessage.success(
-      mergedCount
-        ? `登录成功，已合并 ${merged.favorites} 条收藏、${merged.cart} 件购物车商品`
-        : '登录成功',
-    )
-    router.replace(safeRedirect(route.query.redirect))
+    if (mode.value === 'password') {
+      const data = await login({ username: form.username.trim(), password: form.password })
+      await onAfterLogin(data)
+    } else {
+      const data = await phoneLogin({ phone: form.phone.trim(), code: form.code.trim() })
+      await onAfterLogin(data)
+    }
   } catch (error) {
     ElMessage.error(error.message)
   } finally {
@@ -78,6 +128,23 @@ async function onSubmit() {
         </p>
       </header>
 
+      <div class="auth-card__tabs">
+        <button
+          type="button"
+          :class="{ 'is-active': mode === 'password' }"
+          @click="mode = 'password'"
+        >
+          密码登录
+        </button>
+        <button
+          type="button"
+          :class="{ 'is-active': mode === 'phone' }"
+          @click="mode = 'phone'"
+        >
+          验证码登录
+        </button>
+      </div>
+
       <el-form
         ref="formRef"
         :model="form"
@@ -86,24 +153,51 @@ async function onSubmit() {
         size="large"
         @submit.prevent="onSubmit"
       >
-        <el-form-item label="用户名" prop="username">
-          <el-input
-            v-model="form.username"
-            placeholder="请输入用户名"
-            autocomplete="username"
-          />
-        </el-form-item>
+        <template v-if="mode === 'password'">
+          <el-form-item label="用户名" prop="username">
+            <el-input
+              v-model="form.username"
+              placeholder="请输入用户名"
+              autocomplete="username"
+            />
+          </el-form-item>
 
-        <el-form-item label="密码" prop="password">
-          <el-input
-            v-model="form.password"
-            type="password"
-            placeholder="请输入密码"
-            show-password
-            autocomplete="current-password"
-            @keyup.enter="onSubmit"
-          />
-        </el-form-item>
+          <el-form-item label="密码" prop="password">
+            <el-input
+              v-model="form.password"
+              type="password"
+              placeholder="请输入密码"
+              show-password
+              autocomplete="current-password"
+              @keyup.enter="onSubmit"
+            />
+          </el-form-item>
+        </template>
+
+        <template v-else>
+          <el-form-item label="手机号" prop="phone">
+            <el-input
+              v-model="form.phone"
+              placeholder="请输入手机号"
+              maxlength="11"
+              autocomplete="tel"
+            />
+          </el-form-item>
+
+          <el-form-item label="验证码" prop="code">
+            <div class="auth-card__code">
+              <el-input
+                v-model="form.code"
+                placeholder="请输入验证码"
+                maxlength="6"
+                @keyup.enter="onSubmit"
+              />
+              <el-button :disabled="countdown > 0" @click="onSendCode">
+                {{ countdown > 0 ? `${countdown}s` : '发送验证码' }}
+              </el-button>
+            </div>
+          </el-form-item>
+        </template>
 
         <el-button
           class="auth-card__submit"
@@ -153,7 +247,7 @@ async function onSubmit() {
 }
 
 .auth-card__head {
-  margin-bottom: var(--sp-5);
+  margin-bottom: var(--sp-4);
   text-align: center;
 }
 
@@ -167,6 +261,38 @@ async function onSubmit() {
   margin: var(--sp-1) 0 0;
   font-size: var(--fs-sm);
   color: var(--c-text-weak);
+}
+
+.auth-card__tabs {
+  display: flex;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.auth-card__tabs button {
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-base);
+  color: var(--c-text-sub);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.auth-card__tabs button.is-active {
+  color: var(--c-primary, #fff);
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+.auth-card__code {
+  display: flex;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.auth-card__code .el-input {
+  flex: 1;
 }
 
 .auth-card__submit {

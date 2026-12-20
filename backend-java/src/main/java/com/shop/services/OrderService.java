@@ -399,6 +399,18 @@ public class OrderService {
             }
         }
 
+        // 智能体直扣库存订单（阶段 3）：无占用记录，取消时按订单明细回补 product.stock
+        if (Jdbc.intOf(order, "direct_deducted") == 1) {
+            List<Map<String, Object>> lines = Jdbc.query(conn,
+                    "SELECT product_id, quantity FROM order_item WHERE order_id = ?", orderId);
+            for (Map<String, Object> line : lines) {
+                Jdbc.update(conn, "UPDATE product SET stock = stock + ?, updated_at = ? WHERE id = ?",
+                        Jdbc.intOf(line, "quantity"), now, Jdbc.strOf(line, "product_id"));
+                refreshStockStatus(conn, Jdbc.strOf(line, "product_id"));
+            }
+            return refunded;
+        }
+
         // 回补占用：释放活跃占用，商品可售数量恢复
         List<Map<String, Object>> reservations = Jdbc.query(conn,
                 "SELECT product_id FROM stock_reservation WHERE order_id = ? AND status = ?",

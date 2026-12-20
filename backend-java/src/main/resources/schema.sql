@@ -19,6 +19,22 @@ CREATE TABLE IF NOT EXISTS customer (
     updated_at     TEXT
 );
 
+-- 手机号为智能体下单的身份锚（R-03）：必须唯一，已注册归属既有账号、未注册自动建号
+CREATE UNIQUE INDEX IF NOT EXISTS ux_customer_phone ON customer(phone);
+
+-- 手机号验证码：Web 端「手机号 + 验证码」登录（FR-034）。无真实短信通道，验证码在发送响应中回显；
+-- 同一手机号仅保留最新一条有效验证码，登录校验通过后标记 used，防止重放。
+CREATE TABLE IF NOT EXISTS sms_code (
+    id         TEXT PRIMARY KEY,
+    phone      TEXT NOT NULL,
+    code       TEXT NOT NULL,
+    used       INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_sms_code_phone ON sms_code(phone, created_at DESC);
+
 CREATE TABLE IF NOT EXISTS category (
     id         TEXT PRIMARY KEY,
     parent_id  TEXT REFERENCES category(id),
@@ -344,7 +360,10 @@ CREATE INDEX IF NOT EXISTS ix_agent_idem_expiry ON agent_idempotency(expires_at)
 CREATE TABLE IF NOT EXISTS agent_cart (
     id                TEXT PRIMARY KEY,
     agent_id          TEXT NOT NULL,
+    buyer_id          TEXT,
+    buyer_name        TEXT,
     buyer_email       TEXT,
+    buyer_phone       TEXT,
     buyer_customer_id TEXT,
     status            TEXT NOT NULL,
     currency          TEXT NOT NULL DEFAULT 'CNY',
@@ -365,3 +384,40 @@ CREATE TABLE IF NOT EXISTS agent_cart_item (
     updated_at       TEXT NOT NULL,
     UNIQUE (cart_id, product_id)
 );
+
+-- ===================== 智能体接入（阶段 3：结算会话） =====================
+
+-- 结算会话：状态机 in_progress → completed / canceled；complete 直扣 product.stock 并生成订单
+CREATE TABLE IF NOT EXISTS checkout_session (
+    id                 TEXT PRIMARY KEY,
+    agent_id           TEXT NOT NULL,
+    buyer_id           TEXT,
+    buyer_name         TEXT,
+    buyer_email        TEXT,
+    buyer_phone        TEXT,
+    status             TEXT NOT NULL,
+    currency           TEXT NOT NULL DEFAULT 'CNY',
+    shipping_recipient TEXT,
+    shipping_phone     TEXT,
+    shipping_address   TEXT,
+    order_id           TEXT,
+    created_at         TEXT NOT NULL,
+    updated_at         TEXT NOT NULL,
+    expires_at         TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_checkout_agent ON checkout_session(agent_id, created_at DESC);
+
+-- 结算会话明细：单价为 complete 前的最新快照，成交价以 complete 时商城权威价为准
+CREATE TABLE IF NOT EXISTS checkout_session_item (
+    id               TEXT PRIMARY KEY,
+    session_id       TEXT NOT NULL REFERENCES checkout_session(id) ON DELETE CASCADE,
+    product_id       TEXT NOT NULL,
+    quantity         INTEGER NOT NULL CHECK (quantity > 0),
+    unit_price_cents INTEGER NOT NULL,
+    created_at       TEXT NOT NULL,
+    updated_at       TEXT NOT NULL,
+    UNIQUE (session_id, product_id)
+);
+
+CREATE INDEX IF NOT EXISTS ix_checkout_item_session ON checkout_session_item(session_id);

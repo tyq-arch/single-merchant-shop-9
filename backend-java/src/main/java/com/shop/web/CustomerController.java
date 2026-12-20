@@ -1,5 +1,19 @@
 package com.shop.web;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.shop.config.AppConfig;
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
@@ -14,6 +28,8 @@ import com.shop.dto.CustomerLoginRequest;
 import com.shop.dto.CustomerRegisterRequest;
 import com.shop.dto.FavoriteRequest;
 import com.shop.dto.PayRequest;
+import com.shop.dto.PhoneLoginRequest;
+import com.shop.dto.SmsSendRequest;
 import com.shop.enums.Enums;
 import com.shop.serializers.Serializers;
 import com.shop.services.AddressService;
@@ -23,19 +39,6 @@ import com.shop.services.OrderService;
 import com.shop.services.PaymentService;
 import com.shop.services.PreselectService;
 import com.shop.services.ShipmentService;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /**
  * 客户接口（挑战C 买家端）：账号、收藏、购物车、多选下单、支付、地址、订单、物流、售后。
@@ -88,6 +91,29 @@ public class CustomerController {
         String username = Validation.text(body.username, "body", "username", 1, 64, "用户名");
         String password = Validation.text(body.password, "body", "password", 1, 128, "密码");
         Map<String, Object> result = auth.loginCustomer(username, password);
+        if (guestId != null && !guestId.trim().isEmpty()) {
+            String guest = Validation.guestId(guestId);
+            String customerId = Jdbc.strOf((Map<String, Object>) result.get("customer"), "id");
+            result.put("preselect_merged", db.transaction(conn ->
+                    preselect.mergeGuest(conn, customerId, guest)));
+        }
+        return result;
+    }
+
+    /** 发送手机号验证码（FR-034）：无真实短信通道，验证码随响应回显。 */
+    @PostMapping("/sms-code")
+    public Map<String, Object> sendSmsCode(@RequestBody SmsSendRequest body) {
+        String phone = Validation.mobile(body.phone, "body", "phone");
+        return auth.sendSmsCode(phone);
+    }
+
+    /** 手机号 + 验证码登录：未注册手机号首次登录自动建号（FR-035）。 */
+    @PostMapping("/phone-login")
+    public Map<String, Object> phoneLogin(@RequestBody PhoneLoginRequest body,
+                                          @RequestHeader(value = "X-Guest-Id", required = false) String guestId) {
+        String phone = Validation.mobile(body.phone, "body", "phone");
+        String code = Validation.text(body.code, "body", "code", 6, 6, "验证码");
+        Map<String, Object> result = auth.loginCustomerByPhone(phone, code);
         if (guestId != null && !guestId.trim().isEmpty()) {
             String guest = Validation.guestId(guestId);
             String customerId = Jdbc.strOf((Map<String, Object>) result.get("customer"), "id");

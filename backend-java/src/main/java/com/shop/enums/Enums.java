@@ -312,6 +312,17 @@ public final class Enums {
         public static final String CONSUMED = "CONSUMED";
     }
 
+    /** 结算会话状态（智能体阶段 3）：in_progress → completed / canceled。 */
+    public static final class CheckoutSessionStatus {
+        public static final String IN_PROGRESS = "in_progress";
+        public static final String COMPLETED = "completed";
+        public static final String CANCELED = "canceled";
+
+        /** 终态集合：completed / canceled 不可再变更。 */
+        public static final Set<String> TERMINAL = Collections.unmodifiableSet(
+                new HashSet<>(Arrays.asList(COMPLETED, CANCELED)));
+    }
+
     /** 交易结果。 */
     public static final class TradeResult {
         public static final String SUCCESS = "SUCCESS";

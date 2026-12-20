@@ -1,13 +1,13 @@
 package com.shop.web;
 
-import com.shop.errors.ValidationException;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+
+import com.shop.errors.ValidationException;
 
 /**
  * 参数校验：错误结构对齐 FastAPI 的 422 响应。
@@ -90,6 +90,27 @@ public final class Validation {
                 && !LANDLINE.matcher(digits).matches()
                 && !LOCAL_PHONE.matcher(digits).matches()) {
             throw error(location, field, "联系电话格式不正确");
+        }
+        return digits;
+    }
+
+    /** 手机号（仅 11 位移动号码，用于验证码登录）：归一化后返回 11 位数字。 */
+    public static String mobile(String value, String location, String field) {
+        if (value == null || value.trim().isEmpty()) {
+            throw error(location, field, "手机号不能为空");
+        }
+        String raw = value.trim();
+        if (!PHONE_CHARS.matcher(raw).matches()) {
+            throw error(location, field, "手机号格式不正确");
+        }
+        String digits = PHONE_SEPARATOR.matcher(raw).replaceAll("");
+        if (digits.startsWith("+86")) {
+            digits = digits.substring(3);
+        } else if (digits.startsWith("86") && digits.length() > 11) {
+            digits = digits.substring(2);
+        }
+        if (!MOBILE.matcher(digits).matches()) {
+            throw error(location, field, "手机号格式不正确");
         }
         return digits;
     }

@@ -1,6 +1,8 @@
 package com.shop.web;
 
-import com.shop.agent.AgentException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
@@ -10,23 +12,22 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import com.shop.agent.AgentException;
 
 /**
  * 智能体接口专用异常处理：错误对象为扁平结构 {@code {type, code, message, param}}（FR-005），
  * 与商城既有的 {@code {error:{...}}} 结构隔离。
  */
 @Order(Ordered.HIGHEST_PRECEDENCE)
-@RestControllerAdvice(assignableTypes = {AgentCartController.class, AgentFeedController.class})
+@RestControllerAdvice(assignableTypes = {
+        AgentCartController.class, AgentFeedController.class, AgentCheckoutController.class})
 public class AgentExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AgentExceptionHandler.class);
 
     @ExceptionHandler(AgentException.class)
     public ResponseEntity<Map<String, Object>> handleAgent(AgentException e) {
-        return ResponseEntity.status(e.getStatus())
-                .body(error(e.getType(), e.getCode(), e.getMessage(), e.getParam()));
+        return ResponseEntity.status(e.getStatus()).body(e.toErrorBody());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

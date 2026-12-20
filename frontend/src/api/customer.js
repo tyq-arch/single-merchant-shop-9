@@ -60,6 +60,16 @@ export function login(payload) {
   return http.post('/customer/login', payload, { authRole: 'none', withGuestId: true })
 }
 
+/** 发送手机号验证码（无真实短信通道，验证码随响应回显） */
+export function sendSmsCode(payload) {
+  return http.post('/customer/sms-code', payload, { authRole: 'none' })
+}
+
+/** 手机号 + 验证码登录：未注册手机号首次登录自动建号（隐形注册），返回含 is_new 标记 */
+export function phoneLogin(payload) {
+  return http.post('/customer/phone-login', payload, { authRole: 'none', withGuestId: true })
+}
+
 /** 登出（无状态令牌，服务端确认后客户端丢弃即可） */
 export function logout() {
   return http.post('/customer/logout')

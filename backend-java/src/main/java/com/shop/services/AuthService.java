@@ -1,5 +1,10 @@
 package com.shop.services;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
 import com.shop.enums.Enums;
@@ -7,10 +12,6 @@ import com.shop.errors.ConflictException;
 import com.shop.errors.UnauthorizedException;
 import com.shop.security.SecurityService;
 import com.shop.util.Utils;
-import org.springframework.stereotype.Service;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /**
  * 鉴权与账号：卖家固定账号登录/改密，客户注册/登录/改密。
@@ -18,9 +19,13 @@ import java.util.Map;
 @Service
 public class AuthService {
 
+    /** 验证码有效期（秒），无真实短信通道，验证码随发送响应回显。 */
+    private static final int SMS_CODE_TTL_SECONDS = 5 * 60;
+
     private final Db db;
     private final SecurityService security;
     private final LogService logs;
+    private final java.security.SecureRandom random = new java.security.SecureRandom();
 
     public AuthService(Db db, SecurityService security, LogService logs) {
         this.db = db;
@@ -124,6 +129,82 @@ public class AuthService {
         result.put("token_type", "Bearer");
         result.put("expires_at", token.getExpiresAt());
         result.put("customer", com.shop.serializers.Serializers.customer(customer, false));
+        return result;
+    }
+
+    // --------------------------- 手机号 + 验证码登录（FR-034 / FR-035） ---------------------------
+
+    /** 发送验证码：无真实短信通道，验证码随响应回显；同一手机号仅保留最新一条有效验证码。 */
+    public Map<String, Object> sendSmsCode(String phone) {
+        String code = String.format("%06d", random.nextInt(1_000_000));
+        String now = Utils.nowIso();
+        String expiresAt = Utils.toIso(Utils.now().plusSeconds(SMS_CODE_TTL_SECONDS));
+        db.transaction(conn -> {
+            Jdbc.update(conn, "DELETE FROM sms_code WHERE phone = ?", phone);
+            Jdbc.update(conn,
+                    "INSERT INTO sms_code (id, phone, code, used, created_at, expires_at) "
+                            + "VALUES (?, ?, ?, 0, ?, ?)",
+                    Utils.newId(), phone, code, now, expiresAt);
+            return null;
+        });
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("phone", phone);
+        result.put("code", code);
+        result.put("expires_at", expiresAt);
+        result.put("expires_in_seconds", SMS_CODE_TTL_SECONDS);
+        return result;
+    }
+
+    /** 手机号 + 验证码登录：未注册手机号首次登录自动建号（隐形注册）。 */
+    public Map<String, Object> loginCustomerByPhone(String phone, String code) {
+        Map<String, Object> sms = db.read(conn -> Jdbc.queryOne(conn,
+                "SELECT * FROM sms_code WHERE phone = ? AND code = ? AND used = 0 "
+                        + "ORDER BY created_at DESC LIMIT 1",
+                phone, code));
+        if (sms == null) {
+            throw new UnauthorizedException("验证码错误");
+        }
+        String expiresAt = Jdbc.strOf(sms, "expires_at");
+        if (expiresAt != null && expiresAt.compareTo(Utils.nowIso()) <= 0) {
+            throw new UnauthorizedException("验证码已过期，请重新获取");
+        }
+        db.transaction(conn -> {
+            Jdbc.update(conn, "UPDATE sms_code SET used = 1 WHERE id = ?", Jdbc.strOf(sms, "id"));
+            return null;
+        });
+
+        // 身份锚：已注册归属既有账号，未注册自动建号（用户名=手机号、随机占位密码）
+        Map<String, Object> existing = db.read(conn ->
+                Jdbc.queryOne(conn, "SELECT * FROM customer WHERE phone = ?", phone));
+        Map<String, Object> customer = existing;
+        if (customer == null) {
+            String placeholderHash = security.hashPassword(Utils.newId());
+            customer = db.transaction(conn -> {
+                // 并发下可能已建号：再查一次，避免唯一约束冲突
+                Map<String, Object> raced = Jdbc.queryOne(conn,
+                        "SELECT * FROM customer WHERE phone = ?", phone);
+                if (raced != null) {
+                    return raced;
+                }
+                String id = Utils.newId();
+                String now = Utils.nowIso();
+                Jdbc.update(conn,
+                        "INSERT INTO customer (id, username, password_hash, phone, trade_location, created_at, updated_at) "
+                                + "VALUES (?, ?, ?, ?, '', ?, ?)",
+                        id, phone, placeholderHash, phone, now, now);
+                return Jdbc.queryOne(conn, "SELECT * FROM customer WHERE id = ?", id);
+            });
+        }
+
+        SecurityService.Token token = security.createToken(
+                SecurityService.ROLE_CUSTOMER, Jdbc.strOf(customer, "id"));
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("token", token.getToken());
+        result.put("token_type", "Bearer");
+        result.put("expires_at", token.getExpiresAt());
+        result.put("customer", com.shop.serializers.Serializers.customer(customer, false));
+        result.put("is_new", existing == null);
         return result;
     }
 

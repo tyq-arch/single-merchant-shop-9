@@ -28,11 +28,12 @@ public class AgentDiscoveryController {
         protocol.put("supported_versions", Arrays.asList(AppConfig.AGENT_API_VERSION));
 
         Map<String, Object> capabilities = new LinkedHashMap<>();
-        capabilities.put("services", Arrays.asList("product_feed", "carts"));
+        capabilities.put("services", Arrays.asList("product_feed", "carts", "checkout"));
 
         Map<String, Object> endpoints = new LinkedHashMap<>();
         endpoints.put("product_feed", baseUrl + "/api/agent/feed");
         endpoints.put("carts", baseUrl + "/carts");
+        endpoints.put("checkout", baseUrl + "/checkout_sessions");
 
         Map<String, Object> doc = new LinkedHashMap<>();
         doc.put("name", "single-merchant-shop");

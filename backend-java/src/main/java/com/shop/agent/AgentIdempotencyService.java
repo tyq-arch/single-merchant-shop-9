@@ -1,12 +1,13 @@
 package com.shop.agent;
 
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
 import com.shop.util.Utils;
-import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 /**
  * Idempotency-Key 幂等：同一智能体的同一 key 重复请求返回缓存响应，
@@ -43,14 +44,48 @@ public class AgentIdempotencyService {
             return cached;
         }
 
-        Map<String, Object> body = run(action);
+        Map<String, Object> body;
+        int status;
+        try {
+            body = run(action);
+            status = successStatus;
+        } catch (AgentException e) {
+            // 确定性错误（如 ORDER_ALREADY_EXISTS）也按 key 缓存，重试返回相同错误并标记 Replayed
+            if (isCacheableError(e)) {
+                AgentResult raced = store(agentId, key, method, path, e.toErrorBody(), e.getStatus());
+                if (raced != null) {
+                    return raced;
+                }
+            }
+            throw e;
+        }
+
+        AgentResult raced = store(agentId, key, method, path, body, status);
+        return raced != null ? raced : new AgentResult(body, status, false);
+    }
+
+    /**
+     * 只有「结果确定、重试必然相同」的错误才缓存，避免把库存不足等可恢复错误固化。
+     * 目前仅覆盖 409 ORDER_ALREADY_EXISTS（会话已完成，订单已生成）。
+     */
+    private boolean isCacheableError(AgentException e) {
+        return "ORDER_ALREADY_EXISTS".equals(e.getCode());
+    }
+
+    /**
+     * 写入幂等记录；并发下同 key 已有记录时返回其缓存结果（{@code replayed=true}），
+     * 否则返回 {@code null} 表示本次写入成功。
+     */
+    private AgentResult store(String agentId, String key, String method, String path,
+                              Map<String, Object> body, int status) {
         String now = Utils.nowIso();
         try {
             db.transaction(conn -> Jdbc.update(conn,
                     "INSERT INTO agent_idempotency (id, agent_id, idem_key, method, path, status_code, "
                             + "response_body, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    Utils.newId(), agentId, key, method, path, successStatus,
+                    Utils.newId(), agentId, key, method, path, status,
                     write(body), now, AgentTime.db(Utils.now().plusSeconds(TTL_SECONDS))));
+            return null;
         } catch (RuntimeException e) {
             // 并发下另一请求已写入同一 key：按重复请求处理
             AgentResult raced = replay(agentId, key);
@@ -59,7 +94,6 @@ public class AgentIdempotencyService {
             }
             throw e;
         }
-        return new AgentResult(body, successStatus, false);
     }
 
     private AgentResult replay(String agentId, String key) {

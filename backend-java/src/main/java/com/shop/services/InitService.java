@@ -64,11 +64,11 @@ public class InitService {
             Jdbc.update(conn,
                     "INSERT INTO agent_client (id, name, api_key_hash, capabilities, status, created_at) "
                             + "VALUES (?, ?, ?, ?, ?, ?)",
-                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "product_feed,carts", "ACTIVE", now);
+                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "product_feed,carts,checkout", "ACTIVE", now);
         } else {
             Jdbc.update(conn,
                     "UPDATE agent_client SET api_key_hash = ?, capabilities = ?, status = 'ACTIVE' WHERE id = ?",
-                    hash, "product_feed,carts", AGENT_CLIENT_ID);
+                    hash, "product_feed,carts,checkout", AGENT_CLIENT_ID);
         }
     }
 
@@ -85,6 +85,12 @@ public class InitService {
         ensureColumn(conn, "shop_order", "cancelled_at", "TEXT");
         ensureColumn(conn, "shop_order", "cancel_by", "TEXT");
         ensureColumn(conn, "shop_order", "cancel_reason", "TEXT");
+        // 智能体阶段 3：标记订单为直扣库存模式，取消时按明细回补 product.stock
+        ensureColumn(conn, "shop_order", "direct_deducted", "INTEGER DEFAULT 0");
+        // 智能体阶段 2：购物车 buyer 四字段（老库补列）
+        ensureColumn(conn, "agent_cart", "buyer_id", "TEXT");
+        ensureColumn(conn, "agent_cart", "buyer_name", "TEXT");
+        ensureColumn(conn, "agent_cart", "buyer_phone", "TEXT");
         ensureColumn(conn, "after_sale", "refund_id", "TEXT");
         ensureColumn(conn, "after_sale", "refund_amount_cents", "INTEGER");
         ensureColumn(conn, "after_sale", "handled_at", "TEXT");

@@ -1,13 +1,14 @@
 package com.shop.agent;
 
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import com.shop.config.AppConfig;
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
 import com.shop.security.SecurityService;
 import com.shop.util.Utils;
-import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 /**
  * 智能体机器鉴权：Bearer Token 与客户/卖家账号体系隔离，库中只存 SHA-256 摘要（FR-002 / NFR-003）。
@@ -51,11 +52,14 @@ public class AgentAuthService {
 
     private void requireVersion(String apiVersionHeader) {
         if (apiVersionHeader == null || apiVersionHeader.trim().isEmpty()) {
-            return;
+            throw AgentException.invalidParams(
+                    "缺少 API-Version 请求头，当前仅支持 " + AppConfig.AGENT_API_VERSION,
+                    "$.headers.API-Version");
         }
         if (!AppConfig.AGENT_API_VERSION.equals(apiVersionHeader.trim())) {
             throw AgentException.invalidParams(
-                    "不支持的 API-Version，当前仅支持 " + AppConfig.AGENT_API_VERSION, "API-Version");
+                    "不支持的 API-Version，当前仅支持 " + AppConfig.AGENT_API_VERSION,
+                    "$.headers.API-Version");
         }
     }
 
