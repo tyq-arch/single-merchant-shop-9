@@ -649,6 +649,7 @@ onMounted(async () => {
           取消
         </el-button>
         <el-button
+          class="btn-checkout"
           type="primary"
           :disabled="!selectedAddressId"
           :loading="submittingCheckout"
@@ -873,8 +874,14 @@ onMounted(async () => {
 
 .cart-bar__btn--primary {
   color: #fff;
-  background: var(--c-primary);
-  border-color: var(--c-primary);
+  /* 「去结算」是付款链路的起点，用陶土红，与加购的琥珀形成两级暖色 */
+  background: var(--c-checkout);
+  border-color: var(--c-checkout);
+}
+
+.cart-bar__btn--primary:hover:not(:disabled) {
+  background: var(--c-accent-hover);
+  border-color: var(--c-accent-hover);
 }
 
 .cart-bar__btn:disabled {

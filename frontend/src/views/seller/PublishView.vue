@@ -7,7 +7,16 @@ import { createProduct, listCategories } from '@/api/seller'
 import AttributeEditor from '@/components/AttributeEditor.vue'
 import ImageUploader from '@/components/ImageUploader.vue'
 import RichTextEditor from '@/components/RichTextEditor.vue'
-import { buildAttributes } from '@/utils/attributes'
+import {
+  ATTRIBUTE_MAX_ITEMS,
+  buildAttributes,
+} from '@/utils/attributes'
+import {
+  CUSTOM_ATTR_KEY,
+  CUSTOM_CHANNEL_KEY,
+  CUSTOM_CHANNEL_VALUE,
+  withCustomMarker,
+} from '@/utils/customization'
 import { toCascaderOptions } from '@/utils/category'
 
 /**
@@ -29,6 +38,8 @@ const form = reactive({
   price: 0.01,
   stock: 0,
   description: '',
+  /** 定制商品标识（FR-036）：开启后随商品写入结构化属性，供智能体识别 */
+  customizable: false,
 })
 
 const images = ref([])
@@ -108,9 +119,16 @@ async function onSubmit() {
     return
   }
 
-  const { attributes, error: attributeError } = buildAttributes(attributeRows.value)
+  const { attributes: manualAttributes, error: attributeError } = buildAttributes(attributeRows.value)
   if (attributeError) {
     ElMessage.warning(attributeError)
+    return
+  }
+  const attributes = withCustomMarker(manualAttributes, form.customizable)
+  if (Object.keys(attributes).length > ATTRIBUTE_MAX_ITEMS) {
+    ElMessage.warning(
+      `商品属性最多 ${ATTRIBUTE_MAX_ITEMS} 项；开启定制商品会写入 ${CUSTOM_ATTR_KEY} / ${CUSTOM_CHANNEL_KEY} 两项，请先减少属性行`,
+    )
     return
   }
 
@@ -215,6 +233,21 @@ onMounted(loadCategories)
         <ImageUploader v-model="images" />
       </el-form-item>
 
+      <el-form-item label="定制商品">
+        <div class="publish-form__custom">
+          <el-switch
+            v-model="form.customizable"
+            active-text="支持定制"
+            inactive-text="普通商品"
+          />
+          <p class="publish-form__hint">
+            含模板 / 图案 / 配色 / 文字等自由参数的商品请开启。发布时会自动写入结构化属性
+            「{{ CUSTOM_ATTR_KEY }} = 是」「{{ CUSTOM_CHANNEL_KEY }} = {{ CUSTOM_CHANNEL_VALUE }}」，
+            智能体据此引导顾客回 Web 端定制下单。
+          </p>
+        </div>
+      </el-form-item>
+
       <el-form-item label="商品属性">
         <AttributeEditor v-model="attributeRows" />
       </el-form-item>
@@ -262,5 +295,9 @@ onMounted(loadCategories)
 
 .publish-form__notice {
   margin-bottom: 0;
+}
+
+.publish-form__custom {
+  width: 100%;
 }
 </style>

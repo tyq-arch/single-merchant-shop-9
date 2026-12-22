@@ -336,6 +336,11 @@ export function normalizeAddress(address) {
   const joined = [province, city, district, detail].filter(Boolean).join('')
   const fullAddress = address.full_address || joined
 
+  // 后端订单总会输出 address 对象，智能体订单未带地址时字段全空，视为「无收货地址」
+  if (!receiver && !phone && !fullAddress && !address.id && !address.address_id) {
+    return null
+  }
+
   return {
     ...address,
     id: String(address.id ?? address.address_id ?? ''),
@@ -350,6 +355,23 @@ export function normalizeAddress(address) {
     fullAddress,
     display: [receiver, phone, fullAddress].filter(Boolean).join(' '),
   }
+}
+
+/**
+ * 发货前有效收货地址（FR-029 / R-05）：收货人、电话非空，且详细地址或省市区至少一项非空。
+ * 后端在订单上下发 has_shipping_address；缺失时按 normalizeOrder 后的 address 兜底判断。
+ */
+export function hasValidShippingAddress(order) {
+  if (!order) return false
+  if (typeof order.has_shipping_address === 'boolean') {
+    return order.has_shipping_address
+  }
+  const address = order.address
+  if (!address) return false
+  const receiver = String(address.receiver || '').trim()
+  const phone = String(address.phone || '').trim()
+  const full = String(address.fullAddress || '').trim()
+  return Boolean(receiver && phone && full)
 }
 
 /* ---------------- 支付 / 物流 / 售后 ---------------- */
@@ -392,6 +414,22 @@ export function normalizePayment(record) {
 }
 
 /**
+ * 是否 24 小时支付超时被系统自动取消（FR-043 / 智能体订单同样适用）。
+ * 后端显式下发 cancelled_by_timeout；同时兼容旧字段 cancel_by=SYSTEM 与取消原因文案。
+ */
+export function isTimeoutCancelled(order) {
+  if (!order) return false
+  const flag = order.cancelled_by_timeout
+  if (flag === true || flag === 1 || flag === 'true') return true
+  if (String(order.status || '') !== 'CANCELLED') return false
+  const by = String(order.cancel_by || order.cancelled_by || order.cancelledBy || '').toUpperCase()
+  const raw = String(
+    order.cancel_reason || order.cancelReason || order.cancellation_reason || '',
+  )
+  return by === 'SYSTEM' || /超时|TIMEOUT|OVERDUE|EXPIRE/.test(raw.toUpperCase())
+}
+
+/**
  * 订单取消原因文案（FR-028 / 3.6 节「取消原因标记」）。
  *
  * 后端挑战 C 尚未定稿字段，这里兼容常见命名；无法判定时回退为通用文案。
@@ -401,8 +439,15 @@ export function cancelReasonText(order) {
   const raw =
     order.cancel_reason || order.cancelReason || order.cancellation_reason || ''
   const by = order.cancelled_by || order.cancelledBy || order.cancel_by || ''
-  const code = String(raw || by).toUpperCase()
-  if (code.includes('TIMEOUT') || code.includes('OVERDUE') || code.includes('EXPIRE')) {
+  const code = `${by} ${raw}`.toUpperCase()
+  if (
+    isTimeoutCancelled(order) ||
+    String(by).toUpperCase() === 'SYSTEM' ||
+    code.includes('TIMEOUT') ||
+    code.includes('OVERDUE') ||
+    code.includes('EXPIRE') ||
+    code.includes('超时')
+  ) {
     return '支付超时，系统自动取消'
   }
   if (code.includes('SELLER') || code.includes('MERCHANT')) {

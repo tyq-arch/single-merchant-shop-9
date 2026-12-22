@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS customer (
     password_hash  TEXT NOT NULL,
     phone          TEXT NOT NULL,
     trade_location TEXT NOT NULL,
+    -- 是否已设置登录密码：自动建号账号为 0（随机占位密码），设置后置 1
+    password_set   INTEGER NOT NULL DEFAULT 1,
     created_at     TEXT NOT NULL,
     updated_at     TEXT
 );

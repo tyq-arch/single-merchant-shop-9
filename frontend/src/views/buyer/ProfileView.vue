@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { changePassword, getMe, logout } from '@/api/customer'
+import SetPasswordDialog from '@/components/SetPasswordDialog.vue'
 import { useCustomerStore } from '@/stores/customer'
 import { useShopStore } from '@/stores/shop'
 import { PASSWORD_MAX, PASSWORD_RULE_TEXT, validateCustomerPassword } from '@/utils/validate'
@@ -22,6 +23,7 @@ const purchaseCount = ref(0)
 
 const formRef = ref()
 const submitting = ref(false)
+const showSetPassword = ref(false)
 const form = reactive({
   oldPassword: '',
   newPassword: '',
@@ -92,6 +94,13 @@ async function onChangePassword() {
   }
 }
 
+function onPasswordSet(customer) {
+  const next = { ...(profile.value || {}), ...(customer || {}), has_password: true }
+  profile.value = next
+  customerStore.updateCustomer(next)
+  ElMessage.success('登录密码设置成功')
+}
+
 async function onLogout() {
   try {
     await ElMessageBox.confirm('确认退出当前账号？', '退出登录', {
@@ -151,7 +160,15 @@ onMounted(load)
         <router-link to="/my/aftersales">售后服务</router-link>
       </div>
 
-      <div class="password-card">
+      <div v-if="profile.has_password === false" class="password-card">
+        <h2 class="password-card__title">设置登录密码</h2>
+        <p class="password-card__tip">
+          当前账号由手机号验证码自动创建，尚未设置登录密码。设置后也可使用「用户名 + 密码」登录。
+        </p>
+        <el-button type="primary" @click="showSetPassword = true">设置登录密码</el-button>
+      </div>
+
+      <div v-else class="password-card">
         <h2 class="password-card__title">修改密码</h2>
         <el-form
           ref="formRef"
@@ -199,6 +216,8 @@ onMounted(load)
         退出登录
       </el-button>
     </template>
+
+    <SetPasswordDialog v-model="showSetPassword" @done="onPasswordSet" />
   </div>
 </template>
 
@@ -255,6 +274,13 @@ onMounted(load)
   margin: 0 0 var(--sp-3);
   font-size: var(--fs-base);
   font-weight: 600;
+}
+
+.password-card__tip {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--c-text-sub);
 }
 
 .profile__logout {

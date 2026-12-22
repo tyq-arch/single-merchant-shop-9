@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 
 import { login, phoneLogin, sendSmsCode } from '@/api/customer'
+import SetPasswordDialog from '@/components/SetPasswordDialog.vue'
 import { useCustomerStore } from '@/stores/customer'
 import { useShopStore } from '@/stores/shop'
 
@@ -79,17 +80,51 @@ function safeRedirect(value) {
   return value
 }
 
-async function onAfterLogin(data) {
+const showSetPassword = ref(false)
+// 设置密码弹窗关闭后是否还需要跳回 redirect
+let redirectAfterSetPassword = false
+
+async function onAfterLogin(data, { promptSetPassword = false } = {}) {
   customerStore.save(data)
   // 登录请求已带 X-Guest-Id，后端把游客临时收藏/购物车并入账号（TBD-12）
   const merged = await shopStore.mergeGuestPreselect(data.preselect_merged)
   const mergedCount = merged.favorites + merged.cart
-  ElMessage.success(
-    mergedCount
-      ? `登录成功，已合并 ${merged.favorites} 条收藏、${merged.cart} 件购物车商品`
-      : '登录成功',
-  )
+  const baseMessage = mergedCount
+    ? `登录成功，已合并 ${merged.favorites} 条收藏、${merged.cart} 件购物车商品`
+    : '登录成功'
+
+  // 自动建号账号（has_password=false）没有可用密码，引导补设，可跳过
+  if (promptSetPassword && data.customer && data.customer.has_password === false) {
+    ElMessage.success(baseMessage)
+    redirectAfterSetPassword = true
+    showSetPassword.value = true
+    return
+  }
+
+  ElMessage.success(baseMessage)
   router.replace(safeRedirect(route.query.redirect))
+}
+
+function finishRedirect() {
+  router.replace(safeRedirect(route.query.redirect))
+}
+
+function onPasswordSet(customer) {
+  redirectAfterSetPassword = false
+  if (customer) customerStore.updateCustomer(customer)
+  ElMessage.success('登录密码已设置，下次可用用户名 + 密码登录')
+  finishRedirect()
+}
+
+function onSetPasswordClosed() {
+  if (!redirectAfterSetPassword) return
+  redirectAfterSetPassword = false
+  finishRedirect()
+}
+
+function onSetPasswordVisible(visible) {
+  showSetPassword.value = visible
+  if (!visible) onSetPasswordClosed()
 }
 
 async function onSubmit() {
@@ -108,7 +143,7 @@ async function onSubmit() {
       await onAfterLogin(data)
     } else {
       const data = await phoneLogin({ phone: form.phone.trim(), code: form.code.trim() })
-      await onAfterLogin(data)
+      await onAfterLogin(data, { promptSetPassword: true })
     }
   } catch (error) {
     ElMessage.error(error.message)
@@ -226,6 +261,12 @@ async function onSubmit() {
         <router-link to="/seller/login">卖家后台登录 →</router-link>
       </p>
     </div>
+
+    <SetPasswordDialog
+      :model-value="showSetPassword"
+      @update:model-value="onSetPasswordVisible"
+      @done="onPasswordSet"
+    />
   </div>
 </template>
 
@@ -279,10 +320,17 @@ async function onSubmit() {
   cursor: pointer;
 }
 
+.auth-card__tabs button:hover {
+  color: var(--c-text);
+  border-color: rgba(47, 93, 80, 0.35);
+}
+
+/* 选中态改用「浅墨绿底 + 深墨绿字」，避免深蓝实心色块压字、也减轻视觉重量 */
 .auth-card__tabs button.is-active {
-  color: var(--c-primary, #fff);
-  background: var(--c-primary);
-  border-color: var(--c-primary);
+  color: var(--c-nav);
+  background: var(--c-nav-soft);
+  border-color: var(--c-nav);
+  font-weight: 600;
 }
 
 .auth-card__code {

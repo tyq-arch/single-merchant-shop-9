@@ -6,9 +6,11 @@ import { ElMessage } from 'element-plus'
 import { cancelOrder, getOrder } from '@/api/customer'
 import AfterSaleApplyDialog from '@/components/AfterSaleApplyDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import OrderAddressDialog from '@/components/OrderAddressDialog.vue'
 import PaymentDialog from '@/components/PaymentDialog.vue'
 import ProductImage from '@/components/ProductImage.vue'
 import StatusTag from '@/components/StatusTag.vue'
+import { useCustomerStore } from '@/stores/customer'
 import { formatPrice } from '@/utils/format'
 import {
   ORDER_STEPS,
@@ -17,6 +19,8 @@ import {
   canPayOrder,
   cancelReasonText,
   formatCountdown,
+  hasValidShippingAddress,
+  isTimeoutCancelled,
   normalizeOrder,
   orderItemCount,
   orderStepIndex,
@@ -33,6 +37,15 @@ import {
  */
 const route = useRoute()
 const router = useRouter()
+const customerStore = useCustomerStore()
+
+/** 智能体订单落地（permalink_url 带 from=agent）：给出核对提示 */
+const isAgentOrder = computed(() => route.query.from === 'agent')
+/** 收银台路由 /pay/:id 复用本页，首次加载后自动拉起支付弹窗 */
+const isCashierRoute = computed(() => route.name === 'customer-checkout')
+let cashierAutoOpened = false
+/** 从订单列表「申请售后」带 ?aftersale=1 进入时，只自动处理一次 */
+let aftersaleQueryHandled = false
 
 const loading = ref(true)
 const errorState = ref('')
@@ -40,8 +53,17 @@ const order = ref(null)
 const cancelling = ref(false)
 
 const payVisible = ref(false)
+const addressDialogVisible = ref(false)
 const afterSaleVisible = ref(false)
 const afterSaleItem = ref(null)
+
+/** 发货前（待支付 / 已支付 / 商家确认 / 备货完成）可补充或修改收货地址 */
+const ADDRESS_EDITABLE_STATUSES = ['PENDING_PAYMENT', 'PAID', 'SELLER_CONFIRMED', 'STOCK_READY']
+const canEditAddress = computed(
+  () => Boolean(order.value) && ADDRESS_EDITABLE_STATUSES.includes(order.value.status),
+)
+/** 是否有可用于发货的有效收货地址（智能体订单可能未带地址或地址不完整） */
+const hasAddress = computed(() => hasValidShippingAddress(order.value))
 
 /** 每秒刷新支付倒计时 */
 const now = ref(Date.now())
@@ -66,6 +88,32 @@ const canAfterSale = computed(
   () => order.value && canApplyAfterSale(order.value.status),
 )
 
+const cancelled = computed(() => order.value?.status === 'CANCELLED')
+const timeoutCancelled = computed(() => isTimeoutCancelled(order.value))
+
+/** 取消状态说明：区分 24h 支付超时自动取消与客户/商家取消，已支付才提示退款 */
+const cancelDescription = computed(() => {
+  if (!cancelled.value || !order.value) return ''
+  const paymentStatus = order.value.payment?.status
+  const paid = ['PAID', 'REFUNDED', 'REFUNDING'].includes(paymentStatus)
+  const segments = [
+    timeoutCancelled.value
+      ? '订单超过 24 小时未支付，系统已自动取消并回补占用库存。'
+      : `${cancelReasonText(order.value)}，占用库存已回补。`,
+  ]
+  if (paid) {
+    segments.push(
+      paymentStatus === 'REFUNDED'
+        ? '已支付款项已原路退回。'
+        : '已支付款项将原路退回。',
+    )
+  }
+  if (order.value.cancelled_at) {
+    segments.push(`取消时间：${order.value.cancelled_at}`)
+  }
+  return segments.join(' ')
+})
+
 const deadline = computed(() => paymentDeadline(order.value))
 const remainingMs = computed(() => {
   if (!deadline.value) return 0
@@ -85,6 +133,16 @@ watch(payExpired, (expired) => {
 // 切换订单时重置，保证新订单超时也能主动刷新
 watch(() => route.params.id, () => {
   expireRefreshed.value = false
+  cashierAutoOpened = false
+  aftersaleQueryHandled = false
+  load()
+})
+
+// 同一订单内从列表再次带 ?aftersale=1 进入时，重新触发售后入口
+watch(() => route.query.aftersale, () => {
+  aftersaleQueryHandled = false
+  if (loading.value) return
+  maybeOpenAfterSaleFromQuery()
 })
 
 const hasPaymentInfo = computed(() => {
@@ -107,11 +165,50 @@ async function load() {
   try {
     const data = await getOrder(route.params.id)
     order.value = normalizeOrder(data.order || data)
+    maybeOpenAfterSaleFromQuery()
+    // 收银台路由：订单仍待支付且已有收货地址时直接弹出支付框，免去再点一次「去支付」
+    if (
+      !cashierAutoOpened &&
+      isCashierRoute.value &&
+      order.value &&
+      hasAddress.value &&
+      canPayOrder(order.value.status)
+    ) {
+      cashierAutoOpened = true
+      payVisible.value = true
+    }
   } catch (error) {
     errorState.value = error.message
   } finally {
     loading.value = false
   }
+}
+
+/** 收货地址补填/修改成功：刷新订单；若在收银台且已可支付，继续拉起支付框 */
+async function onAddressSuccess(nextOrder) {
+  if (nextOrder) {
+    order.value = normalizeOrder(nextOrder)
+    if (
+      !cashierAutoOpened &&
+      isCashierRoute.value &&
+      hasAddress.value &&
+      canPayOrder(order.value.status)
+    ) {
+      cashierAutoOpened = true
+      payVisible.value = true
+    }
+  } else {
+    await load()
+  }
+}
+
+/** 智能体订单可能属于另一个手机号账号：支持清场后重新登录回跳本页 */
+function switchAccount() {
+  customerStore.clear()
+  router.replace({
+    name: 'customer-login',
+    query: { redirect: route.fullPath },
+  })
 }
 
 /** 客户取消（FR-028）：开始发货前可用，取消后占用库存回补，已支付则退款 */
@@ -152,6 +249,30 @@ function openAfterSaleDetail(item) {
   })
 }
 
+function eligibleAfterSaleItems() {
+  if (!order.value || !canApplyAfterSale(order.value.status)) return []
+  return (order.value.items || []).filter((item) => !item.aftersale)
+}
+
+/** 订单列表「申请售后」入口带 ?aftersale=1 跳转：仅一件可售后商品时直接弹窗，多件时提示在清单中选择 */
+function maybeOpenAfterSaleFromQuery() {
+  if (aftersaleQueryHandled || !order.value) return
+  if (route.query.aftersale !== '1') return
+  aftersaleQueryHandled = true
+  if (!canApplyAfterSale(order.value.status)) {
+    ElMessage.info('仅「交易完成」的订单可申请售后')
+    return
+  }
+  const eligible = eligibleAfterSaleItems()
+  if (eligible.length === 1) {
+    openAfterSale(eligible[0])
+  } else if (eligible.length > 1) {
+    ElMessage.info('请在商品清单中选择需要申请售后的商品')
+  } else {
+    ElMessage.info('该订单的商品均已申请售后，可前往售后服务查看')
+  }
+}
+
 onMounted(() => {
   load()
   timer = setInterval(() => {
@@ -170,10 +291,13 @@ onUnmounted(() => {
       v-if="errorState && !loading"
       icon="⚠️"
       :text="errorState"
-      hint="订单可能不存在，或不属于当前账号"
+      hint="订单可能不存在，或不属于当前账号；如为智能体下单，请使用下单时提供的手机号登录"
     >
       <el-button @click="router.push({ name: 'customer-orders' })">
         返回我的订单
+      </el-button>
+      <el-button type="primary" plain @click="switchAccount">
+        使用其他账号登录
       </el-button>
     </EmptyState>
 
@@ -182,7 +306,20 @@ onUnmounted(() => {
         <router-link class="order-detail__link" :to="{ name: 'customer-orders' }">
           ← 全部订单
         </router-link>
+        <router-link class="order-detail__link" :to="{ name: 'customer-aftersales' }">
+          售后服务 →
+        </router-link>
       </div>
+
+      <el-alert
+        v-if="isAgentOrder"
+        class="order-detail__alert order-detail__alert--top"
+        type="info"
+        :closable="false"
+        show-icon
+        title="此订单由购物智能体创建"
+        description="请核对商品清单与收货地址，并在 24 小时内完成支付；支付后可在本页查看物流与申请售后。"
+      />
 
       <section class="order-card">
         <div class="order-card__head">
@@ -213,11 +350,23 @@ onUnmounted(() => {
             </template>
             <template v-else>请在 24 小时内完成支付</template>
           </p>
-          <p v-if="order.payment?.status === 'FAILED'" class="order-pay__failed">
+          <p v-if="!hasAddress" class="order-pay__need-address">
+            尚未填写收货地址，请先选择或新增收货地址后再支付
+          </p>
+          <p v-else-if="order.payment?.status === 'FAILED'" class="order-pay__failed">
             上次支付未成功，订单仍为待支付，可重新发起支付
           </p>
         </div>
-        <el-button type="primary" :disabled="payExpired" @click="payVisible = true">
+        <el-button v-if="!hasAddress" type="primary" @click="addressDialogVisible = true">
+          填写收货地址
+        </el-button>
+        <el-button
+          v-else
+          class="btn-checkout"
+          type="primary"
+          :disabled="payExpired"
+          @click="payVisible = true"
+        >
           去支付
         </el-button>
       </section>
@@ -263,22 +412,57 @@ onUnmounted(() => {
       </section>
 
       <!-- 收货地址快照 -->
-      <section v-if="order.address" class="order-info">
-        <h2 class="order-info__title">收货地址</h2>
+      <section v-if="hasAddress" class="order-info">
+        <div class="order-info__head">
+          <h2 class="order-info__title">收货地址</h2>
+          <el-button
+            v-if="canEditAddress"
+            link
+            type="primary"
+            @click="addressDialogVisible = true"
+          >
+            修改收货地址
+          </el-button>
+        </div>
         <p class="order-address__head">
           {{ order.address.receiver }} {{ order.address.phone }}
         </p>
         <p class="order-address__text">{{ order.address.fullAddress || '—' }}</p>
-        <p class="order-address__hint">下单时固化的地址，后续修改地址不影响本订单</p>
+        <p class="order-address__hint">
+          <template v-if="canEditAddress">
+            {{ order.status === 'PENDING_PAYMENT' ? '支付前' : '发货前' }}可修改收货地址，发货后不可更改
+          </template>
+          <template v-else>下单时固化的地址，后续修改地址不影响本订单</template>
+        </p>
+      </section>
+
+      <!-- 智能体下单未带地址：支付前引导补填 -->
+      <section v-else class="order-info order-address-empty">
+        <h2 class="order-info__title">收货地址</h2>
+        <el-alert
+          type="warning"
+          :closable="false"
+          show-icon
+          title="该订单尚未填写收货地址"
+          description="智能体下单时未提供收货地址。请先选择已有地址或新增一条地址，否则无法完成支付、商家也无法发货。"
+        />
+        <el-button
+          class="order-address-empty__btn"
+          type="primary"
+          @click="addressDialogVisible = true"
+        >
+          选择或新增收货地址
+        </el-button>
       </section>
 
       <el-alert
-        v-if="order.status === 'CANCELLED'"
+        v-if="cancelled"
         class="order-detail__alert"
-        type="info"
+        :type="timeoutCancelled ? 'warning' : 'info'"
         :closable="false"
         show-icon
-        :title="`${cancelReasonText(order)}，占用库存已回补；已支付订单的款项将原路退回`"
+        :title="cancelReasonText(order)"
+        :description="cancelDescription"
       />
 
       <section v-else class="order-steps">
@@ -342,7 +526,16 @@ onUnmounted(() => {
       </section>
 
       <section class="order-items">
-        <h2 class="order-items__title">商品清单</h2>
+        <div class="order-items__head">
+          <h2 class="order-items__title">商品清单</h2>
+          <router-link
+            v-if="canAfterSale || (order.aftersales && order.aftersales.length)"
+            class="order-items__link"
+            :to="{ name: 'customer-aftersales' }"
+          >
+            售后服务 →
+          </router-link>
+        </div>
         <div
           v-for="item in order.items"
           :key="item.id || item.itemId || item.productId"
@@ -409,6 +602,12 @@ onUnmounted(() => {
       @success="onPaySuccess"
     />
 
+    <OrderAddressDialog
+      v-model="addressDialogVisible"
+      :order="order"
+      @success="onAddressSuccess"
+    />
+
     <AfterSaleApplyDialog
       v-model="afterSaleVisible"
       :order="order"
@@ -424,6 +623,10 @@ onUnmounted(() => {
 }
 
 .order-detail__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
   margin-bottom: var(--sp-3);
   font-size: var(--fs-sm);
 }
@@ -513,6 +716,28 @@ onUnmounted(() => {
   color: var(--c-danger);
 }
 
+.order-pay__need-address {
+  margin: var(--sp-1) 0 0;
+  font-size: 12px;
+  color: var(--c-warning);
+}
+
+.order-info__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.order-info__head .order-info__title {
+  margin: 0;
+}
+
+.order-address-empty__btn {
+  margin-top: var(--sp-3);
+}
+
 .order-info {
   margin-top: var(--sp-3);
 }
@@ -572,6 +797,11 @@ onUnmounted(() => {
   margin-top: var(--sp-3);
 }
 
+.order-detail__alert--top {
+  margin-top: 0;
+  margin-bottom: var(--sp-3);
+}
+
 .order-steps {
   margin-top: var(--sp-3);
   padding-top: var(--sp-4);
@@ -629,10 +859,23 @@ onUnmounted(() => {
   margin-top: var(--sp-3);
 }
 
+.order-items__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
 .order-items__title {
-  margin: 0 0 var(--sp-2);
+  margin: 0;
   font-size: var(--fs-base);
   font-weight: 600;
+}
+
+.order-items__link {
+  font-size: var(--fs-sm);
+  color: var(--c-primary);
 }
 
 .order-item {

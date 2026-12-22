@@ -96,17 +96,23 @@ public class InitService {
         ensureColumn(conn, "after_sale", "handled_at", "TEXT");
         // 智能体阶段 4：定制商品标记（老库补列，默认非定制）
         ensureColumn(conn, "product", "is_custom", "INTEGER NOT NULL DEFAULT 0");
+        // 智能体阶段 3：自动建号账号尚未设置登录密码；老库补列后按建号特征回填一次
+        if (ensureColumn(conn, "customer", "password_set", "INTEGER NOT NULL DEFAULT 1")) {
+            Jdbc.update(conn,
+                    "UPDATE customer SET password_set = 0 WHERE username = phone AND trade_location = ''");
+        }
         Jdbc.update(conn, "UPDATE shop_order SET status = 'PENDING_PAYMENT' WHERE status = 'CUSTOMER_PLACED'");
     }
 
-    private void ensureColumn(java.sql.Connection conn, String table, String column, String definition)
+    private boolean ensureColumn(java.sql.Connection conn, String table, String column, String definition)
             throws Exception {
         for (Map<String, Object> info : Jdbc.query(conn, "PRAGMA table_info(" + table + ")")) {
             if (column.equals(Jdbc.strOf(info, "name"))) {
-                return;
+                return false;
             }
         }
         Jdbc.update(conn, "ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
+        return true;
     }
 
     private String readSchema() {

@@ -85,6 +85,11 @@ export function changePassword(payload) {
   return http.post('/customer/password', payload)
 }
 
+/** 为尚未设置密码的账号（手机号验证码自动建号）补设登录密码 */
+export function setPassword(payload) {
+  return http.post('/customer/password/set', payload)
+}
+
 /* ---------------- 收藏 ---------------- */
 
 export function listFavorites(params) {
@@ -169,6 +174,13 @@ export function getOrder(orderId) {
 
 export function cancelOrder(orderId) {
   return http.post(`/customer/orders/${encodeURIComponent(orderId)}/cancel`)
+}
+
+/** 为订单补充/修改收货地址（智能体订单未带地址时，支付前从地址簿选择） */
+export function updateOrderAddress(orderId, addressId) {
+  return http.patch(`/customer/orders/${encodeURIComponent(orderId)}/address`, {
+    address_id: addressId,
+  })
 }
 
 /** 线上支付（模拟）：paymentMethod 为 BANK_CARD / CREDIT_CARD / ALIPAY / WECHAT */

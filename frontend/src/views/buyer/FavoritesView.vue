@@ -307,10 +307,19 @@ onMounted(load)
   cursor: pointer;
 }
 
+/* 列表里的小号加购：白底 + 深琥珀细边深字。
+ * 面积小就别实心，否则一屏几十个黄块，商品图会被抢掉。 */
 .favorite-card__btn--primary {
+  font-weight: 600;
+  color: var(--c-cart-deep);
+  background: var(--c-cart-soft);
+  border-color: var(--c-cart);
+}
+
+.favorite-card__btn--primary:hover:not(:disabled) {
   color: #fff;
-  background: var(--c-primary);
-  border-color: var(--c-primary);
+  background: var(--c-cart);
+  border-color: var(--c-cart);
 }
 
 .favorite-card__btn:disabled {

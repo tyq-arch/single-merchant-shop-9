@@ -113,7 +113,7 @@ async function onSubmit() {
 
     <template #footer>
       <el-button :disabled="submitting" @click="visible = false">取消</el-button>
-      <el-button type="primary" :loading="submitting" @click="onSubmit">
+      <el-button class="btn-checkout" type="primary" :loading="submitting" @click="onSubmit">
         确认支付
       </el-button>
     </template>

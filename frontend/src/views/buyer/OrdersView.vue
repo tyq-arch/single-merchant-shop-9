@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { listOrders } from '@/api/customer'
@@ -8,9 +8,12 @@ import StatusTag from '@/components/StatusTag.vue'
 import { formatPrice } from '@/utils/format'
 import {
   ORDER_STATUS_OPTIONS,
+  cancelReasonText,
+  formatCountdown,
   normalizeOrder,
   orderItemCount,
   orderItemsSummary,
+  paymentDeadline,
 } from '@/utils/shop'
 
 /**
@@ -18,7 +21,8 @@ import {
  *
  * 订单 7 态 + 已取消；记录含订单号、商品清单、总金额、支付状态、
  * 物流状态、下单时间、订单状态（FR-030）。
- * 客户侧只读：支付与取消入口在订单详情页，开始发货前可取消。
+ * 智能体订单同样落在本列表：初始为「待支付」，24 小时未支付由系统自动取消；
+ * 交易完成后可就订单内商品申请售后，复用既有售后服务页（FR-037）。
  */
 const loading = ref(true)
 const items = ref([])
@@ -26,6 +30,53 @@ const total = ref(0)
 const page = ref(1)
 const pageSize = ref(10)
 const status = ref('')
+
+/** 每秒刷新待支付倒计时（口径与订单详情一致：下单时间 + 24h） */
+const now = ref(Date.now())
+let timer = null
+let expireReloaded = false
+
+function payExpired(order) {
+  const deadline = paymentDeadline(order)
+  return Boolean(deadline) && deadline.getTime() - now.value <= 0
+}
+
+function payTip(order) {
+  const deadline = paymentDeadline(order)
+  if (!deadline) return '待支付：请在 24 小时内完成支付，超时订单将自动取消'
+  const remaining = deadline.getTime() - now.value
+  if (remaining <= 0) return '待支付已超过 24 小时，系统将自动取消订单并回补库存'
+  return `待支付：剩余 ${formatCountdown(remaining)}，超时订单将自动取消`
+}
+
+const hasExpiredPending = computed(() =>
+  items.value.some((order) => order.status === 'PENDING_PAYMENT' && payExpired(order)),
+)
+
+// 倒计时归零后主动刷新一次，等后端定时任务把订单置为已取消
+watch(hasExpiredPending, (expired) => {
+  if (!expired || expireReloaded) return
+  expireReloaded = true
+  load()
+})
+
+function afterSalesOf(order) {
+  return Array.isArray(order?.aftersales) ? order.aftersales : []
+}
+
+function latestAfterSale(order) {
+  return afterSalesOf(order)[0] || null
+}
+
+function cancelTip(order) {
+  const reason = cancelReasonText(order)
+  const at = order?.cancelled_at || order?.cancelledAt || ''
+  return at ? `${reason} · ${at}` : reason
+}
+
+function showActions(order) {
+  return order.status === 'COMPLETED' || afterSalesOf(order).length > 0
+}
 
 async function load() {
   loading.value = true
@@ -46,15 +97,26 @@ async function load() {
 
 function onFilterChange() {
   page.value = 1
+  expireReloaded = false
   load()
 }
 
 function onPageChange(nextPage) {
   page.value = nextPage
+  expireReloaded = false
   load()
 }
 
-onMounted(load)
+onMounted(() => {
+  load()
+  timer = setInterval(() => {
+    now.value = Date.now()
+  }, 1000)
+})
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer)
+})
 </script>
 
 <template>
@@ -78,48 +140,91 @@ onMounted(load)
 
     <div v-loading="loading" class="orders__body">
       <template v-if="items.length">
-        <router-link
-          v-for="order in items"
-          :key="order.id"
-          :to="{ name: 'customer-order-detail', params: { id: order.id } }"
-          class="order-card"
-        >
-          <div class="order-card__head">
-            <span class="order-card__no">
-              订单号：{{ order.order_no || order.id }}
-            </span>
-            <StatusTag :status="order.status" :label="order.statusLabel" />
-          </div>
-
-          <p class="order-card__items">{{ orderItemsSummary(order) }}</p>
-
-          <p v-if="order.address" class="order-card__address">
-            📍 {{ order.address.receiver }} {{ order.address.phone }}
-            {{ order.address.fullAddress }}
-          </p>
-
-          <p v-if="order.status === 'PENDING_PAYMENT'" class="order-card__tip">
-            待支付：请在 24 小时内完成支付，超时订单将自动取消
-          </p>
-          <p
-            v-else-if="order.payment && order.payment.statusLabel !== '未支付'"
-            class="order-card__tip order-card__tip--muted"
+        <article v-for="order in items" :key="order.id" class="order-card">
+          <router-link
+            :to="{ name: 'customer-order-detail', params: { id: order.id } }"
+            class="order-card__main"
           >
-            支付：{{ order.payment.methodLabel }} · {{ order.payment.statusLabel }}
-          </p>
-          <p v-if="order.shipment" class="order-card__tip order-card__tip--muted">
-            物流：{{ order.shipment.carrierName }}
-            {{ order.shipment.trackingNo }} · {{ order.shipment.statusLabel }}
-          </p>
+            <div class="order-card__head">
+              <span class="order-card__no">
+                订单号：{{ order.order_no || order.id }}
+              </span>
+              <StatusTag :status="order.status" :label="order.statusLabel" />
+            </div>
 
-          <div class="order-card__foot">
-            <span class="order-card__time">{{ order.created_at || '—' }}</span>
-            <span class="order-card__amount">
-              共 {{ orderItemCount(order) }} 件 ·
-              <span class="price">{{ formatPrice(order.total_amount) }}</span>
-            </span>
+            <p class="order-card__items">{{ orderItemsSummary(order) }}</p>
+
+            <p v-if="order.address" class="order-card__address">
+              📍 {{ order.address.receiver }} {{ order.address.phone }}
+              {{ order.address.fullAddress }}
+            </p>
+
+            <p
+              v-if="order.status === 'PENDING_PAYMENT'"
+              class="order-card__tip"
+              :class="{ 'order-card__tip--expired': payExpired(order) }"
+            >
+              {{ payTip(order) }}
+            </p>
+            <p
+              v-else-if="order.status === 'CANCELLED'"
+              class="order-card__tip order-card__tip--muted"
+            >
+              取消：{{ cancelTip(order) }}
+            </p>
+            <p
+              v-else-if="order.payment && order.payment.statusLabel !== '未支付'"
+              class="order-card__tip order-card__tip--muted"
+            >
+              支付：{{ order.payment.methodLabel }} · {{ order.payment.statusLabel }}
+            </p>
+            <p v-if="order.shipment" class="order-card__tip order-card__tip--muted">
+              物流：{{ order.shipment.carrierName }}
+              {{ order.shipment.trackingNo }} · {{ order.shipment.statusLabel }}
+            </p>
+            <p v-if="latestAfterSale(order)" class="order-card__tip order-card__tip--muted">
+              售后：{{ latestAfterSale(order).statusLabel || '已申请' }}
+              <template v-if="afterSalesOf(order).length > 1">
+                （共 {{ afterSalesOf(order).length }} 笔）
+              </template>
+            </p>
+
+            <div class="order-card__foot">
+              <span class="order-card__time">{{ order.created_at || '—' }}</span>
+              <span class="order-card__amount">
+                共 {{ orderItemCount(order) }} 件 ·
+                <span class="price">{{ formatPrice(order.total_amount) }}</span>
+              </span>
+            </div>
+          </router-link>
+
+          <div v-if="showActions(order)" class="order-card__actions">
+            <router-link
+              v-if="order.status === 'COMPLETED'"
+              class="order-card__action"
+              :to="{
+                name: 'customer-order-detail',
+                params: { id: order.id },
+                query: { aftersale: '1' },
+              }"
+            >
+              申请售后
+            </router-link>
+            <router-link
+              v-if="latestAfterSale(order)"
+              class="order-card__action"
+              :to="{
+                name: 'customer-aftersale-detail',
+                params: { id: latestAfterSale(order).id },
+              }"
+            >
+              查看售后
+            </router-link>
+            <router-link class="order-card__action" :to="{ name: 'customer-aftersales' }">
+              售后服务
+            </router-link>
           </div>
-        </router-link>
+        </article>
       </template>
 
       <EmptyState
@@ -170,11 +275,16 @@ onMounted(load)
 
 .order-card {
   display: block;
-  padding: var(--sp-3);
   color: inherit;
   background: var(--c-surface);
   border-radius: var(--r-card);
   box-shadow: var(--shadow-sm);
+}
+
+.order-card__main {
+  display: block;
+  padding: var(--sp-3);
+  color: inherit;
 }
 
 .order-card + .order-card {
@@ -218,6 +328,24 @@ onMounted(load)
 
 .order-card__tip--muted {
   color: var(--c-text-sub);
+}
+
+.order-card__tip--expired {
+  color: var(--c-danger);
+}
+
+.order-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  border-top: 1px solid var(--c-border);
+}
+
+.order-card__action {
+  color: var(--c-primary);
 }
 
 .order-card__foot {

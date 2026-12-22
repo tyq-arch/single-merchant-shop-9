@@ -27,8 +27,10 @@ import com.shop.dto.CheckoutRequest;
 import com.shop.dto.CustomerLoginRequest;
 import com.shop.dto.CustomerRegisterRequest;
 import com.shop.dto.FavoriteRequest;
+import com.shop.dto.OrderAddressRequest;
 import com.shop.dto.PayRequest;
 import com.shop.dto.PhoneLoginRequest;
+import com.shop.dto.SetPasswordRequest;
 import com.shop.dto.SmsSendRequest;
 import com.shop.enums.Enums;
 import com.shop.serializers.Serializers;
@@ -171,6 +173,20 @@ public class CustomerController {
         return result;
     }
 
+    /** 设置登录密码：自动建号（未设密码）账号在验证码登录后补设密码，设好后可改用密码登录。 */
+    @PostMapping("/password/set")
+    public Map<String, Object> setPassword(@RequestBody SetPasswordRequest body,
+                                           @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Map<String, Object> customer = auth.requireCustomer(authorization);
+        String newPassword = Validation.password(body.newPassword, "body", "new_password");
+        auth.setCustomerPassword(Jdbc.strOf(customer, "id"), newPassword);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("message", "登录密码设置成功");
+        result.put("customer", Serializers.customer(db.read(conn ->
+                Jdbc.queryOne(conn, "SELECT * FROM customer WHERE id = ?", Jdbc.strOf(customer, "id"))), false));
+        return result;
+    }
+
     // --------------------------- 收藏（FR-018 / FR-019） ---------------------------
 
     @GetMapping("/favorites")
@@ -273,6 +289,17 @@ public class CustomerController {
                                        @RequestHeader(value = "Authorization", required = false) String authorization) {
         Map<String, Object> customer = auth.requireCustomer(authorization);
         return db.read(conn -> orders.detail(conn, Jdbc.strOf(customer, "id"), orderId));
+    }
+
+    /** 补充/修改订单收货地址：智能体订单未带地址时，在支付前从地址簿选择后固化到订单。 */
+    @PatchMapping("/orders/{orderId}/address")
+    public Map<String, Object> updateOrderAddress(@PathVariable String orderId,
+                                                  @RequestBody OrderAddressRequest body,
+                                                  @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Map<String, Object> customer = auth.requireCustomer(authorization);
+        String addressId = Validation.text(body.addressId, "body", "address_id", 1, 64, "收货地址 ID");
+        return db.transaction(conn -> orders.updateShippingAddress(conn,
+                Jdbc.strOf(customer, "id"), orderId, addressId));
     }
 
     /** 客户取消：仅「开始发货」前可用；已支付订单原路退款，占用库存回补（FR-028 / FR-044）。 */

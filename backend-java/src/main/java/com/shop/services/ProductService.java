@@ -25,6 +25,12 @@ public class ProductService {
 
     public static final int MAX_IMAGES = 9;
 
+    /** 定制商品标记：写入 product_attribute，feed 原样输出给智能体（FR-036）。 */
+    public static final String CUSTOM_ATTR_KEY = "定制商品";
+    public static final String CUSTOM_CHANNEL_KEY = "下单方式";
+    public static final String CUSTOM_CHANNEL_VALUE = "需回 Web 端下单";
+    public static final String CUSTOM_MARKER_TEXT = "需回 Web 端下单";
+
     private static final String SELECT_PRODUCT =
             "SELECT p.*, c.name AS category_name, c.parent_id AS parent_category_id, "
                     + "pc.name AS parent_category_name "
@@ -53,10 +59,63 @@ public class ProductService {
     }
 
     public Map<String, Object> full(Connection conn, Map<String, Object> row) throws Exception {
-        Map<String, Object> item = Serializers.product(row, images(conn, Jdbc.strOf(row, "id")));
+        String productId = Jdbc.strOf(row, "id");
+        Map<String, Object> item = Serializers.product(row, images(conn, productId));
+        Map<String, Object> attributes = attributes(conn, productId);
+        item.put("attributes", attributes);
+        item.put("is_custom", isCustomProduct(attributes, Jdbc.strOf(row, "description")));
         // 挑战B：展示可售数量（原始库存 - 已下单占用量），而非原始库存
         item.put("available_stock", availableOf(conn, row));
         return item;
+    }
+
+    /** 商品结构化属性；attr_value 为 JSON，解析失败时按原始字符串返回（与 feed 口径一致）。 */
+    public Map<String, Object> attributes(Connection conn, String productId) throws Exception {
+        Map<String, Object> result = new LinkedHashMap<>();
+        List<Map<String, Object>> rows = Jdbc.query(conn,
+                "SELECT attr_key, attr_value FROM product_attribute WHERE product_id = ? "
+                        + "ORDER BY sort_order ASC, rowid ASC", productId);
+        for (Map<String, Object> row : rows) {
+            String raw = Jdbc.strOf(row, "attr_value");
+            Object value = raw;
+            if (raw != null && !raw.isEmpty()) {
+                try {
+                    value = json.readValue(raw, Object.class);
+                } catch (Exception ignored) {
+                    value = raw;
+                }
+            }
+            result.put(Jdbc.strOf(row, "attr_key"), value);
+        }
+        return result;
+    }
+
+    /** 定制商品判定（FR-036）：属性「定制商品=是 / 下单方式含 Web」或描述含「需回 Web 端下单」。 */
+    public static boolean isCustomProduct(Map<String, Object> attributes, String description) {
+        if (attributes != null) {
+            if (truthy(attributes.get(CUSTOM_ATTR_KEY)) || truthy(attributes.get("customizable"))) {
+                return true;
+            }
+            Object channel = attributes.get(CUSTOM_CHANNEL_KEY);
+            if (channel instanceof String && ((String) channel).toLowerCase().contains("web")) {
+                return true;
+            }
+        }
+        return description != null && description.contains(CUSTOM_MARKER_TEXT);
+    }
+
+    private static boolean truthy(Object value) {
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        }
+        if (value instanceof Number) {
+            return ((Number) value).intValue() != 0;
+        }
+        if (value instanceof String) {
+            String text = ((String) value).trim().toLowerCase();
+            return "true".equals(text) || "yes".equals(text) || "1".equals(text) || "是".equals(text);
+        }
+        return false;
     }
 
     /** 活跃占用总量（挑战B：下单占用、取消回补、完成核销）。 */

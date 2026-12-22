@@ -73,6 +73,13 @@ const routes = [
         meta: { title: '订单详情', requiresCustomer: true },
       },
       {
+        // 收银台直达路由：复用订单详情页，加载后自动拉起支付弹窗
+        path: 'pay/:id',
+        name: 'customer-checkout',
+        component: () => import('@/views/buyer/OrderDetailView.vue'),
+        meta: { title: '收银台', requiresCustomer: true },
+      },
+      {
         path: 'my/profile',
         name: 'customer-profile',
         component: () => import('@/views/buyer/ProfileView.vue'),
@@ -201,7 +208,16 @@ router.beforeEach((to) => {
 
   if (to.meta.guestOnly) {
     const customerStore = useCustomerStore()
-    if (customerStore.isLoggedIn) return { name: 'buyer-products' }
+    if (customerStore.isLoggedIn) {
+      // 已登录又访问登录页：保留 redirect，避免智能体订单落地链接被吞
+      const redirect = typeof to.query.redirect === 'string' ? to.query.redirect : ''
+      const safe =
+        redirect.startsWith('/') &&
+        !redirect.startsWith('//') &&
+        !redirect.startsWith('/login') &&
+        !redirect.startsWith('/register')
+      return safe ? redirect : { name: 'buyer-products' }
+    }
   }
 
   return true

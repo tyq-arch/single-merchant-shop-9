@@ -197,8 +197,8 @@ public class AuthService {
                 String id = Utils.newId();
                 String now = Utils.nowIso();
                 Jdbc.update(conn,
-                        "INSERT INTO customer (id, username, password_hash, phone, trade_location, created_at, updated_at) "
-                                + "VALUES (?, ?, ?, ?, '', ?, ?)",
+                        "INSERT INTO customer (id, username, password_hash, phone, trade_location, password_set, created_at, updated_at) "
+                                + "VALUES (?, ?, ?, ?, '', 0, ?, ?)",
                         id, phone, placeholderHash, phone, now, now);
                 return Jdbc.queryOne(conn, "SELECT * FROM customer WHERE id = ?", id);
             });
@@ -215,6 +215,24 @@ public class AuthService {
         return result;
     }
 
+    /** 设置登录密码：仅限尚未设置密码的账号（手机号验证码登录后引导补设）。 */
+    public void setCustomerPassword(String customerId, String newPassword) {
+        Map<String, Object> customer = db.read(conn ->
+                Jdbc.queryOne(conn, "SELECT * FROM customer WHERE id = ?", customerId));
+        if (customer == null) {
+            throw new UnauthorizedException("客户账号不存在");
+        }
+        if (Jdbc.intOf(customer, "password_set") != 0) {
+            throw new ConflictException("账号已设置登录密码，请使用修改密码");
+        }
+        db.transaction(conn -> {
+            Jdbc.update(conn,
+                    "UPDATE customer SET password_hash = ?, password_set = 1, updated_at = ? WHERE id = ?",
+                    security.hashPassword(newPassword), Utils.nowIso(), customerId);
+            return null;
+        });
+    }
+
     public void changeCustomerPassword(String customerId, String oldPassword, String newPassword) {
         Map<String, Object> customer = db.read(conn ->
                 Jdbc.queryOne(conn, "SELECT * FROM customer WHERE id = ?", customerId));
@@ -225,7 +243,8 @@ public class AuthService {
             throw new UnauthorizedException("旧密码不正确");
         }
         db.transaction(conn -> {
-            Jdbc.update(conn, "UPDATE customer SET password_hash = ?, updated_at = ? WHERE id = ?",
+            Jdbc.update(conn,
+                    "UPDATE customer SET password_hash = ?, password_set = 1, updated_at = ? WHERE id = ?",
                     security.hashPassword(newPassword), Utils.nowIso(), customerId);
             return null;
         });

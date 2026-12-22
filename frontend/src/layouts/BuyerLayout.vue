@@ -91,18 +91,24 @@ function goBack() {
   gap: var(--sp-2);
   height: 52px;
   padding: 0 var(--sp-4);
-  background: var(--c-surface);
-  border-bottom: 1px solid var(--c-border);
+  /* 顶栏：深墨绿（骨架色），大面积深色才显稳，鲜艳只留给按钮 */
+  color: #fff;
+  background: var(--c-header);
+  border-bottom: 1px solid var(--c-header-line);
 }
 
 .buyer-header__back {
   flex: none;
   padding: 0 4px;
   font-size: var(--fs-base);
-  color: var(--c-text-sub);
+  color: rgba(255, 255, 255, 0.78);
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.buyer-header__back:hover {
+  color: #fff;
 }
 
 .buyer-header__brand {
@@ -110,7 +116,7 @@ function goBack() {
   min-width: 0;
   font-size: var(--fs-base);
   font-weight: 600;
-  color: var(--c-text);
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -125,12 +131,17 @@ function goBack() {
 
 .buyer-header__link {
   font-size: var(--fs-sm);
-  color: var(--c-text-sub);
+  color: rgba(255, 255, 255, 0.86);
   white-space: nowrap;
 }
 
+.buyer-header__link:hover {
+  color: #fff;
+}
+
 .buyer-header__link--strong {
-  color: var(--c-primary);
+  font-weight: 600;
+  color: #fff;
   max-width: 88px;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -357,7 +357,8 @@ public class AgentCheckoutService {
         Map<String, Object> order = new LinkedHashMap<>();
         order.put("id", orderId);
         order.put("checkout_session_id", sessionId);
-        order.put("permalink_url", baseUrl + "/my/orders/" + orderId);
+        // from=agent 供 Web 落地页识别智能体订单并给出核对提示
+        order.put("permalink_url", baseUrl + "/my/orders/" + orderId + "?from=agent");
         return order;
     }
 

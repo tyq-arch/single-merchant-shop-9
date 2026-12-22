@@ -10,6 +10,7 @@ import 'element-plus/es/components/loading/style/css'
 import App from './App.vue'
 import router from './router'
 import './styles/variables.css'
+import './styles/element-theme.css'
 import './styles/global.css'
 
 const app = createApp(App)

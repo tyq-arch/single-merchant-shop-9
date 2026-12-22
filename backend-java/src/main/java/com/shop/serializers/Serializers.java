@@ -81,6 +81,8 @@ public final class Serializers {
         String phone = Jdbc.strOf(row, "phone");
         item.put("phone", masked ? Utils.maskPhone(phone) : phone);
         item.put("trade_location", Jdbc.strOf(row, "trade_location"));
+        item.put("has_password", !row.containsKey("password_set") || row.get("password_set") == null
+                || Jdbc.intOf(row, "password_set") != 0);
         item.put("registered_at", Jdbc.strOf(row, "created_at"));
         return item;
     }

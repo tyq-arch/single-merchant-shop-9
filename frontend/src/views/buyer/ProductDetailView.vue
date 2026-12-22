@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import ProductImage from '@/components/ProductImage.vue'
 import StatusTag from '@/components/StatusTag.vue'
 import { useShopStore } from '@/stores/shop'
+import { isCustomProduct } from '@/utils/customization'
 import { formatPrice } from '@/utils/format'
 import { sanitizeHtml } from '@/utils/sanitize'
 
@@ -31,6 +32,9 @@ const cartLoading = ref(false)
 
 const images = computed(() => product.value?.images || [])
 
+/** 定制商品（FR-036）：购物智能体无法传递定制参数，需引导顾客在 Web 端下单 */
+const isCustom = computed(() => isCustomProduct(product.value))
+
 const descriptionHtml = computed(() =>
   sanitizeHtml(product.value?.description || ''),
 )
@@ -40,6 +44,12 @@ const purchasable = computed(
     product.value?.status === 'ON_SALE' &&
     Number(product.value?.stock) > 0,
 )
+
+const addToCartLabel = computed(() => {
+  if (cartLoading.value) return '加入中…'
+  if (!purchasable.value) return unavailableLabel.value
+  return isCustom.value ? '加入购物车（Web 定制）' : '加入购物车'
+})
 
 const unavailableLabel = computed(() => {
   if (purchasable.value) return ''
@@ -101,8 +111,12 @@ async function onAddToCart() {
     const result = await shopStore.addToCart(product.value, 1)
     ElMessage.success(
       result.guest
-        ? '已加入临时购物车，登录后自动合并'
-        : '已加入购物车',
+        ? isCustom.value
+          ? '已加入临时购物车，登录后在 Web 端确认定制参数并下单'
+          : '已加入临时购物车，登录后自动合并'
+        : isCustom.value
+          ? '已加入购物车，请在 Web 端结算并确认定制参数'
+          : '已加入购物车',
     )
   } catch (error) {
     ElMessage.error(error.message)
@@ -145,7 +159,10 @@ onMounted(load)
 
       <div class="summary">
         <div class="summary__head">
-          <h1 class="summary__name">{{ product.name }}</h1>
+          <h1 class="summary__name">
+            <span v-if="isCustom" class="summary__custom-tag">定制商品</span>
+            {{ product.name }}
+          </h1>
           <StatusTag :status="product.status" :label="product.status_label" />
         </div>
 
@@ -162,6 +179,16 @@ onMounted(load)
           {{ unavailableLabel }}
         </p>
       </div>
+
+      <section v-if="isCustom" class="custom-guide">
+        <h2 class="custom-guide__title">定制商品 · 需回 Web 端下单</h2>
+        <p class="custom-guide__text">
+          该商品含模板 / 图案 / 配色 / 文字等自由定制参数。购物智能体只支持按商品与数量下单，无法传递定制要求，请不要在对话中直接下单。
+        </p>
+        <p class="custom-guide__text">
+          请在 Web 端将商品加入购物车并完成结算，定制细节请在下单时与商家确认。
+        </p>
+      </section>
 
       <section class="description">
         <h2 class="description__title">商品描述</h2>
@@ -188,7 +215,7 @@ onMounted(load)
           :disabled="!purchasable || cartLoading"
           @click="onAddToCart"
         >
-          {{ cartLoading ? '加入中…' : purchasable ? '加入购物车' : unavailableLabel }}
+          {{ addToCartLabel }}
         </button>
       </div>
     </template>
@@ -255,6 +282,20 @@ onMounted(load)
   word-break: break-all;
 }
 
+.summary__custom-tag {
+  display: inline-block;
+  margin-right: var(--sp-1);
+  padding: 1px 8px;
+  font-size: var(--fs-xs, 12px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--c-primary);
+  vertical-align: middle;
+  background: var(--c-primary-soft, #eef4ff);
+  border: 1px solid var(--c-primary);
+  border-radius: 999px;
+}
+
 .summary__price {
   margin: var(--sp-2) 0;
   font-size: var(--fs-xl);
@@ -272,6 +313,32 @@ onMounted(load)
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-sm);
   color: var(--c-danger);
+}
+
+.custom-guide {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--c-primary-soft, #eef4ff);
+  border: 1px solid var(--c-primary);
+  border-radius: var(--r-card);
+}
+
+.custom-guide__title {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.custom-guide__text {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--c-text);
+}
+
+.custom-guide__text:last-child {
+  margin-bottom: 0;
 }
 
 .description {
@@ -327,23 +394,39 @@ onMounted(load)
   font-size: var(--fs-base);
   font-weight: 600;
   color: #fff;
-  background: var(--c-primary);
-  border: 1px solid var(--c-primary);
+  /* 加购是本系统唯一的转化入口（下单必经购物车），用暖色实心 */
+  background: var(--c-cart);
+  border: 1px solid var(--c-cart);
   border-radius: var(--r-btn);
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
+.action-bar__btn:hover:not(:disabled) {
+  background: var(--c-cart-hover);
+  border-color: var(--c-cart-hover);
+}
+
+/* 收藏是「想留但还没买」，纯中性，不占用任何暖色 */
 .action-bar__btn--outline {
   flex: none;
   width: 108px;
-  color: var(--c-primary);
+  color: var(--c-text-sub);
   background: var(--c-surface);
+  border-color: var(--c-border);
+}
+
+.action-bar__btn--outline:hover:not(:disabled) {
+  color: var(--c-text);
+  background: var(--c-bg);
 }
 
 .action-bar__btn:disabled {
-  color: #fff;
-  background: var(--c-text-weak);
-  border-color: var(--c-text-weak);
+  color: var(--c-text-weak);
+  background: var(--c-muted-soft);
+  border-color: var(--c-border);
   cursor: not-allowed;
 }
 

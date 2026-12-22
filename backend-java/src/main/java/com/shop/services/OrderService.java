@@ -3,6 +3,7 @@ package com.shop.services;
 import java.sql.Connection;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -212,6 +213,38 @@ public class OrderService {
         return result;
     }
 
+    /** 补充/修改收货地址（FR-029 配套）：仅发货前可改，地址从客户地址簿固化到订单快照。 */
+    public Map<String, Object> updateShippingAddress(Connection conn, String customerId, String orderId,
+                                                     String addressId) throws Exception {
+        Map<String, Object> order = Jdbc.queryOne(conn,
+                "SELECT * FROM shop_order WHERE id = ? AND customer_id = ?", orderId, customerId);
+        if (order == null) {
+            throw new NotFoundException("订单不存在");
+        }
+        String status = Jdbc.strOf(order, "status");
+        if (!Arrays.asList(Enums.OrderStatus.PENDING_PAYMENT, Enums.OrderStatus.PAID,
+                Enums.OrderStatus.SELLER_CONFIRMED, Enums.OrderStatus.STOCK_READY).contains(status)) {
+            throw new ConflictException("订单已「" + Enums.OrderStatus.label(status) + "」，不能再修改收货地址");
+        }
+        Map<String, Object> address = Jdbc.queryOne(conn,
+                "SELECT * FROM customer_address WHERE id = ? AND customer_id = ?", addressId, customerId);
+        if (address == null) {
+            throw new NotFoundException("收货地址不存在");
+        }
+        Jdbc.update(conn,
+                "UPDATE shop_order SET receiver_name = ?, receiver_phone = ?, receiver_province = ?, "
+                        + "receiver_city = ?, receiver_district = ?, receiver_detail = ?, receiver_postal_code = ?, "
+                        + "updated_at = ? WHERE id = ?",
+                Jdbc.strOf(address, "receiver_name"), Jdbc.strOf(address, "receiver_phone"),
+                Jdbc.strOf(address, "province"), Jdbc.strOf(address, "city"),
+                Jdbc.strOf(address, "district"), Jdbc.strOf(address, "detail"),
+                Jdbc.strOf(address, "postal_code"), Utils.nowIso(), orderId);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("message", "收货地址已更新");
+        result.put("order", detailOf(conn, customerId, orderId));
+        return result;
+    }
+
     /** 待支付超时自动取消（FR-043）：超过 24 小时未支付，系统取消并回补库存。 */
     public int expirePendingOrders() {
         String cutoff = Utils.toIso(Utils.now().minusHours(PAYMENT_TIMEOUT_HOURS));
@@ -314,6 +347,9 @@ public class OrderService {
         }
         if (!Enums.OrderStatus.STOCK_READY.equals(Jdbc.strOf(order, "status"))) {
             throw new ConflictException("仅「备货完成」的订单可以发货");
+        }
+        if (!hasValidShippingAddress(order)) {
+            throw new ConflictException("订单缺少有效收货地址，无法发货；请客户在订单详情补充收货地址后再发货");
         }
         Map<String, Object> shipment = shipments.create(conn, orderId, carrier, trackingNo);
         Jdbc.update(conn, "UPDATE shop_order SET status = ?, updated_at = ? WHERE id = ?",
@@ -480,6 +516,8 @@ public class OrderService {
         address.put("detail", Jdbc.strOf(row, "receiver_detail"));
         address.put("postal_code", Jdbc.strOf(row, "receiver_postal_code"));
         item.put("address", address);
+        // 发货前必须有有效收货地址（FR-029 / R-05）：收货人、电话、详细地址或省市区缺一不可
+        item.put("has_shipping_address", hasValidShippingAddress(row));
 
         Map<String, Object> payment = Jdbc.queryOne(conn,
                 "SELECT * FROM payment WHERE order_id = ? ORDER BY rowid DESC LIMIT 1", orderId);
@@ -521,9 +559,13 @@ public class OrderService {
                 shipment == null ? "NOT_SHIPPED" : Jdbc.strOf(shipment, "status"));
         item.put("shipment_status_label", shipment == null ? "未发货"
                 : Enums.ShipmentStatus.label(Jdbc.strOf(shipment, "status")));
+        String cancelBy = Jdbc.strOf(row, "cancel_by");
         item.put("cancelled_at", Jdbc.strOf(row, "cancelled_at"));
-        item.put("cancel_by", Jdbc.strOf(row, "cancel_by"));
+        item.put("cancel_by", cancelBy);
         item.put("cancel_reason", Jdbc.strOf(row, "cancel_reason"));
+        // 24 小时支付超时由定时任务以 SYSTEM 取消，供前端展示「支付超时自动取消」状态
+        item.put("cancelled_by_timeout",
+                Enums.OrderStatus.CANCELLED.equals(status) && "SYSTEM".equalsIgnoreCase(cancelBy));
         item.put("can_pay", Enums.OrderStatus.PENDING_PAYMENT.equals(status));
         item.put("can_cancel", Enums.OrderStatus.CUSTOMER_CANCELLABLE.contains(status));
         item.put("can_after_sale", Enums.OrderStatus.COMPLETED.equals(status));
@@ -576,6 +618,27 @@ public class OrderService {
             items.add(Serializers.orderItem(row));
         }
         return items;
+    }
+
+    /** 发货前有效收货地址：收货人、电话非空，且详细地址或省市区至少有一项非空。 */
+    private static boolean hasValidShippingAddress(Map<String, Object> order) {
+        if (order == null) {
+            return false;
+        }
+        String region = nullToEmpty(Jdbc.strOf(order, "receiver_province"))
+                + nullToEmpty(Jdbc.strOf(order, "receiver_city"))
+                + nullToEmpty(Jdbc.strOf(order, "receiver_district"));
+        return hasText(Jdbc.strOf(order, "receiver_name"))
+                && hasText(Jdbc.strOf(order, "receiver_phone"))
+                && (hasText(Jdbc.strOf(order, "receiver_detail")) || hasText(region));
+    }
+
+    private static boolean hasText(String value) {
+        return value != null && !value.trim().isEmpty();
+    }
+
+    private static String nullToEmpty(String value) {
+        return value == null ? "" : value;
     }
 
     /** 订单号：日期 + 当天自增序号，如 20261107-0001（TBD-10）。 */

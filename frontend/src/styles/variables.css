@@ -1,34 +1,70 @@
-/* 设计变量 —— 见 docs/05-页面原型设计.md 第 3.2 节 */
+/* 设计变量 —— 陶土红 · 暖白 配色体系
+ *
+ * 总纲：暖白做底、墨绿做骨架、暖色只给动作、冷色只给信息。
+ * 全站只允许两个「实心高饱和色」：加购（深琥珀）→ 付款（陶土红），
+ * 它们是同一个暖色家族的两级深度，用来表达「离下单还有多远」。
+ * 其余所有状态一律「浅底 + 深字」胶囊，靠底色区分，不靠艳度。
+ */
 :root {
-  /* 主色与语义色 */
-  --c-primary: #2563eb;
-  --c-primary-hover: #1d4ed8;
-  --c-primary-soft: #eff6ff;
-  --c-danger: #dc2626;
-  --c-danger-soft: #fef2f2;
-  --c-success: #16a34a;
-  --c-success-soft: #f0fdf4;
-  --c-warning: #ea580c;
-  --c-warning-soft: #fff7ed;
-  --c-muted: #64748b;
-  --c-muted-soft: #f1f5f9;
+  /* ---------- 骨架层：导航、标题、装饰图标（不表达状态） ---------- */
+  --c-nav: #2f5d50;
+  --c-nav-hover: #264c41;
+  --c-nav-soft: #edf3f0;
+  /* 顶栏：深墨绿，与「骨架层」同一个色，白字对比度约 7.8:1 */
+  --c-header: #2f5d50;
+  --c-header-line: #264c41;
 
-  /* 中性色 */
-  --c-text: #0f172a;
-  --c-text-sub: #475569;
-  --c-text-weak: #94a3b8;
-  --c-border: #e2e8f0;
-  --c-bg: #f8fafc;
+  /* ---------- 动作层：只有这两个能实心 ---------- */
+  /* 加入购物车（深琥珀 + 白字，16px 粗体下对比度约 3.9:1，够用） */
+  --c-cart: #b8701a;
+  --c-cart-hover: #a36315;
+  /* 小号加购按钮（白底描边）用更深的一档，13px 文字才读得清 */
+  --c-cart-deep: #96500f;
+  --c-cart-soft: #fbeed9;
+  /* 结算 / 支付 / 提交订单（陶土红） */
+  --c-accent: #c1553d;
+  --c-accent-hover: #a8412b;
+  --c-accent-soft: #fbefeb;
+  --c-checkout: #c1553d;
+
+  /* ---------- 价格：比付款色再深一档，大字号也稳 ---------- */
+  --c-price: #a8412b;
+
+  /* ---------- 信息层：链接、进行中状态（藏蓝） ---------- */
+  --c-primary: #2c4a6e;
+  --c-primary-hover: #1f3855;
+  --c-primary-soft: #edf2f8;
+
+  /* ---------- 语义层：一律浅底深字 ---------- */
+  --c-success: #2f6b4f;
+  --c-success-soft: #edf4ef;
+
+  --c-warning: #96601f;
+  --c-warning-soft: #fbf3e4;
+
+  --c-danger: #a62b26;
+  --c-danger-soft: #fbedec;
+
+  --c-muted: #7a7168;
+  --c-muted-soft: #f2efe9;
+
+  /* ---------- 中性层：暖白底 + 白卡 + 暖灰描边 + 墨色文字 ---------- */
+  --c-text: #23201d;
+  --c-text-sub: #6b625a;
+  --c-text-weak: #a29a90;
+  --c-border: #e8e2da;
+  --c-bg: #faf8f5;
   --c-surface: #ffffff;
 
-  /* 排版 */
+  /* ---------- 排版 ---------- */
+  --fs-xs: 12px;
   --fs-sm: 13px;
   --fs-base: 16px;
   --fs-lg: 20px;
   --fs-xl: 28px;
   --lh-base: 1.6;
 
-  /* 间距（4 的倍数） */
+  /* ---------- 间距（4 的倍数） ---------- */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -37,15 +73,15 @@
   --sp-6: 24px;
   --sp-8: 32px;
 
-  /* 形状 */
+  /* ---------- 形状 ---------- */
   --r-card: 12px;
   --r-btn: 8px;
 
-  /* 阴影 */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  /* ---------- 阴影：暖灰投影，不用冷蓝黑 ---------- */
+  --shadow-sm: 0 1px 2px rgba(58, 46, 38, 0.06);
+  --shadow-md: 0 4px 12px rgba(58, 46, 38, 0.08);
 
-  /* 买家端布局 */
+  /* ---------- 买家端布局 ---------- */
   --buyer-max-width: 640px;
   --touch-min: 44px;
 }

@@ -110,7 +110,7 @@ async function onSubmit() {
   justify-content: center;
   min-height: 100vh;
   padding: var(--sp-4);
-  background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 60%);
+  background: linear-gradient(160deg, var(--c-nav-soft) 0%, var(--c-bg) 60%);
 }
 
 .login-card {

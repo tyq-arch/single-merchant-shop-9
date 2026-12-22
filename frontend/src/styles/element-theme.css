@@ -1,0 +1,87 @@
+/* Element Plus 主题对齐 —— 陶土红 · 暖白
+ *
+ * 关键决策：--el-color-primary 指到「信息藏蓝」，而不是加购/付款的暖色。
+ * 原因：EP 的 primary 会被按钮、复选框、单选框、分页、链接、菜单选中一起继承，
+ * 一旦指到暖色，全站实心彩色块立刻超标。购买类按钮一律另挂自定义 class
+ * （.btn-cart / .btn-checkout，见 global.css）。
+ *
+ * 选择器用 :root:root 是为了在 EP 自己的 :root 之后仍然生效，
+ * 不依赖 main.js 里的引入顺序。
+ */
+:root:root {
+  /* 信息 / 操作 / 选中态 —— 藏蓝 */
+  --el-color-primary: #2c4a6e;
+  --el-color-primary-light-3: #6b809a;
+  --el-color-primary-light-5: #96a5b7;
+  --el-color-primary-light-7: #c0c9d4;
+  --el-color-primary-light-8: #d5dbe2;
+  --el-color-primary-light-9: #eaedf1;
+  --el-color-primary-dark-2: #233b58;
+
+  /* 成功 / 完成 —— 松柏绿 */
+  --el-color-success: #2f6b4f;
+  --el-color-success-light-3: #6d9784;
+  --el-color-success-light-5: #97b5a7;
+  --el-color-success-light-7: #c1d3ca;
+  --el-color-success-light-8: #d5e1dc;
+  --el-color-success-light-9: #eaf0ed;
+  --el-color-success-dark-2: #26563f;
+
+  /* 提醒 / 待办 —— 琥珀（比加购按钮更深更褐，避免糊在一起） */
+  --el-color-warning: #96601f;
+  --el-color-warning-light-3: #b69062;
+  --el-color-warning-light-5: #cbaf8f;
+  --el-color-warning-light-7: #e0cfbc;
+  --el-color-warning-light-8: #eadfd2;
+  --el-color-warning-light-9: #f5efe9;
+  --el-color-warning-dark-2: #784d19;
+
+  /* 危险 / 终止 —— 铁红（只做文字与细边，不做实心大按钮） */
+  --el-color-danger: #a62b26;
+  --el-color-danger-light-3: #c16b67;
+  --el-color-danger-light-5: #d39593;
+  --el-color-danger-light-7: #e4bfbe;
+  --el-color-danger-light-8: #edd5d4;
+  --el-color-danger-light-9: #f6eae9;
+  --el-color-danger-dark-2: #85221e;
+
+  --el-color-error: #a62b26;
+  --el-color-error-light-3: #c16b67;
+  --el-color-error-light-5: #d39593;
+  --el-color-error-light-7: #e4bfbe;
+  --el-color-error-light-8: #edd5d4;
+  --el-color-error-light-9: #f6eae9;
+  --el-color-error-dark-2: #85221e;
+
+  /* 中性 / 失效 —— 暖灰 */
+  --el-color-info: #7a7168;
+  --el-color-info-light-3: #a29c95;
+  --el-color-info-light-5: #bdb8b4;
+  --el-color-info-light-7: #d7d4d3;
+  --el-color-info-light-8: #e3e2e1;
+  --el-color-info-light-9: #f0efef;
+  --el-color-info-dark-2: #625a53;
+
+  /* 基础面色：暖白底、白卡、暖灰描边、墨色文字 */
+  --el-bg-color-page: #faf8f5;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f2efe9;
+  --el-fill-color: #f5f2ed;
+  --el-fill-color-lighter: #faf7f3;
+  --el-border-color: #e8e2da;
+  --el-border-color-light: #efe9e2;
+  --el-border-color-lighter: #f4efea;
+  --el-text-color-primary: #23201d;
+  --el-text-color-regular: #6b625a;
+  --el-text-color-secondary: #a29a90;
+  --el-text-color-placeholder: #a29a90;
+  --el-border-radius-base: 8px;
+  --el-box-shadow-light: 0 4px 12px rgba(58, 46, 38, 0.08);
+  --el-box-shadow: 0 6px 16px rgba(58, 46, 38, 0.1);
+
+  /* 菜单选中（卖家后台侧边栏）跟随骨架墨绿 */
+  --el-menu-active-color: #2f5d50;
+  --el-menu-hover-bg-color: #edf3f0;
+}

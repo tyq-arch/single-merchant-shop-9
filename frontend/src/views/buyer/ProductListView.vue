@@ -217,19 +217,19 @@ onMounted(() => {
   min-width: 0;
 }
 
-/* 搜索按钮：常态主色蓝，hover / 聚焦转中性灰，点击反馈明显 */
+/* 搜索按钮：操作类动作，用骨架墨绿；悬停只加深不退成灰色 */
 .product-list__search-btn {
   flex: 0 0 auto;
   min-width: 80px;
-  --el-button-bg-color: var(--c-primary);
-  --el-button-border-color: var(--c-primary);
+  --el-button-bg-color: var(--c-nav);
+  --el-button-border-color: var(--c-nav);
   --el-button-text-color: #ffffff;
-  --el-button-hover-bg-color: #e2e8f0;
-  --el-button-hover-border-color: #cbd5e1;
-  --el-button-hover-text-color: var(--c-text-sub);
-  --el-button-active-bg-color: #cbd5e1;
-  --el-button-active-border-color: #94a3b8;
-  --el-button-active-text-color: var(--c-text);
+  --el-button-hover-bg-color: var(--c-nav-hover);
+  --el-button-hover-border-color: var(--c-nav-hover);
+  --el-button-hover-text-color: #ffffff;
+  --el-button-active-bg-color: var(--c-nav-hover);
+  --el-button-active-border-color: var(--c-nav-hover);
+  --el-button-active-text-color: #ffffff;
 }
 
 /* 搜索结果摘要：让「搜索有没有生效」一眼可见 */

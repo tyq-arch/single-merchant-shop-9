@@ -21,6 +21,7 @@ import {
   SHIPMENT_STATUS_LABELS,
   canSellerCancel,
   getNextOrderAction,
+  hasValidShippingAddress,
   nextShipmentStatus,
   normalizeOrder,
   orderItemCount,
@@ -78,6 +79,12 @@ const canCancel = computed(
   () => order.value && canSellerCancel(order.value.status),
 )
 
+/** 发货前必须有有效收货地址（FR-029 / R-05），缺失时禁用发货并提示 */
+const hasValidAddress = computed(() => hasValidShippingAddress(order.value))
+const shipBlocked = computed(
+  () => Boolean(nextAction.value?.requiresShipment) && !hasValidAddress.value,
+)
+
 const nextLogisticsStatus = computed(() => {
   const current = order.value
   if (!current?.shipment || current.status === 'CANCELLED') return ''
@@ -118,6 +125,10 @@ async function onAdvance() {
   const action = nextAction.value
 
   if (action.requiresShipment) {
+    if (!hasValidAddress.value) {
+      ElMessage.warning('该订单缺少有效收货地址，无法发货；请客户在订单详情补充收货地址后再试')
+      return
+    }
     shipForm.carrier = order.value.shipment?.carrier || 'SF'
     shipForm.trackingNo = order.value.shipment?.trackingNo || ''
     shipVisible.value = true
@@ -152,6 +163,10 @@ async function onAdvance() {
 
 async function onShip() {
   if (!order.value || shipping.value) return
+  if (!hasValidAddress.value) {
+    ElMessage.warning('该订单缺少有效收货地址，无法发货；请客户在订单详情补充收货地址后再试')
+    return
+  }
 
   try {
     await shipFormRef.value.validate()
@@ -315,14 +330,24 @@ onMounted(load)
         </el-descriptions>
       </el-card>
 
-      <el-card v-if="order.address" shadow="never" class="order-detail__card">
+      <el-card shadow="never" class="order-detail__card">
         <template #header>收货地址（下单时固化）</template>
-        <p class="address-line">
-          {{ order.address.receiver }} {{ order.address.phone }}
-        </p>
-        <p class="address-line address-line--sub">
-          {{ order.address.fullAddress || '—' }}
-        </p>
+        <template v-if="hasValidAddress">
+          <p class="address-line">
+            {{ order.address.receiver }} {{ order.address.phone }}
+          </p>
+          <p class="address-line address-line--sub">
+            {{ order.address.fullAddress || '—' }}
+          </p>
+        </template>
+        <el-alert
+          v-else
+          type="warning"
+          :closable="false"
+          show-icon
+          title="该订单缺少有效收货地址，暂不能发货"
+          description="收货人、联系电话与详细地址缺一不可。请客户在 Web 端订单详情补充或修改收货地址，补全后商家才能发货。"
+        />
       </el-card>
 
       <el-alert
@@ -445,6 +470,7 @@ onMounted(load)
         <el-button
           v-if="nextAction"
           type="primary"
+          :disabled="shipBlocked"
           :loading="acting"
           @click="onAdvance"
         >
@@ -460,6 +486,9 @@ onMounted(load)
           取消订单
         </el-button>
 
+        <p v-if="shipBlocked" class="order-actions__blocked">
+          缺少有效收货地址，发货按钮已禁用：请客户在订单详情补填收货地址后再发货。
+        </p>
         <p class="order-actions__hint">
           订单只能按「待支付 → 已支付 → 商家确认 → 备货完成 → 开始发货 → 交易完成」
           逐步推进，不可跳序、不可回退；发货需填写物流服务商与运单号；
@@ -642,6 +671,13 @@ onMounted(load)
   align-items: center;
   gap: var(--sp-2);
   margin-top: var(--sp-4);
+}
+
+.order-actions__blocked {
+  width: 100%;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-warning);
 }
 
 .order-actions__hint {
