@@ -1,5 +1,7 @@
 package com.shop.services;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -10,6 +12,7 @@ import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Service;
 
+import com.shop.config.AppConfig;
 import com.shop.db.Jdbc;
 import com.shop.dto.AfterSaleRequest;
 import com.shop.dto.AfterSaleResolveRequest;
@@ -29,8 +32,15 @@ public class AfterSaleService {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyyMMdd");
     private static final int MAX_IMAGES = 9;
-    private static final Pattern IMAGE_URL = Pattern.compile("^(/|https?://).+\\.(jpg|jpeg|png)$",
+    private static final String UPLOAD_PREFIX = "/uploads/";
+    private static final Pattern IMAGE_SUFFIX = Pattern.compile("^.+\\.(jpg|jpeg|png)$",
             Pattern.CASE_INSENSITIVE);
+
+    private final AppConfig config;
+
+    public AfterSaleService(AppConfig config) {
+        this.config = config;
+    }
 
     public Map<String, Object> create(Connection conn, String customerId, AfterSaleRequest body) throws Exception {
         if (body == null) {
@@ -336,6 +346,7 @@ public class AfterSaleService {
         return item;
     }
 
+    /** 售后凭证只接受本站上传的 JPG/PNG：外链一律拒绝，已落盘文件再校验单张大小（FR-052）。 */
     private List<String> validateImages(List<String> raw) {
         List<String> images = new ArrayList<>();
         if (raw == null) {
@@ -346,12 +357,58 @@ public class AfterSaleService {
         }
         for (String url : raw) {
             String value = url == null ? "" : url.trim();
-            if (!IMAGE_URL.matcher(value).matches() || value.length() > 500) {
-                throw Validation.error("body", "image_urls", "图片地址需为 jpg / jpeg / png 格式的上传文件");
+            if (value.length() > 500) {
+                throw Validation.error("body", "image_urls", "图片地址过长");
+            }
+            String path = uploadPath(value);
+            if (path == null || !IMAGE_SUFFIX.matcher(path).matches()) {
+                throw Validation.error("body", "image_urls",
+                        "仅支持本站上传的 JPG / PNG 图片（/uploads/ 开头）");
+            }
+            String filename = path.substring(UPLOAD_PREFIX.length());
+            Path file = config.getUploadDir().resolve(filename);
+            try {
+                if (Files.exists(file) && Files.size(file) > config.getMaxImageBytes()) {
+                    throw Validation.error("body", "image_urls",
+                            "单张图片不能超过 " + (config.getMaxImageBytes() / 1024 / 1024) + "MB");
+                }
+            } catch (java.io.IOException e) {
+                throw Validation.error("body", "image_urls", "图片读取失败，请重新上传");
             }
             images.add(value);
         }
         return images;
+    }
+
+    /**
+     * 取出本站 /uploads/ 路径：只接受相对路径，或前缀与配置的公网地址一致的绝对地址；
+     * 其它域名（即使路径形如 /uploads/x.png）一律返回 null。
+     */
+    private String uploadPath(String value) {
+        String path = value;
+        if (value.startsWith("http://") || value.startsWith("https://")) {
+            String base = config.getPublicBaseUrl();
+            if (base == null || base.trim().isEmpty()) {
+                return null;
+            }
+            String prefix = base.trim();
+            while (prefix.endsWith("/")) {
+                prefix = prefix.substring(0, prefix.length() - 1);
+            }
+            if (!value.startsWith(prefix + UPLOAD_PREFIX)) {
+                return null;
+            }
+            path = value.substring(prefix.length());
+        }
+        if (!path.startsWith(UPLOAD_PREFIX)) {
+            return null;
+        }
+        String filename = path.substring(UPLOAD_PREFIX.length());
+        if (filename.isEmpty() || filename.contains("..")
+                || filename.contains("/") || filename.contains("\\")) {
+            return null;
+        }
+        return path;
     }
 
     /** 售后单号：AS + 日期 + 当天自增序号。 */

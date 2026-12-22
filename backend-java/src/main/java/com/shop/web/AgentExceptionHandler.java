@@ -20,7 +20,8 @@ import com.shop.agent.AgentException;
  */
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(assignableTypes = {
-        AgentCartController.class, AgentFeedController.class, AgentCheckoutController.class})
+        AgentCartController.class, AgentFeedController.class, AgentCheckoutController.class,
+        AgentChatController.class})
 public class AgentExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AgentExceptionHandler.class);

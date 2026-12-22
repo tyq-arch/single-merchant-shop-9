@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
+import com.shop.config.AppConfig;
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
 import com.shop.enums.Enums;
@@ -19,18 +20,20 @@ import com.shop.util.Utils;
 @Service
 public class AuthService {
 
-    /** 验证码有效期（秒），无真实短信通道，验证码随发送响应回显。 */
+    /** 验证码有效期（秒）；无真实短信通道，开发环境可在响应中回显，生产通过配置关闭。 */
     private static final int SMS_CODE_TTL_SECONDS = 5 * 60;
 
     private final Db db;
     private final SecurityService security;
     private final LogService logs;
+    private final AppConfig config;
     private final java.security.SecureRandom random = new java.security.SecureRandom();
 
-    public AuthService(Db db, SecurityService security, LogService logs) {
+    public AuthService(Db db, SecurityService security, LogService logs, AppConfig config) {
         this.db = db;
         this.security = security;
         this.logs = logs;
+        this.config = config;
     }
 
     // --------------------------- 卖家 ---------------------------
@@ -150,9 +153,13 @@ public class AuthService {
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("phone", phone);
-        result.put("code", code);
+        // 仅开发环境回显；生产设置 SHOP_SMS_ECHO_CODE=false 后响应不再包含验证码
+        if (config.isSmsEchoCode()) {
+            result.put("code", code);
+        }
         result.put("expires_at", expiresAt);
         result.put("expires_in_seconds", SMS_CODE_TTL_SECONDS);
+        result.put("message", config.isSmsEchoCode() ? "验证码已生成（开发模式回显）" : "验证码已发送");
         return result;
     }
 

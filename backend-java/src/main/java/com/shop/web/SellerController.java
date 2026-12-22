@@ -166,9 +166,10 @@ public class SellerController {
             throw Validation.error("body", "category_id", "商品必须选择二级类别");
         }
         Map<String, Object> attributes = normalizeAttributes(body.attributes);
+        boolean custom = Boolean.TRUE.equals(body.isCustom);
         Map<String, Object> product = db.transaction(conn ->
                 products.publish(conn, Jdbc.strOf(seller, "id"), name, body.description,
-                        cents, stock, body.categoryId.trim(), body.imageUrls, attributes));
+                        cents, stock, body.categoryId.trim(), body.imageUrls, attributes, custom));
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("product", product);
         result.put("message", "商品发布成功");

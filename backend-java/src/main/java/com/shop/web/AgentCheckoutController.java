@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.shop.agent.AgentAuthService;
 import com.shop.agent.AgentAuthService.AgentIdentity;
@@ -31,12 +30,14 @@ public class AgentCheckoutController {
     private final AgentAuthService auth;
     private final AgentCheckoutService checkoutService;
     private final AgentIdempotencyService idempotency;
+    private final PublicBaseUrl publicBaseUrl;
 
     public AgentCheckoutController(AgentAuthService auth, AgentCheckoutService checkoutService,
-                                   AgentIdempotencyService idempotency) {
+                                   AgentIdempotencyService idempotency, PublicBaseUrl publicBaseUrl) {
         this.auth = auth;
         this.checkoutService = checkoutService;
         this.idempotency = idempotency;
+        this.publicBaseUrl = publicBaseUrl;
     }
 
     /** 创建结算会话，返回 201 权威状态。 */
@@ -123,7 +124,7 @@ public class AgentCheckoutController {
     }
 
     private String baseUrl() {
-        return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        return publicBaseUrl.resolve();
     }
 
     private ResponseEntity<Map<String, Object>> respond(AgentResult result) {

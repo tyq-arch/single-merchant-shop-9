@@ -64,11 +64,11 @@ public class InitService {
             Jdbc.update(conn,
                     "INSERT INTO agent_client (id, name, api_key_hash, capabilities, status, created_at) "
                             + "VALUES (?, ?, ?, ?, ?, ?)",
-                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "product_feed,carts,checkout", "ACTIVE", now);
+                    AGENT_CLIENT_ID, "demo-shopping-agent", hash, "product_feed,carts,checkout,chat", "ACTIVE", now);
         } else {
             Jdbc.update(conn,
                     "UPDATE agent_client SET api_key_hash = ?, capabilities = ?, status = 'ACTIVE' WHERE id = ?",
-                    hash, "product_feed,carts,checkout", AGENT_CLIENT_ID);
+                    hash, "product_feed,carts,checkout,chat", AGENT_CLIENT_ID);
         }
     }
 
@@ -94,6 +94,8 @@ public class InitService {
         ensureColumn(conn, "after_sale", "refund_id", "TEXT");
         ensureColumn(conn, "after_sale", "refund_amount_cents", "INTEGER");
         ensureColumn(conn, "after_sale", "handled_at", "TEXT");
+        // 智能体阶段 4：定制商品标记（老库补列，默认非定制）
+        ensureColumn(conn, "product", "is_custom", "INTEGER NOT NULL DEFAULT 0");
         Jdbc.update(conn, "UPDATE shop_order SET status = 'PENDING_PAYMENT' WHERE status = 'CUSTOMER_PLACED'");
     }
 

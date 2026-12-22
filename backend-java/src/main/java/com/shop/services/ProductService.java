@@ -182,7 +182,8 @@ public class ProductService {
 
     public Map<String, Object> publish(Connection conn, String sellerId, String name, String description,
                                        int priceCents, int stock, String categoryId,
-                                       List<String> imageUrls, Map<String, Object> attributes)
+                                       List<String> imageUrls, Map<String, Object> attributes,
+                                       boolean custom)
             throws Exception {
         categories.requireLeaf(conn, categoryId);
 
@@ -212,8 +213,10 @@ public class ProductService {
         String status = stock > 0 ? Enums.ProductStatus.ON_SALE : Enums.ProductStatus.SOLD_OUT;
         Jdbc.update(conn,
                 "INSERT INTO product (id, seller_id, category_id, name, description, price_cents, stock, "
-                        + "status, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                id, sellerId, categoryId, name, description, priceCents, stock, status, now, now, now);
+                        + "status, is_custom, published_at, created_at, updated_at) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                id, sellerId, categoryId, name, description, priceCents, stock, status,
+                custom ? 1 : 0, now, now, now);
 
         int order = 1;
         for (String url : uniqueUrls) {

@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS product (
     price_cents  INTEGER NOT NULL CHECK (price_cents > 0),
     stock        INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
     status       TEXT NOT NULL,
+    is_custom    INTEGER NOT NULL DEFAULT 0,
     published_at TEXT NOT NULL,
     created_at   TEXT NOT NULL,
     updated_at   TEXT NOT NULL
@@ -421,3 +422,17 @@ CREATE TABLE IF NOT EXISTS checkout_session_item (
 );
 
 CREATE INDEX IF NOT EXISTS ix_checkout_item_session ON checkout_session_item(session_id);
+
+-- ===================== 智能体接入（阶段 4：商家智能体答疑） =====================
+
+-- 答疑消息留存：用于多轮上下文与审计（NFR-011），不参与下单链路
+CREATE TABLE IF NOT EXISTS agent_chat_message (
+    id         TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    agent_id   TEXT NOT NULL,
+    role       TEXT NOT NULL,
+    content    TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_agent_chat_session ON agent_chat_message(session_id, created_at);

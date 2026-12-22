@@ -38,6 +38,8 @@ public class AppConfig {
     private final int maxPageSize;
     private final String agentToken;
     private final int agentCartTtlSeconds;
+    private final String publicBaseUrl;
+    private final boolean smsEchoCode;
 
     /** ACP 智能体协议版本，固定值（FR-004）。 */
     public static final String AGENT_API_VERSION = "2026-11-19";
@@ -61,6 +63,8 @@ public class AppConfig {
         this.agentToken = value(env, "SHOP_AGENT_TOKEN", "shop.agent-token", "acp-demo-token-2026");
         this.agentCartTtlSeconds = intValue(env, "SHOP_AGENT_CART_TTL_SECONDS",
                 "shop.agent-cart-ttl-seconds", 24 * 3600);
+        this.publicBaseUrl = value(env, "SHOP_PUBLIC_BASE_URL", "shop.public-base-url", "");
+        this.smsEchoCode = boolValue(env, "SHOP_SMS_ECHO_CODE", "shop.sms-echo-code", true);
     }
 
     private static String value(Environment env, String envName, String propName, String fallback) {
@@ -74,6 +78,11 @@ public class AppConfig {
     private static int intValue(Environment env, String envName, String propName, int fallback) {
         String raw = value(env, envName, propName, null);
         return raw == null ? fallback : Integer.parseInt(raw);
+    }
+
+    private static boolean boolValue(Environment env, String envName, String propName, boolean fallback) {
+        String raw = value(env, envName, propName, null);
+        return raw == null ? fallback : Boolean.parseBoolean(raw);
     }
 
     @PostConstruct
@@ -141,6 +150,16 @@ public class AppConfig {
 
     public int getAgentCartTtlSeconds() {
         return agentCartTtlSeconds;
+    }
+
+    /** 对外公网地址（如 https://shop.example.com）；为空时回落到请求域名，便于本地开发。 */
+    public String getPublicBaseUrl() {
+        return publicBaseUrl;
+    }
+
+    /** 是否在发送验证码的响应里回显验证码（仅开发环境；生产设为 false）。 */
+    public boolean isSmsEchoCode() {
+        return smsEchoCode;
     }
 
     public Set<String> getAllowedImageExt() {

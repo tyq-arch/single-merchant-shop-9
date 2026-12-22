@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Map;
 
@@ -24,10 +23,13 @@ public class AgentFeedController {
 
     private final AgentAuthService auth;
     private final AgentFeedService feedService;
+    private final PublicBaseUrl publicBaseUrl;
 
-    public AgentFeedController(AgentAuthService auth, AgentFeedService feedService) {
+    public AgentFeedController(AgentAuthService auth, AgentFeedService feedService,
+                               PublicBaseUrl publicBaseUrl) {
         this.auth = auth;
         this.feedService = feedService;
+        this.publicBaseUrl = publicBaseUrl;
     }
 
     @GetMapping("/api/agent/feed")
@@ -42,7 +44,7 @@ public class AgentFeedController {
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("API-Version", AppConfig.AGENT_API_VERSION);
-        String baseUrl = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        String baseUrl = publicBaseUrl.resolve();
         return ResponseEntity.ok().headers(headers).body(feedService.feed(current, pageSize, baseUrl));
     }
 

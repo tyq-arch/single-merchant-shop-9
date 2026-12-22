@@ -36,6 +36,7 @@ public final class Serializers {
         item.put("stock", Jdbc.intOf(row, "stock"));
         item.put("status", Jdbc.strOf(row, "status"));
         item.put("status_label", Enums.ProductStatus.label(Jdbc.strOf(row, "status")));
+        item.put("is_custom", Jdbc.intOf(row, "is_custom") == 1);
         item.put("category_id", Jdbc.strOf(row, "category_id"));
         item.put("category_name", Jdbc.strOf(row, "category_name"));
         item.put("parent_category_id", Jdbc.strOf(row, "parent_category_id"));

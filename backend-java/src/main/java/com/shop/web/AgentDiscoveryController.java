@@ -6,7 +6,6 @@ import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.shop.config.AppConfig;
 
@@ -18,22 +17,28 @@ import com.shop.config.AppConfig;
 @RestController
 public class AgentDiscoveryController {
 
+    private final PublicBaseUrl publicBaseUrl;
+
+    public AgentDiscoveryController(PublicBaseUrl publicBaseUrl) {
+        this.publicBaseUrl = publicBaseUrl;
+    }
+
     @GetMapping("/.well-known/acp.json")
     public Map<String, Object> discovery() {
-        String baseUrl = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .build().toUriString();
+        String baseUrl = publicBaseUrl.resolve();
 
         Map<String, Object> protocol = new LinkedHashMap<>();
         protocol.put("name", "acp");
         protocol.put("supported_versions", Arrays.asList(AppConfig.AGENT_API_VERSION));
 
         Map<String, Object> capabilities = new LinkedHashMap<>();
-        capabilities.put("services", Arrays.asList("product_feed", "carts", "checkout"));
+        capabilities.put("services", Arrays.asList("product_feed", "carts", "checkout", "chat"));
 
         Map<String, Object> endpoints = new LinkedHashMap<>();
         endpoints.put("product_feed", baseUrl + "/api/agent/feed");
         endpoints.put("carts", baseUrl + "/carts");
         endpoints.put("checkout", baseUrl + "/checkout_sessions");
+        endpoints.put("chat", baseUrl + "/api/agent/chat");
 
         Map<String, Object> doc = new LinkedHashMap<>();
         doc.put("name", "single-merchant-shop");

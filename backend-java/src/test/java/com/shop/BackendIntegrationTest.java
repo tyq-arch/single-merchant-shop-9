@@ -544,6 +544,10 @@ class BackendIntegrationTest {
         assertEquals(422, status(HttpMethod.POST, "/api/customer/after-sales",
                 map("order_item_id", itemId, "title", "漏水", "description", "壶嘴漏水",
                         "image_urls", Arrays.asList("/uploads/a.pdf")), carol));
+        // 外链伪装成本站 /uploads 路径同样拒绝，只接受本站上传文件
+        assertEquals(422, status(HttpMethod.POST, "/api/customer/after-sales",
+                map("order_item_id", itemId, "title", "漏水", "description", "壶嘴漏水",
+                        "image_urls", Arrays.asList("https://evil.example.com/uploads/a.png")), carol));
         JsonNode afterSale = call(HttpMethod.POST, "/api/customer/after-sales",
                 map("order_item_id", itemId, "title", "漏水", "description", "壶嘴漏水，申请换货",
                         "image_urls", Arrays.asList("/uploads/a.png")), carol).path("after_sale");

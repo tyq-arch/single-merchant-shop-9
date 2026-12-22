@@ -68,11 +68,23 @@ public class AgentFeedService {
                 item.put("price", Jdbc.intOf(row, "price_cents"));
                 item.put("stock", available);
                 item.put("category", Jdbc.strOf(row, "category_name"));
-                item.put("description", Jdbc.strOf(row, "description"));
+                boolean custom = Jdbc.intOf(row, "is_custom") == 1;
+                String description = Jdbc.strOf(row, "description");
+                Map<String, Object> attr = new LinkedHashMap<>(attributes.getOrDefault(productId,
+                        Collections.<String, Object>emptyMap()));
+                if (custom) {
+                    // FR-036：定制商品照常可发现，但明确标注需回 Web 端下单
+                    String hint = "【定制商品】需回 Web 商城下单定制，智能体仅提供咨询。";
+                    description = description == null || description.trim().isEmpty()
+                            ? hint : description + "\n" + hint;
+                    attr.put("custom", true);
+                    attr.put("order_channel", "web");
+                }
+                item.put("description", description);
                 item.put("images", absoluteUrls(
                         images.getOrDefault(productId, Collections.<String>emptyList()), baseUrl));
-                item.put("attributes", attributes.getOrDefault(productId,
-                        Collections.<String, Object>emptyMap()));
+                item.put("attributes", attr);
+                item.put("custom_order_only", custom);
                 item.put("created_at", AgentTime.iso(Jdbc.strOf(row, "created_at")));
                 item.put("updated_at", AgentTime.iso(Jdbc.strOf(row, "updated_at")));
                 items.add(item);

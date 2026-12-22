@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -104,7 +105,8 @@ class AgentFeedIntegrationTest {
     }
 
     private String product(String token, String categoryId, String name, int price, int stock,
-                           List<String> imageUrls, Map<String, Object> attributes) throws Exception {
+                           List<String> imageUrls, Map<String, Object> attributes,
+                           boolean custom) throws Exception {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("name", name);
         payload.put("price", price);
@@ -116,6 +118,9 @@ class AgentFeedIntegrationTest {
         }
         if (attributes != null) {
             payload.put("attributes", attributes);
+        }
+        if (custom) {
+            payload.put("is_custom", true);
         }
         ResponseEntity<String> response = call(HttpMethod.POST, "/api/seller/products", payload, token, null);
         assertEquals(200, response.getStatusCodeValue(), response.getBody());
@@ -164,9 +169,9 @@ class AgentFeedIntegrationTest {
         attributes.put("防水", true);
 
         String firstId = product(seller, leaf, "蓝牙耳机", 89, 5,
-                Arrays.asList("/uploads/demo.jpg"), attributes);
-        String secondId = product(seller, leaf, "有线耳机", 12, 3, null, null);
-        String thirdId = product(seller, leaf, "头戴耳机", 199, 2, null, null);
+                Arrays.asList("/uploads/demo.jpg"), attributes, false);
+        String secondId = product(seller, leaf, "有线耳机", 12, 3, null, null, false);
+        String thirdId = product(seller, leaf, "头戴耳机", 199, 2, null, null, true);
 
         // 4. 分页：total 与 has_more 正确，两页合并无重复
         ResponseEntity<String> firstPage = call(HttpMethod.GET, "/api/agent/feed?page=1&size=2",
@@ -224,6 +229,14 @@ class AgentFeedIntegrationTest {
         assertTrue(second.path("attributes").isObject());
         assertEquals(0, second.path("attributes").size());
         assertEquals(0, second.path("images").size());
+        assertFalse(first.path("custom_order_only").asBoolean(), "普通商品不应标记为定制");
+
+        // 定制商品：照常进 feed，但标注需回 Web 端下单
+        JsonNode third = itemById(full, thirdId);
+        assertNotNull(third);
+        assertTrue(third.path("custom_order_only").asBoolean());
+        assertTrue(third.path("description").asText().contains("需回 Web"));
+        assertEquals("web", third.path("attributes").path("order_channel").asText());
 
         // 6. 数据真实性：调整库存后 feed 立即变化
         Map<String, Object> stockBody = new LinkedHashMap<>();

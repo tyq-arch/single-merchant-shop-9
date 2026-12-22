@@ -20,4 +20,8 @@ public class ProductCreateRequest {
 
     /** 可选结构化属性，如 {"颜色": ["黑", "白"], "材质": "塑料"}。 */
     public Map<String, Object> attributes;
+
+    /** 是否定制商品（FR-036）：定制商品照常进 feed，但标注需回 Web 端下单。 */
+    @JsonProperty("is_custom")
+    public Boolean isCustom;
 }

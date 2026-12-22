@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Map;
 
@@ -31,12 +30,14 @@ public class AgentCartController {
     private final AgentAuthService auth;
     private final AgentCartService cartService;
     private final AgentIdempotencyService idempotency;
+    private final PublicBaseUrl publicBaseUrl;
 
     public AgentCartController(AgentAuthService auth, AgentCartService cartService,
-                               AgentIdempotencyService idempotency) {
+                               AgentIdempotencyService idempotency, PublicBaseUrl publicBaseUrl) {
         this.auth = auth;
         this.cartService = cartService;
         this.idempotency = idempotency;
+        this.publicBaseUrl = publicBaseUrl;
     }
 
     /** 创建购物车；`buyer.customer_id` + `sync_web_cart` 可同时映射到 Web 购物车。 */
@@ -103,7 +104,7 @@ public class AgentCartController {
     }
 
     private String baseUrl() {
-        return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        return publicBaseUrl.resolve();
     }
 
     private ResponseEntity<Map<String, Object>> respond(AgentResult result) {
