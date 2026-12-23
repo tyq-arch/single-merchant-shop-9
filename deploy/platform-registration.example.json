@@ -1,0 +1,10 @@
+{
+  "group": "第九组",
+  "name": "single-merchant-shop",
+  "api_key": "please-change-me-agent-token",
+  "feed_url": "https://shop.example.com/api/agent/feed",
+  "cart_url": "https://shop.example.com/carts",
+  "checkout_url": "https://shop.example.com/checkout_sessions",
+  "agent_url": "https://shop.example.com/api/agent/chat",
+  "capabilities": ["product_feed", "carts", "checkout", "chat"]
+}

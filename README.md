@@ -18,6 +18,7 @@
 | 商家后台 | 商品发布（不可编辑）、多图与富媒体描述、类别维护、库存调整、上下架、冻结/解冻 |
 | 历史与台账 | 客户历史下单、商家历史商品交易链路、客户台账与 CSV 导出 |
 | 操作日志 | 登录、改密、商品、类别、库存、交易等关键操作留痕 |
+| 商家智能体 | 阶段 4 ACP `/api/agent/chat`：DeepSeek Flash + 知识库检索 + 多轮上下文，只答疑不下单 |
 
 商品不提供编辑功能；商品必须挂在二级类别下；库存为 0 的商品不会出现在公开列表。
 
@@ -28,6 +29,7 @@
 | `backend-java/` | Java 后端（Spring Boot + SQLite） |
 | `frontend/` | 前端（Vue 3 + Vite） |
 | `agent-ts/` | 阶段 4 商家智能体服务（TypeScript + DeepSeek，内部 sidecar） |
+| `deploy/` | 阶段 4 部署环境变量、Nginx 反向代理、平台登记示例 |
 | `docs/` | 技术栈、数据库、接口、页面原型、构建手册与阶段成果文档 |
 | `Requirement Analysis/` | 原始需求与挑战A升级版需求规格 |
 
@@ -98,24 +100,57 @@ npm run dev
 - `/api/customer`：客户注册、登录、购物车、订单、地址、支付、物流与售后
 - `/api/seller`：卖家登录、类别、商品、库存、交易、台账、日志
 - `/api/files`：商品图片与富媒体素材上传
-- `/api/agent/feed`、`/carts`：智能体 ACP 阶段 1-2（商品 feed 与购物车），详见
+- `/api/agent/feed`、`/carts`、`/checkout_sessions`：智能体 ACP 阶段 1-3（商品 feed、购物车、结算会话），详见
   [docs/08-智能体阶段1-2接口说明.md](docs/08-智能体阶段1-2接口说明.md)
 - `/api/agent/chat`：智能体 ACP 阶段 4（商家智能体），详见
   [docs/09-智能体阶段4商家智能体说明.md](docs/09-智能体阶段4商家智能体说明.md)
 
 ## 阶段 4 商家智能体快速开始
 
-商家智能体是一个内部 TypeScript 服务，由 Java 的 `/api/agent/chat` 转发调用。
+商家智能体由两部分组成：
+
+- **Java 后端**：对外提供 `POST /api/agent/chat`，负责鉴权、`API-Version`、幂等、参数校验、
+  问答落库与统一错误结构，并把请求转发给内部 TS 服务；
+- **TS 智能体服务（`agent-ts/`）**：读取 Java 内部只读接口（商品资料、商家知识库），
+  调用 DeepSeek Flash 生成回答，维护会话上下文并做摘要压缩。
+
+### 启动 TS 服务
 
 ```bash
 cd agent-ts
 cp .env.example .env     # 填入 SHOP_LLM_API_KEY（DeepSeek）
 npm install
-npm run dev              # 监听 http://127.0.0.1:7001
+npm run dev              # 开发监听 http://127.0.0.1:7001
 ```
 
-`.env` 已加入 `.gitignore`，不要提交。后端默认通过 `SHOP_AGENT_SERVICE_URL`
-（`http://127.0.0.1:7001`）访问该服务，内部鉴权头为 `X-Internal-Token`。
+`.env` 已加入 `.gitignore`，不要提交。关键环境变量：
+
+| 变量 | 默认/示例 | 说明 |
+| --- | --- | --- |
+| `PORT` / `HOST` | `7001` / `127.0.0.1` | TS 只监听本机，不对外暴露 |
+| `SHOP_API_BASE` | `http://127.0.0.1:8000` | Java 内部接口地址 |
+| `SHOP_INTERNAL_TOKEN` | `dev-internal-token-change-me` | 必须与后端一致；生产用随机值 |
+| `SHOP_LLM_API_KEY` | `sk-...` | DeepSeek Key，只放在 `.env` |
+| `SHOP_LLM_MODEL` | `deepseek-v4-flash` | 阶段 4 使用 flash 模型 |
+
+### 启动 Java 后端
+
+Java 通过 `SHOP_AGENT_SERVICE_URL`（默认 `http://127.0.0.1:7001`）访问 TS，内部鉴权头为
+`X-Internal-Token`。部署到公网时额外配置：
+
+```bash
+export SHOP_PUBLIC_BASE_URL=https://shop.example.com   # 发现文档/图片/回跳链接使用的公网地址
+export SHOP_INTERNAL_TOKEN=<与 agent-ts/.env 相同的随机值>
+export SHOP_AGENT_TOKEN=<平台登记用的 Bearer Token，默认 acp-demo-token-2026>
+export SHOP_AGENT_SERVICE_URL=http://127.0.0.1:7001
+cd backend-java && mvn spring-boot:run
+```
+
+- 阶段 4 说明：[docs/09-智能体阶段4商家智能体说明.md](docs/09-智能体阶段4商家智能体说明.md)
+- 公网部署与平台登记：[docs/10-阶段4部署与平台登记指南.md](docs/10-阶段4部署与平台登记指南.md)
+- 部署模板：[deploy/backend.env.example](deploy/backend.env.example)、
+  [deploy/nginx-single-merchant-shop.conf.example](deploy/nginx-single-merchant-shop.conf.example)、
+  [deploy/platform-registration.example.json](deploy/platform-registration.example.json)
 
 ## 并发说明
 
