@@ -146,7 +146,7 @@ public class AgentIdempotencyService {
         public final int status;
         public final boolean replayed;
 
-        AgentResult(Map<String, Object> body, int status, boolean replayed) {
+        public AgentResult(Map<String, Object> body, int status, boolean replayed) {
             this.body = body;
             this.status = status;
             this.replayed = replayed;

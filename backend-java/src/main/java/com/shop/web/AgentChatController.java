@@ -2,7 +2,6 @@ package com.shop.web;
 
 import com.shop.agent.AgentAuthService;
 import com.shop.agent.AgentAuthService.AgentIdentity;
-import com.shop.agent.AgentException;
 import com.shop.agent.AgentIdempotencyService;
 import com.shop.agent.AgentIdempotencyService.AgentResult;
 import com.shop.agent.chat.AgentChatService;
@@ -15,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * ACP 阶段 4：商家智能体入口。
@@ -43,17 +43,16 @@ public class AgentChatController {
             @RequestHeader(value = "API-Version", required = false) String apiVersion,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
         AgentIdentity agent = auth.require(authorization, apiVersion);
-        requireIdempotencyKey(idempotencyKey);
+        // 平台“测试连接”探测 chat 时不带 Idempotency-Key；chat 只答疑、不产生下单副作用，
+        // 因此缺省时直接处理，带 key 时仍完整走幂等缓存与重放。
+        if (idempotencyKey == null || idempotencyKey.trim().isEmpty()) {
+            Map<String, Object> answer = chatService.chat(agent.id,
+                    "auto-" + UUID.randomUUID(), body);
+            return respond(new AgentResult(answer, 200, false));
+        }
         AgentResult result = idempotency.execute(agent.id, idempotencyKey, "POST",
                 "/api/agent/chat", 200, () -> chatService.chat(agent.id, idempotencyKey, body));
         return respond(result);
-    }
-
-    private void requireIdempotencyKey(String key) {
-        if (key == null || key.trim().isEmpty()) {
-            throw AgentException.invalidParams(
-                    "缺少 Idempotency-Key 请求头（UUID，≤255 字符）", "Idempotency-Key");
-        }
     }
 
     private ResponseEntity<Map<String, Object>> respond(AgentResult result) {

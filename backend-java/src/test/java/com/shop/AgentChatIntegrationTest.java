@@ -118,10 +118,11 @@ class AgentChatIntegrationTest {
     }
 
     @Test
-    void chatRequiresIdempotencyKey() throws Exception {
+    void chatWithoutIdempotencyKeyReachesAgentService() throws Exception {
+        // 平台测试连接探测 chat 不一定带 Idempotency-Key；应进入业务处理并返回下游降级结果
         ResponseEntity<String> response = chat(request("支持定制吗"), AGENT_TOKEN, null, true);
-        assertEquals(400, response.getStatusCodeValue());
-        assertEquals("INVALID_PARAMS", bodyOf(response).path("code").asText());
+        assertEquals(502, response.getStatusCodeValue());
+        assertEquals("LLM_UNAVAILABLE", bodyOf(response).path("code").asText());
     }
 
     @Test
