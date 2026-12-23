@@ -11,3 +11,12 @@ backend-java/target/
 frontend/node_modules/
 # 前端打包产物
 frontend/dist/
+
+# 本地环境变量（含密钥，禁止提交）
+.env
+.env.*
+!.env.example
+
+# TypeScript 智能体服务
+agent-ts/node_modules/
+agent-ts/dist/

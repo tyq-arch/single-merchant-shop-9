@@ -1,7 +1,7 @@
 package com.shop.web;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import com.shop.agent.AgentException;
+import com.shop.web.internal.InternalDataController;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +12,8 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.shop.agent.AgentException;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * 智能体接口专用异常处理：错误对象为扁平结构 {@code {type, code, message, param}}（FR-005），
@@ -20,8 +21,12 @@ import com.shop.agent.AgentException;
  */
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(assignableTypes = {
-        AgentCartController.class, AgentFeedController.class, AgentCheckoutController.class,
-        AgentChatController.class})
+        AgentCartController.class,
+        AgentFeedController.class,
+        AgentCheckoutController.class,
+        AgentChatController.class,
+        InternalDataController.class
+})
 public class AgentExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AgentExceptionHandler.class);

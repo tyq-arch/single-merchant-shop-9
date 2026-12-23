@@ -38,6 +38,8 @@ public class AppConfig {
     private final int maxPageSize;
     private final String agentToken;
     private final int agentCartTtlSeconds;
+    private final String internalToken;
+    private final String agentServiceUrl;
     private final String publicBaseUrl;
     private final boolean smsEchoCode;
 
@@ -63,6 +65,11 @@ public class AppConfig {
         this.agentToken = value(env, "SHOP_AGENT_TOKEN", "shop.agent-token", "acp-demo-token-2026");
         this.agentCartTtlSeconds = intValue(env, "SHOP_AGENT_CART_TTL_SECONDS",
                 "shop.agent-cart-ttl-seconds", 24 * 3600);
+        // Java 与 TS 智能体服务之间的内部鉴权；生产环境必须通过环境变量覆盖
+        this.internalToken = value(env, "SHOP_INTERNAL_TOKEN", "shop.internal-token",
+                "dev-internal-token-change-me");
+        this.agentServiceUrl = value(env, "SHOP_AGENT_SERVICE_URL", "shop.agent-service-url",
+                "http://127.0.0.1:7001");
         this.publicBaseUrl = value(env, "SHOP_PUBLIC_BASE_URL", "shop.public-base-url", "");
         this.smsEchoCode = boolValue(env, "SHOP_SMS_ECHO_CODE", "shop.sms-echo-code", true);
     }
@@ -150,6 +157,16 @@ public class AppConfig {
 
     public int getAgentCartTtlSeconds() {
         return agentCartTtlSeconds;
+    }
+
+    /** Java → TS 智能体服务的内部 token。 */
+    public String getInternalToken() {
+        return internalToken;
+    }
+
+    /** TS 智能体服务地址，仅内网可达。 */
+    public String getAgentServiceUrl() {
+        return agentServiceUrl;
     }
 
     /** 对外公网地址（如 https://shop.example.com）；为空时回落到请求域名，便于本地开发。 */

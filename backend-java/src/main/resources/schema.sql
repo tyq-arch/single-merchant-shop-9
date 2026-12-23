@@ -425,7 +425,22 @@ CREATE TABLE IF NOT EXISTS checkout_session_item (
 
 CREATE INDEX IF NOT EXISTS ix_checkout_item_session ON checkout_session_item(session_id);
 
--- ===================== 智能体接入（阶段 4：商家智能体答疑） =====================
+-- ===================== 智能体接入（阶段 4：商家智能体） =====================
+
+-- 商家知识库：发货、退换、保修、定制等政策文档，检索后注入大模型 prompt
+CREATE TABLE IF NOT EXISTS merchant_knowledge (
+    id         TEXT PRIMARY KEY,
+    category   TEXT NOT NULL,
+    title      TEXT NOT NULL,
+    content    TEXT NOT NULL,
+    keywords   TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_knowledge_category
+    ON merchant_knowledge(category, sort_order);
 
 -- 答疑消息留存：用于多轮上下文与审计（NFR-011），不参与下单链路
 CREATE TABLE IF NOT EXISTS agent_chat_message (

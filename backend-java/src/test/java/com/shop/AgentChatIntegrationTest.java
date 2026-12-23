@@ -42,6 +42,8 @@ class AgentChatIntegrationTest {
         registry.add("SHOP_DATA_DIR", dataDir::toString);
         registry.add("SHOP_DB_PATH", () -> dataDir.resolve("shop.db").toString());
         registry.add("SHOP_UPLOAD_DIR", () -> dataDir.resolve("uploads").toString());
+        // 测试不依赖本地 TS 智能体服务：指向不可达端口，验证降级错误结构
+        registry.add("SHOP_AGENT_SERVICE_URL", () -> "http://127.0.0.1:1");
     }
 
     @LocalServerPort
@@ -131,12 +133,12 @@ class AgentChatIntegrationTest {
     }
 
     @Test
-    void chatFallsBackWhenModelNotConfigured() throws Exception {
+    void chatFallsBackWhenAgentServiceUnavailable() throws Exception {
         ResponseEntity<String> response = chat(request("这款耳机支持定制颜色吗"), AGENT_TOKEN,
                 UUID.randomUUID().toString(), true);
-        assertEquals(503, response.getStatusCodeValue());
+        assertEquals(502, response.getStatusCodeValue());
         JsonNode error = bodyOf(response);
-        assertEquals("LLM_NOT_CONFIGURED", error.path("code").asText());
+        assertEquals("LLM_UNAVAILABLE", error.path("code").asText());
         assertEquals("processing_error", error.path("type").asText());
     }
 }

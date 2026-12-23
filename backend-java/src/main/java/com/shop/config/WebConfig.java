@@ -2,22 +2,32 @@ package com.shop.config;
 
 import java.time.Duration;
 
+import com.shop.web.internal.InternalAuthInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Web 配置：上传图片静态映射与跨域。
+ * Web 配置：上传图片静态映射、跨域与内部接口鉴权。
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
     private final AppConfig config;
+    private final InternalAuthInterceptor internalAuth;
 
-    public WebConfig(AppConfig config) {
+    public WebConfig(AppConfig config, InternalAuthInterceptor internalAuth) {
         this.config = config;
+        this.internalAuth = internalAuth;
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        // 内部接口只给 TS 智能体服务使用，公网不应可达
+        registry.addInterceptor(internalAuth).addPathPatterns("/internal/**");
     }
 
     @Override

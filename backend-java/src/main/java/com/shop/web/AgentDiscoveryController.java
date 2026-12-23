@@ -39,6 +39,8 @@ public class AgentDiscoveryController {
         endpoints.put("carts", baseUrl + "/carts");
         endpoints.put("checkout", baseUrl + "/checkout_sessions");
         endpoints.put("chat", baseUrl + "/api/agent/chat");
+        // 兼容本地阶段4文档中使用的 agent_url 字段名
+        endpoints.put("agent_url", baseUrl + "/api/agent/chat");
 
         Map<String, Object> doc = new LinkedHashMap<>();
         doc.put("name", "single-merchant-shop");

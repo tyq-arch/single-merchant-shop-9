@@ -27,6 +27,7 @@
 |---|---|
 | `backend-java/` | Java 后端（Spring Boot + SQLite） |
 | `frontend/` | 前端（Vue 3 + Vite） |
+| `agent-ts/` | 阶段 4 商家智能体服务（TypeScript + DeepSeek，内部 sidecar） |
 | `docs/` | 技术栈、数据库、接口、页面原型、构建手册与阶段成果文档 |
 | `Requirement Analysis/` | 原始需求与挑战A升级版需求规格 |
 
@@ -99,6 +100,22 @@ npm run dev
 - `/api/files`：商品图片与富媒体素材上传
 - `/api/agent/feed`、`/carts`：智能体 ACP 阶段 1-2（商品 feed 与购物车），详见
   [docs/08-智能体阶段1-2接口说明.md](docs/08-智能体阶段1-2接口说明.md)
+- `/api/agent/chat`：智能体 ACP 阶段 4（商家智能体），详见
+  [docs/09-智能体阶段4商家智能体说明.md](docs/09-智能体阶段4商家智能体说明.md)
+
+## 阶段 4 商家智能体快速开始
+
+商家智能体是一个内部 TypeScript 服务，由 Java 的 `/api/agent/chat` 转发调用。
+
+```bash
+cd agent-ts
+cp .env.example .env     # 填入 SHOP_LLM_API_KEY（DeepSeek）
+npm install
+npm run dev              # 监听 http://127.0.0.1:7001
+```
+
+`.env` 已加入 `.gitignore`，不要提交。后端默认通过 `SHOP_AGENT_SERVICE_URL`
+（`http://127.0.0.1:7001`）访问该服务，内部鉴权头为 `X-Internal-Token`。
 
 ## 并发说明
 
