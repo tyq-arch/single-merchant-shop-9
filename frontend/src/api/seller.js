@@ -180,3 +180,24 @@ export function getCustomerDetail(customerId) {
 export function listLogs(params) {
   return http.get('/seller/logs', { params })
 }
+
+/* ---------------- 商家知识库（阶段4 RAG） ---------------- */
+
+/** 知识条目列表：{ keyword, page, page_size } → { items, total, page, page_size } */
+export function listKnowledge(params) {
+  return http.get('/seller/knowledge', { params })
+}
+
+/** 新增知识条目：{ category, title, content, keywords, sort_order } */
+export function createKnowledge(payload) {
+  return http.post('/seller/knowledge', payload)
+}
+
+/** 更新知识条目：{ category, title, content, keywords, sort_order } */
+export function updateKnowledge(knowledgeId, payload) {
+  return http.put(`/seller/knowledge/${encodeURIComponent(knowledgeId)}`, payload)
+}
+
+export function deleteKnowledge(knowledgeId) {
+  return http.delete(`/seller/knowledge/${encodeURIComponent(knowledgeId)}`)
+}

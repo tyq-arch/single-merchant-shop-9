@@ -141,6 +141,12 @@ const routes = [
         meta: { title: '类别管理' },
       },
       {
+        path: 'knowledge',
+        name: 'seller-knowledge',
+        component: () => import('@/views/seller/KnowledgeView.vue'),
+        meta: { title: '知识库管理' },
+      },
+      {
         path: 'orders',
         name: 'seller-orders',
         component: () => import('@/views/seller/OrdersView.vue'),

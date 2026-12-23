@@ -17,6 +17,7 @@ const navItems = [
   { name: 'seller-products', label: '商品管理', icon: '📦' },
   { name: 'seller-publish', label: '发布商品', icon: '➕' },
   { name: 'seller-categories', label: '类别管理', icon: '🗂️' },
+  { name: 'seller-knowledge', label: '知识库管理', icon: '📚' },
   { name: 'seller-orders', label: '订单管理', icon: '🧾' },
   { name: 'seller-aftersales', label: '售后管理', icon: '🛠️' },
   { name: 'seller-customers', label: '客户台账', icon: '👥' },
