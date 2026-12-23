@@ -142,7 +142,7 @@ onMounted(load)
 
     <template v-else-if="product">
       <div class="gallery">
-        <ProductImage :src="activeImage" :alt="product.name" ratio="1 / 1" />
+        <ProductImage :src="activeImage" :alt="product.name" ratio="1 / 1" loading="eager" />
         <div v-if="images.length > 1" class="gallery__thumbs">
           <button
             v-for="image in images"
