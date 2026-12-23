@@ -355,5 +355,8 @@ public final class Enums {
         public static final String START_TRANSACTION = "START_TRANSACTION";
         public static final String TRANSACTION_SUCCESS = "TRANSACTION_SUCCESS";
         public static final String TRANSACTION_FAILED = "TRANSACTION_FAILED";
+        public static final String CREATE_KNOWLEDGE = "CREATE_KNOWLEDGE";
+        public static final String UPDATE_KNOWLEDGE = "UPDATE_KNOWLEDGE";
+        public static final String DELETE_KNOWLEDGE = "DELETE_KNOWLEDGE";
     }
 }

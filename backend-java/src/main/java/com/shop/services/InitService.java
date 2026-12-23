@@ -73,44 +73,59 @@ public class InitService {
         }
     }
 
-    /** 阶段 4：商家知识库。政策以店铺实际规则为准，没有的能力写「不支持」，不要编造。 */
+    /**
+     * 阶段 4：商家知识库。首次启动写入演示政策；后台修改/删除后不会在重启时被覆盖。
+     * 政策以店铺实际规则为准，没有的能力写「不支持」，不要编造。
+     */
     private void seedKnowledge(java.sql.Connection conn) throws Exception {
-        String now = Utils.nowIso();
-        seedKnowledgeItem(conn, "kb-shipping-01", "shipping", "发货与配送",
-                "付款后 48 小时内发货，节假日顺延。默认使用中通或圆通快递，全国包邮；"
-                        + "新疆、西藏、内蒙古等偏远地区需补运费 10 元。一般 3-5 天送达。",
-                "发货,快递,物流,几天,偏远,运费,配送", 1, now);
-        seedKnowledgeItem(conn, "kb-returns-01", "returns", "退换货政策",
-                "支持 7 天无理由退货，商品需未使用、吊牌和包装完整。拆封影响二次销售的商品不支持无理由退货。"
-                        + "质量问题 15 天内可换货，往返运费由商家承担；非质量原因退货运费由买家承担。",
-                "退货,换货,退款,七天,无理由,拆封,运费", 2, now);
-        seedKnowledgeItem(conn, "kb-warranty-01", "warranty", "保修与维修",
-                "电子类商品自签收之日起保修 1 年。人为损坏、进水、私自拆修不在保修范围内。"
-                        + "寄修前请联系客服并提供订单号；保修期内商家承担寄回运费。",
-                "保修,维修,坏了,故障,寄修,保修期", 3, now);
-        seedKnowledgeItem(conn, "kb-custom-01", "custom", "定制服务",
-                "支持刻字定制，最多 12 个字符，每件加收 15 元，定制周期 3-5 个工作日。"
-                        + "批量定制 50 件起，需联系客服单独报价。定制商品不支持 7 天无理由退货。",
-                "定制,刻字,刻名,改色,起订量,周期,批量", 4, now);
-        seedKnowledgeItem(conn, "kb-invoice-01", "invoice", "发票",
-                "支持开具电子普通发票，订单满 100 元可开。下单后联系客服提供抬头和税号，"
-                        + "3 个工作日内开出并发送到预留邮箱。",
-                "发票,开票,抬头,税号,电子发票", 5, now);
-        seedKnowledgeItem(conn, "kb-payment-01", "payment", "支付方式",
-                "支持微信支付、支付宝和银行卡支付，不支持货到付款。",
-                "支付,付款,微信,支付宝,银行卡,货到付款", 6, now);
-        seedKnowledgeItem(conn, "kb-stock-01", "stock", "库存与补货",
-                "库存实时更新，售罄商品一般 7 天左右补货。本店不支持预售和缺货下单。",
-                "库存,售罄,补货,预售,缺货,什么时候有货", 7, now);
-        seedKnowledgeItem(conn, "kb-gift-01", "service", "优惠与赠品",
-                "目前没有赠品活动，优惠以商品页显示价格为准，客服没有改价和额外折扣权限。",
-                "优惠,便宜,折扣,赠品,砍价,改价", 8, now);
-        seedKnowledgeItem(conn, "kb-service-01", "service", "客服时间",
-                "在线客服工作时间为周一至周五 9:00-18:00。非工作时间留言，客服会在下一个工作日回复。",
-                "客服,人工,电话,工作时间,联系", 9, now);
-        seedKnowledgeItem(conn, "kb-unknown-01", "service", "资料未覆盖的问题",
-                "如果知识库中没有答案，明确告知顾客「这个信息我这边没有」，并建议联系人工客服，不要猜测或编造。",
-                "不知道,没有,未覆盖", 10, now);
+        Map<String, Object> marker = Jdbc.queryOne(conn,
+                "SELECT value FROM app_meta WHERE key = ?", "merchant_knowledge_seeded");
+        if (marker != null) {
+            return;
+        }
+        Long count = Jdbc.scalarLong(conn, "SELECT COUNT(*) AS c FROM merchant_knowledge");
+        if (count == null || count == 0) {
+            String now = Utils.nowIso();
+            seedKnowledgeItem(conn, "kb-shipping-01", "shipping", "发货与配送",
+                    "付款后 48 小时内发货，节假日顺延。默认使用中通或圆通快递，全国包邮；"
+                            + "新疆、西藏、内蒙古等偏远地区需补运费 10 元。一般 3-5 天送达。",
+                    "发货,快递,物流,几天,偏远,运费,配送", 1, now);
+            seedKnowledgeItem(conn, "kb-returns-01", "returns", "退换货政策",
+                    "支持 7 天无理由退货，商品需未使用、吊牌和包装完整。拆封影响二次销售的商品不支持无理由退货。"
+                            + "质量问题 15 天内可换货，往返运费由商家承担；非质量原因退货运费由买家承担。",
+                    "退货,换货,退款,七天,无理由,拆封,运费", 2, now);
+            seedKnowledgeItem(conn, "kb-warranty-01", "warranty", "保修与维修",
+                    "电子类商品自签收之日起保修 1 年。人为损坏、进水、私自拆修不在保修范围内。"
+                            + "寄修前请联系客服并提供订单号；保修期内商家承担寄回运费。",
+                    "保修,维修,坏了,故障,寄修,保修期", 3, now);
+            seedKnowledgeItem(conn, "kb-custom-01", "custom", "定制服务",
+                    "支持刻字定制，最多 12 个字符，每件加收 15 元，定制周期 3-5 个工作日。"
+                            + "批量定制 50 件起，需联系客服单独报价。定制商品不支持 7 天无理由退货。",
+                    "定制,刻字,刻名,改色,起订量,周期,批量", 4, now);
+            seedKnowledgeItem(conn, "kb-invoice-01", "invoice", "发票",
+                    "支持开具电子普通发票，订单满 100 元可开。下单后联系客服提供抬头和税号，"
+                            + "3 个工作日内开出并发送到预留邮箱。",
+                    "发票,开票,抬头,税号,电子发票", 5, now);
+            seedKnowledgeItem(conn, "kb-payment-01", "payment", "支付方式",
+                    "支持微信支付、支付宝和银行卡支付，不支持货到付款。",
+                    "支付,付款,微信,支付宝,银行卡,货到付款", 6, now);
+            seedKnowledgeItem(conn, "kb-stock-01", "stock", "库存与补货",
+                    "库存实时更新，售罄商品一般 7 天左右补货。本店不支持预售和缺货下单。",
+                    "库存,售罄,补货,预售,缺货,什么时候有货", 7, now);
+            seedKnowledgeItem(conn, "kb-gift-01", "service", "优惠与赠品",
+                    "目前没有赠品活动，优惠以商品页显示价格为准，客服没有改价和额外折扣权限。",
+                    "优惠,便宜,折扣,赠品,砍价,改价", 8, now);
+            seedKnowledgeItem(conn, "kb-service-01", "service", "客服时间",
+                    "在线客服工作时间为周一至周五 9:00-18:00。非工作时间留言，客服会在下一个工作日回复。",
+                    "客服,人工,电话,工作时间,联系", 9, now);
+            seedKnowledgeItem(conn, "kb-unknown-01", "service", "资料未覆盖的问题",
+                    "如果知识库中没有答案，明确告知顾客「这个信息我这边没有」，并建议联系人工客服，不要猜测或编造。",
+                    "不知道,没有,未覆盖", 10, now);
+        }
+        Jdbc.update(conn,
+                "INSERT INTO app_meta (key, value) VALUES (?, ?) "
+                        + "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                "merchant_knowledge_seeded", "1");
     }
 
     private void seedKnowledgeItem(java.sql.Connection conn, String id, String category, String title,

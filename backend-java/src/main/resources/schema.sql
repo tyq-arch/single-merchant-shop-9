@@ -427,6 +427,12 @@ CREATE INDEX IF NOT EXISTS ix_checkout_item_session ON checkout_session_item(ses
 
 -- ===================== 智能体接入（阶段 4：商家智能体） =====================
 
+-- 通用元数据：如知识库是否已完成首次种子写入，避免后台修改/删除后被重启覆盖
+CREATE TABLE IF NOT EXISTS app_meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 -- 商家知识库：发货、退换、保修、定制等政策文档，检索后注入大模型 prompt
 CREATE TABLE IF NOT EXISTS merchant_knowledge (
     id         TEXT PRIMARY KEY,

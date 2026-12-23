@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shop.agent.AgentException;
 import com.shop.db.Db;
 import com.shop.db.Jdbc;
+import com.shop.services.KnowledgeService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,8 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,10 +27,12 @@ public class InternalDataController {
 
     private final Db db;
     private final ObjectMapper json;
+    private final KnowledgeService knowledge;
 
-    public InternalDataController(Db db, ObjectMapper json) {
+    public InternalDataController(Db db, ObjectMapper json, KnowledgeService knowledge) {
         this.db = db;
         this.json = json;
+        this.knowledge = knowledge;
     }
 
     /** 商品详情：在售商品 + 结构化属性 + 图片，字段口径与 feed 一致。 */
@@ -63,62 +64,17 @@ public class InternalDataController {
         });
     }
 
-    /** 商家知识库：q 为空返回全部，否则按关键词打分排序，最多返回 limit 条。 */
+    /** 商家知识库：q 为空返回全部，否则按 TF-IDF 向量余弦 + 关键词加权排序，最多返回 limit 条。 */
     @GetMapping("/knowledge")
     public Map<String, Object> knowledge(@RequestParam(required = false) String q,
                                          @RequestParam(defaultValue = "8") int limit) {
         final int capped = Math.max(1, Math.min(limit, 20));
         return db.read(conn -> {
-            final List<Map<String, Object>> rows = Jdbc.query(conn,
-                    "SELECT id, category, title, content, keywords, sort_order "
-                            + "FROM merchant_knowledge ORDER BY sort_order ASC, id ASC");
-            List<Map<String, Object>> ranked = new ArrayList<>(rows);
-            final String question = q == null ? "" : q.trim();
-            if (!question.isEmpty()) {
-                Collections.sort(ranked, new Comparator<Map<String, Object>>() {
-                    @Override
-                    public int compare(Map<String, Object> left, Map<String, Object> right) {
-                        return Integer.compare(score(right, question), score(left, question));
-                    }
-                });
-            }
-
-            List<Map<String, Object>> items = new ArrayList<>();
-            for (Map<String, Object> row : ranked) {
-                if (items.size() >= capped) {
-                    break;
-                }
-                Map<String, Object> item = new LinkedHashMap<>();
-                item.put("id", Jdbc.strOf(row, "id"));
-                item.put("category", Jdbc.strOf(row, "category"));
-                item.put("title", Jdbc.strOf(row, "title"));
-                item.put("content", Jdbc.strOf(row, "content"));
-                items.add(item);
-            }
-
+            List<Map<String, Object>> items = knowledge.retrieve(conn, q, capped);
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("items", items);
             return result;
         });
-    }
-
-    /** 关键词命中打分：关键字 3 分，标题命中 2 分；知识库小，排序足够。 */
-    private int score(Map<String, Object> row, String question) {
-        int score = 0;
-        String keywords = Jdbc.strOf(row, "keywords");
-        if (keywords != null) {
-            for (String keyword : keywords.split(",")) {
-                String trimmed = keyword.trim();
-                if (!trimmed.isEmpty() && question.contains(trimmed)) {
-                    score += 3;
-                }
-            }
-        }
-        String title = Jdbc.strOf(row, "title");
-        if (title != null && !title.isEmpty() && question.contains(title)) {
-            score += 2;
-        }
-        return score;
     }
 
     private Map<String, Object> attributes(java.sql.Connection conn, String productId) throws Exception {
