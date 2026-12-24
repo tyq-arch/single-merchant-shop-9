@@ -126,6 +126,23 @@ class AgentChatIntegrationTest {
     }
 
     @Test
+    void platformProbePayloadWithoutIdempotencyKeyIsNotRejectedAsInvalidParams() throws Exception {
+        // 复刻平台“测试连接”的真实探测请求：session_id=test、product_id 为空串、不带 Idempotency-Key
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("session_id", "test");
+        body.put("question", "你好");
+        Map<String, Object> context = new LinkedHashMap<>();
+        context.put("product_id", "");
+        body.put("context", context);
+
+        ResponseEntity<String> response = chat(body, AGENT_TOKEN, null, true);
+
+        // 不应在参数校验阶段返回 400；进入下游后因测试环境 TS 不可达而降级为 502
+        assertEquals(502, response.getStatusCodeValue());
+        assertEquals("LLM_UNAVAILABLE", bodyOf(response).path("code").asText());
+    }
+
+    @Test
     void chatRejectsMissingQuestion() throws Exception {
         ResponseEntity<String> response = chat(request(null), AGENT_TOKEN,
                 UUID.randomUUID().toString(), true);
